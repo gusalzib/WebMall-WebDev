@@ -74,9 +74,7 @@ Both sellers and buyers can create accounts, while the sellers' accounts are mor
     b. WebMall Galary 
     c. WebMall Stores 
 
-* **Sign up/Sign in:** Here the end-user can choose to either sign in, or sign up. If they choose to sign in as buyers, then it takes back to the home page where they can choose WebMall Gallery or WebMall Stores. If they choose to sign in as Sellers, they navigate directly to their Seller Store Page where they can view, add/remove products, update product information, etc. If the end-user is not registered, and chooses to navigate to Sign Up instead, they are presented with Sign Up as Seller or Sign Up as Buyer. If they sign up as buyer, they move back to the Home Page. When signed in, the user can update their personal information on their page, and if they wish to, they can delete their account. 
-
-If they sign up as sellers however, they will be redirected to a Seller Page.  
+* **Sign up/Sign in:** Here the end-user can choose to either sign in, or sign up. If they choose to sign in as buyers, then it takes back to the home page where they can choose WebMall Gallery or WebMall Stores. If they choose to sign in as Sellers, they navigate directly to their Seller Store Page where they can view, add/remove products, update product information, etc. If the end-user is not registered, and chooses to navigate to Sign Up instead, they are presented with Sign Up as Seller or Sign Up as Buyer. If they sign up as buyer, they move back to the Home Page. When signed in, the user can update their personal information on their page, and if they wish to, they can delete their account. If they sign up as sellers however, they will be redirected to a Seller Page.  
 
 * **Seller Page:** In this page, the user can create and customize their store/stores, they can also update their current store information, as well as remove stores. Initially, they need to enter name, address, phone number, email, store name etc. 
 
@@ -98,7 +96,7 @@ When the buyer is ready to buy the items, they can create an order. If there are
 
 ### Entity-Relationship (ER) Diagram
 
-![ER Diagram](./images/er_diagram.png)
+![ER Diagram](./ms1-webdev-er.drawio_1.png)
 
 ## Teaser (MS3)
 
