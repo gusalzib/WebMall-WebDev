@@ -96,7 +96,7 @@ When the buyer is ready to buy the items, they can create an order. If there are
 
 ### Entity-Relationship (ER) Diagram
 
-![ER Diagram](./ms1-webdev-er.drawio_1.png)
+![ER Diagram](./images/ms1-webdev-er.drawio_1.png)
 
 ## Teaser (MS3)
 
