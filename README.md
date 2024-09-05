@@ -62,12 +62,39 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 ### Purpose
 
-2-5 sentences describing what the system does
+Our platform, WebMall provides sellers with an easy-to-use solution for creating their own online stores. Sellers can sign up, customize their store/stores, and products listing, while WebMall handles the technical aspects like hosting, maintenance, with the potential to expand to processing payments, etc. 
+
+Both sellers and buyers can create accounts, while the sellers' accounts are more complex, with the capability of adding and removing products, updating their information, etc.  
 
 ### Pages
 
-* Home: 1-3 sentences describing what the page displays and what a user can do
-* Shopping cart: ...
+* **Home Page:** by accessing the website the end-user is presented with the following three options, which would lead to three different pages: 
+
+    a. Sign up/Sign in page 
+    b. WebMall Galary 
+    c. WebMall Stores 
+
+* **Sign up/Sign in:** Here the end-user can choose to either sign in, or sign up. If they choose to sign in as buyers, then it takes back to the home page where they can choose WebMall Gallery or WebMall Stores. If they choose to sign in as Sellers, they navigate directly to their Seller Store Page where they can view, add/remove products, update product information, etc. If the end-user is not registered, and chooses to navigate to Sign Up instead, they are presented with Sign Up as Seller or Sign Up as Buyer. If they sign up as buyer, they move back to the Home Page. When signed in, the user can update their personal information on their page, and if they wish to, they can delete their account. 
+
+If they sign up as sellers however, they will be redirected to a Seller Page.  
+
+* **Seller Page:** In this page, the user can create and customize their store/stores, they can also update their current store information, as well as remove stores. Initially, they need to enter name, address, phone number, email, store name etc. 
+
+* **WebMall Gallery Page:** This page presents a grid view of best-selling products, best offers, hot and trendy products, etc. The buyer can navigate to the product page of any of the gallery products. They can also add products from this page to their shopping cart. 
+
+* **WebMall Stores Page:** This page presents a grid view of all the stores registered on the WebMall platform.  From there you can navigate to the Store Page of these stores to view their products.
+
+* **Store Page:** After choosing a certain store, this Store Page displays the products that this store has, as well as options of categories, and so on, to seamlessly find a specific item. Each product is displayed as a clickable card that leads to a Product Page containing product details. On this page the user has the option of adding the product to the cart. 
+
+* **Add-Product Page:** A page where Sellers (store owners) fill in the product details. The seller clicks “publish” to save the product to the database and display it to the buyers on the store page. 
+
+* **Product Search Page:** Buyers on this page browse through a gallery of Mall or specific store products. Filters are implemented to allow for a more convenient user experience.
+
+* **Cart Page:** On this page, the user is able to see all the products they added to the cart and their information. They can delete items and/or adjust the quantity of items they want to purchase. Users can also see the total sum of all items in the cart. If the user is logged in, and decides to log out the products will still be there the next time they log in.  
+
+When the buyer is ready to buy the items, they can create an order. If there are products in the cart from different stores there will be a separate order dedicated to each store.  
+
+* **Order:** A page where the buyer can see the orders they made and follow their status updates. The seller is responsible for updating the status.
 
 ### Entity-Relationship (ER) Diagram
 
