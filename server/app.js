@@ -67,6 +67,7 @@ app.use(function(err, req, res, next) {
 
 /* ===============================PRODUCT ENDPOINT========================================== */
 var Product = require("./models/Product.js");
+
 app.post("/products", async(request, response) => {
     const newProduct = new Product();
     //creating two variables to read the article info from the body params. 
@@ -100,6 +101,13 @@ app.post("/products", async(request, response) => {
     
     response.json(newProduct);
 })
+
+app.delete("/products/:productID", async(request, response ) => {
+const productID = request.params.productID;
+const deletedProduct = await Product.findByIdAndDelete(productID); 
+response.json(deletedProduct);
+});
+
 
 app.listen(port, function(err) {
     if (err) throw err;
