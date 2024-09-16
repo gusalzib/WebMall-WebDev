@@ -6,7 +6,7 @@ var cors = require('cors');
 var history = require('connect-history-api-fallback');
 
 // Variables
-var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/animalDevelopmentDB';
+var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/webmall';
 var port = process.env.PORT || 3000;
 
 // Connect to MongoDB
@@ -63,6 +63,43 @@ app.use(function(err, req, res, next) {
     res.status(err.status || 500);
     res.json(err_res);
 });
+
+
+/* ===============================PRODUCT ENDPOINT========================================== */
+var Product = require("./models/Product.js");
+app.post("/products", async(request, response) => {
+    const newProduct = new Product();
+    //creating two variables to read the article info from the body params. 
+    const productName = request.body.name;
+    const productPrice = request.body.price;
+    const productCategory = request.body.category;
+    const productDiscount = request.body.discount;
+    const productColor = request.body.color;
+    const productSize = request.body.size;
+    const productDescription = request.body.description;
+    const productImage = request.body.image;
+    const productQuantity = request.body.quantity;
+    const productWeight = request.body.weight;
+
+    newProduct.name = productName;
+    newProduct.category = productCategory;
+    newProduct.price = productPrice
+    newProduct.discount = productDiscount
+    newProduct.size = productSize
+    newProduct.color = productColor
+    newProduct.quantity = productQuantity
+    newProduct.description = productDescription
+    newProduct.image = productImage
+    newProduct.weight = productWeight;
+
+    // here we are telling it to wait for the data to actually be stored before returning any responses to the user. the Async keyword is needed if we want to use the await.
+    await newProduct.save();// This is THE function that stores the variables into the collection on the DB
+
+    //we can use this send statment to send some sort of confirmation to the user, but this is not the best or most professional way to do it. 
+    //response.send("The article has been stored");
+    
+    response.json(newProduct);
+})
 
 app.listen(port, function(err) {
     if (err) throw err;
