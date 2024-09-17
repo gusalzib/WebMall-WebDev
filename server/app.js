@@ -184,10 +184,33 @@ app.delete("/orders/:order_id", async (req, res) => {
 
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({"Message": "Order not found!"})
+        res.status(500).json({ "Message": "Order not found!" })
     }
 
-})
+});
+//delete all orders
+app.delete("/orders", async (req, res) => {
+    try {
+        const order = await Order.deleteMany({});
+
+        res.status(200).json(order);
+    } catch (error) {
+        res.status(500).json({ "Message": "Order not found!" })
+    }
+
+});
+
+app.delete("/deleteFirstOrder", async (req, res) => {
+    try {
+        const order = await Order.deleteOne({});
+
+        res.status(200).json(order);
+    } catch (error) {
+        res.status(500).json({ "Message": "Order not found!" })
+    }
+
+});
+
 //put/update an order
 app.put("/orders/:order_id", async (req, res) => {
     /* The $push operator adds ONE element to the existing array
