@@ -234,7 +234,128 @@ app.patch("/orders/:order_id", async (req, res) => {
     }
 
 })
+/* ===============================BUYER ENDPOINTS========================================== */
+//post/create a Buyer instance in the database
+const Buyer = require("./models/Buyer.js");
+app.post("/buyer", async (req, res) => {
+    try {
+        const newBuyer = new Buyer();
 
+        const buyerFname = req.body.fname;
+        const buyerMinit = req.body.minit;
+        const BuyerLname = req.body.lname;
+        const BuyerPhoneNumber = req.body.phone_number;
+        const buyerEmail = req.body.email;
+        const buyerStreet = req.body.street;
+        const buyerZipcode = req.body.zipcode;
+        const buyerCity = req.body.city;
+        const buyerPassword = req.body.password;
+
+        //make sure the fields are not empty or null
+        if (!buyerFname || !buyerMinit || !BuyerLname || !BuyerPhoneNumber || !buyerEmail || !buyerStreet || !buyerZipcode || !buyerCity || !buyerPassword) {
+            res.send("Missing buyer information!");
+        }
+
+        newBuyer.fname = buyerFname;
+        newBuyer.minit = buyerMinit;
+        newBuyer.lname = BuyerLname;
+        newBuyer.phone_number = BuyerPhoneNumber;
+        newBuyer.email = buyerEmail;
+        newBuyer.street = buyerStreet;
+        newBuyer.zipcode = buyerZipcode;
+        newBuyer.city = buyerCity;
+        newBuyer.password = buyerPassword;
+
+        await newBuyer.save();
+
+        res.json(newBuyer);
+    } catch (error) {
+        res.send(error);
+    }
+
+});
+
+//delete a buyer
+app.delete("/buyer/:buyer_id", async (req, res) => {
+    try {
+        const buyerId = req.params.buyer_id;
+        const buyer = await Buyer.findByIdAndDelete(buyerId);
+
+        res.status(200).json(buyer);
+    } catch (error) {
+        res.status(500).json({ "Message": "Buyer not found!" })
+    }
+
+});
+
+//get all buyers from database
+app.get("/buyers", async (req, res) => {
+    try {
+        const buyers = await Buyer.find();
+        console.log(buyers);// print the objects in the console to debug
+        res.status(200).json(buyers);
+    } catch (error) {
+        res.status(500).json({ "Error message": "Could not fetch orders", error });
+    }
+});
+//get a specific buyer
+app.get("/buyer/:buyer_id", async (req, res) => {
+    try {
+        const buyerId = req.params.buyer_id;
+        if (!buyerId) {
+            res.status(404).json({ "Message": "buyer id does not exist!" })
+        }
+
+        const buyer = await Buyer.findById(buyerId);
+        console.log(buyer);// print the objects in the console to debug
+        res.status(200).json(buyer);
+
+    } catch (error) {
+        res.status(500).json({ "Error message": "Could not fetch buyers" });
+    }
+});
+//put/update a buyer
+app.put("/buyer/:buyer_id", async (req, res) => {
+
+    try {
+        const buyerId = req.params.buyer_id;
+        const buyer = await Buyer.findByIdAndUpdate(buyerId,
+            {
+                fname: req.body.order_date,
+                minit: req.body.buyer_id,
+                lname: req.body.payment_id,
+                phone_number: req.body.phone_number,
+                email: req.body.email,
+                street: req.body.street,
+                zipcode: req.body.zipcode,
+                city: req.body.city,
+                password: req.body.password
+            }
+        );
+        res.status(200).json(buyer);
+    } catch (error) {
+        res.status(500).json({ "Message": "Buyer not found!" })
+    }
+});
+//patch a buyer
+app.patch("/buyer/:buyer_id", async (req, res) => {
+    try {
+        const buyerId = req.params.buyer_id;
+        const buyer = await Buyer.findByIdAndUpdate(buyerId,
+            {
+                email: req.body.email,
+                street: req.body.street,
+                zipcode: req.body.zipcode,
+                city: req.body.city,
+                password: req.body.password
+            }
+        );
+        res.status(200).json(buyer);
+    } catch (error) {
+        res.status(500).json({ "Message": "Buyer not found!" })
+    }
+
+});
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
