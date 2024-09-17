@@ -237,6 +237,7 @@ app.patch("/orders/:order_id", async (req, res) => {
 /* ===============================BUYER ENDPOINTS========================================== */
 //post/create a Buyer instance in the database
 const Buyer = require("./models/Buyer.js");
+var buyer_id = "";
 app.post("/buyer", async (req, res) => {
     try {
         const newBuyer = new Buyer();
@@ -268,18 +269,72 @@ app.post("/buyer", async (req, res) => {
 
         await newBuyer.save();
 
+        buyer_id = newBuyer._id;
+        createBuyerCart(buyer_id);
+
         res.json(newBuyer);
+        
+
     } catch (error) {
         res.send(error);
     }
 
 });
 
-//delete a buyer
+/* The Cart object should created only when a buyer is registered. This is why, we created this method which is called whenever a 
+buyer post request is made to create a buyer and at the same time create cart which contains in it the buyer id that it belongs to. */
+var Cart = require("./models/Cart.js");
+
+async function createBuyerCart(buyerId) {
+    const newCart = new Cart();
+
+    const buyer_id = buyerId;
+    const products = [];
+    const total_sum = 0;
+
+    newCart.buyer_id = buyer_id;
+    newCart.products = products;
+    newCart.total_sum = total_sum;
+
+    await newCart.save();
+}
+
+//find the cart by buyer id. fetch the cart id and then delete the cart by its id. 
+async function deleteCartWithBuyer(buyerId) {
+    const cart = await Cart.findOne({ "buyer_id": buyerId });
+    const cart_id = cart._id;
+    await Cart.findByIdAndDelete(cart_id);
+}
+//delete a buyer and the associated cart
 app.delete("/buyer/:buyer_id", async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;
+        deleteCartWithBuyer(buyerId);
         const buyer = await Buyer.findByIdAndDelete(buyerId);
+        
+        res.status(200).json(buyer);
+    } catch (error) {
+        res.status(500).json({ "Message": "Buyer not found!" })
+    }
+
+});
+
+//delete all buyers
+app.delete("/buyer", async (req, res) => {
+    try {
+        const buyer = await Buyer.deleteMany({});
+
+        res.status(200).json(buyer);
+    } catch (error) {
+        res.status(500).json({ "Message": "Buyer not found!" })
+    }
+
+});
+
+//delete the first buyer in the buyers collection (not the latest but the first one, like popping an element of a stack)
+app.delete("/deleteABuyer", async (req, res) => {
+    try {
+        const buyer = await Buyer.deleteOne({});
 
         res.status(200).json(buyer);
     } catch (error) {
