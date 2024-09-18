@@ -5,6 +5,7 @@ var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
 
+
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/webmall';
 var port = process.env.PORT || 3000;
@@ -66,93 +67,27 @@ app.use(function(err, req, res, next) {
 
 
 /* ===============================PRODUCT ENDPOINT========================================== */
-var Product = require("./models/Product.js");
+/* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
+we pass these variables as prarmeters of the endpoints here. */
+const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
+        getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
 
-app.post("/products", async (request, response) => {
-    try {
-    const newProduct = new Product();
-    //creating two variables to read the article info from the body params. 
-    const productName = request.body.name;
-    const productPrice = request.body.price;
-    const productCategory = request.body.category;
-    const productDiscount = request.body.discount;
-    const productColor = request.body.color;
-    const productSize = request.body.size;
-    const productDescription = request.body.description;
-    const productImage = request.body.image;
-    const productQuantity = request.body.quantity;
-    const productWeight = request.body.weight;
-
-    newProduct.name = productName;
-    newProduct.category = productCategory;
-    newProduct.price = productPrice
-    newProduct.discount = productDiscount
-    newProduct.size = productSize
-    newProduct.color = productColor
-    newProduct.quantity = productQuantity
-    newProduct.description = productDescription
-    newProduct.image = productImage
-    newProduct.weight = productWeight;
-
-    // here we are telling it to wait for the data to actually be stored before returning any responses to the user. the Async keyword is needed if we want to use the await.
-    await newProduct.save();// This is THE function that stores the variables into the collection on the DB
-
-    // 201 code indictes Create successfully
-    response.status(201).json(newProduct);
-    } catch (error) {
-        response.status(500).json({ "Message": "Failed to create product please try again or contact support." });
-    }
-
-})
-
-app.delete("/products/:productID", async (req, res) => {
-    try {
-        const productID = req.params.productID;
-        const deletedProduct = await Product.findByIdAndDelete(productID); 
-        res.status(202).json(deletedProduct);// 202 mean Accepted the request with no problems
-    } catch(error) {
-        res.status(500).json({ "Message": "Failed to delete product please try again or contact support." });
-    }
-
-});
-
-app.delete("/products", async (req, res) => {
-    try {
-        const deletedProduct = await Product.deleteMany({});
-        res.status(202).json(deletedProduct);// 202 mean Accepted the request with no problems
-    } catch (error) {
-        res.status(500).json({ "Message": "Failed to delete products please try again or contact support." })
-    }
-});
-
-app.get("/products", async (req, res) => {
-    try {
-        const products = await Product.find();
-
-        res.json(products);        
-    } catch (error) {
-        res.status(200).json({ "Message": "Products not found!" });
-
-    }
-
-});
-
-app.get("/products/:product_id", async (req, res) => {
-    try {
-        const productID = req.params.product_id;
-        const product = await Product.findById(productID);
-
-        res.status(200).json(product);        
-    } catch (error) {
-        res.status(204).json({ "Message": "Product not found!" });        
-    }
-
-}); 
+app.post("/products", createProduct);
+app.delete("/products/:productID", deleteSpecificProduct);
+app.delete("/products", deleteAllProducts);
+app.get("/products", getAllProducts);
+app.get("/products/:product_id", getSpecificProduct); 
+app.put("/products/:product_id", updateSpecificProduct);
+app.patch("/products/:product_id", patchSpecificProduct);
 
 
 
 
 /* ===============================Orders ENDPOINTS========================================== */
+
+
+
+
 //post/create an order instance in the database
 const Order = require("./models/Order.js");
 app.post("/orders", async (req, res) => {
