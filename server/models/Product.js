@@ -12,7 +12,6 @@ var productSchema = new Schema({
     color: { type: String },
     price: { type: String },
     name: { type: String },
-    
 })
 
 

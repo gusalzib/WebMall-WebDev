@@ -68,7 +68,8 @@ app.use(function(err, req, res, next) {
 /* ===============================PRODUCT ENDPOINT========================================== */
 var Product = require("./models/Product.js");
 
-app.post("/products", async(request, response) => {
+app.post("/products", async (request, response) => {
+    try {
     const newProduct = new Product();
     //creating two variables to read the article info from the body params. 
     const productName = request.body.name;
@@ -96,17 +97,60 @@ app.post("/products", async(request, response) => {
     // here we are telling it to wait for the data to actually be stored before returning any responses to the user. the Async keyword is needed if we want to use the await.
     await newProduct.save();// This is THE function that stores the variables into the collection on the DB
 
-    //we can use this send statment to send some sort of confirmation to the user, but this is not the best or most professional way to do it. 
-    //response.send("The article has been stored");
-    
-    response.json(newProduct);
+    // 201 code indictes Create successfully
+    response.status(201).json(newProduct);
+    } catch (error) {
+        response.status(500).json({ "Message": "Failed to create product please try again or contact support." });
+    }
+
 })
 
-app.delete("/products/:productID", async(request, response ) => {
-const productID = request.params.productID;
-const deletedProduct = await Product.findByIdAndDelete(productID); 
-response.json(deletedProduct);
+app.delete("/products/:productID", async (req, res) => {
+    try {
+        const productID = req.params.productID;
+        const deletedProduct = await Product.findByIdAndDelete(productID); 
+        res.status(202).json(deletedProduct);// 202 mean Accepted the request with no problems
+    } catch(error) {
+        res.status(500).json({ "Message": "Failed to delete product please try again or contact support." });
+    }
+
 });
+
+app.delete("/products", async (req, res) => {
+    try {
+        const deletedProduct = await Product.deleteMany({});
+        res.status(202).json(deletedProduct);// 202 mean Accepted the request with no problems
+    } catch (error) {
+        res.status(500).json({ "Message": "Failed to delete products please try again or contact support." })
+    }
+});
+
+app.get("/products", async (req, res) => {
+    try {
+        const products = await Product.find();
+
+        res.json(products);        
+    } catch (error) {
+        res.status(200).json({ "Message": "Products not found!" });
+
+    }
+
+});
+
+app.get("/products/:product_id", async (req, res) => {
+    try {
+        const productID = req.params.product_id;
+        const product = await Product.findById(productID);
+
+        res.status(200).json(product);        
+    } catch (error) {
+        res.status(204).json({ "Message": "Product not found!" });        
+    }
+
+}); 
+
+
+
 
 /* ===============================Orders ENDPOINTS========================================== */
 //post/create an order instance in the database
