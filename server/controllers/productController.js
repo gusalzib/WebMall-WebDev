@@ -74,6 +74,9 @@ exports.getAllProducts = async (req, res) => {
 exports.getSpecificProduct = async (req, res) => {
     try {
         const productID = req.params.product_id;
+        if (!productID) {
+            res.status(404).json({ "Message": "product does not exist!" })
+        }
         const product = await Product.findById(productID);
 
         res.status(200).json(product);
