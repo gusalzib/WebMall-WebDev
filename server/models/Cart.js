@@ -3,7 +3,7 @@ var Schema = mongoose.Schema;
 // remove store_name from the ER diagram!
 var cartSchema = new Schema({
     buyer_id: {type: String}, 
-        products: [{
+    products: [{
         category: {type: String}, 
         description: { type: String }, 
         discount: { type: String }, 
