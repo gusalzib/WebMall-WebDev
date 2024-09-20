@@ -131,6 +131,17 @@ app.patch("/buyers/:buyer_id", patchSpecificBuyer);
 
 // });
 
+/* ===============================CART ENDPOINT========================================== */
+const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById } = require('./controllers/cartController.js');
+
+app.post("/carts", createCart);
+app.delete("/carts",deleteAllCarts);
+app.delete("/carts/:cart", deleteCartById);
+app.get("/carts",getAllCarts);
+app.get("/carts/:cart_id", getCartById);
+app.put("/carts/:cart_id", putProductInCart);
+
+
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
@@ -138,4 +149,17 @@ app.listen(port, function(err) {
     console.log(`Frontend (production): http://localhost:${port}/`);
 });
 
+
+
+/* ===============================SELLER ENDPOINT========================================== */
+
+const sellersRouter = require("../server/routers/sellers.router");
+
+app.use("/", sellersRouter);
+
+
+/* =============================== Export App Ins ========================================== */
+
+
 module.exports = app;
+

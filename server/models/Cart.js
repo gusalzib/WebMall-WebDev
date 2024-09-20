@@ -14,7 +14,7 @@ var cartSchema = new Schema({
         price: { type: String },
         name: { type: String },
     }], 
-    total_sum: { type: String }, 
+    total_sum: { type: Number }, 
 })
 
 
