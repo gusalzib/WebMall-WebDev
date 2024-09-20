@@ -149,4 +149,17 @@ app.listen(port, function(err) {
     console.log(`Frontend (production): http://localhost:${port}/`);
 });
 
+
+
+/* ===============================SELLER ENDPOINT========================================== */
+
+const sellersRouter = require("../server/routers/sellers.router");
+
+app.use("/", sellersRouter);
+
+
+/* =============================== Export App Ins ========================================== */
+
+
 module.exports = app;
+

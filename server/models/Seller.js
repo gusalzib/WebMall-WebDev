@@ -11,7 +11,5 @@ var sellerSchema = new Schema({
     password: { type: String }, 
     
 })
-
-
-
-module.exports = mongoose.model("sellers", sellerSchema);
+const Seller = mongoose.model("sellers", sellerSchema);
+module.exports = Seller;
