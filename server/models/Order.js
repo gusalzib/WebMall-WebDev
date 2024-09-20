@@ -7,12 +7,12 @@ var orderScehma = new Schema({
     products: [{
         category: {type: String}, 
         description: { type: String }, 
-        discount: { type: String }, 
+        discount: { type: Number }, 
         image: { type: String },
         size: { type: String },
-        quantity: { type: String },
+        quantity: { type: Number },
         color: { type: String },
-        price: { type: String },
+        price: { type: Number },
         name: { type: String },
     }], 
     shipping_address: { type: String }, 
@@ -20,7 +20,7 @@ var orderScehma = new Schema({
     total_sum: { type: Number },
     status: { type: String },
     store_id: { type: String },
-    order_date: { type: String },
+    order_date: { type: Date },
     payment_id: { type: String }, 
 
 })

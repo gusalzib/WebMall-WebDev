@@ -5,7 +5,7 @@ var Schema = mongoose.Schema;
 var productSchema = new Schema({
     category: {type: String}, 
     description: { type: String }, 
-    discount: { type: String }, 
+    discount: { type: Number }, 
     image: { type: String },
     size: { type: String },
     quantity: { type: Number },
