@@ -14,7 +14,7 @@ exports.createProduct = async (req, res) => {
         const productDescription = req.body.description;
         const productImage = req.body.image;
         const productQuantity = req.body.quantity;
-        const productWeight = req.body.weight;
+        
 
         newProduct.name = productName;
         newProduct.category = productCategory;
@@ -25,7 +25,7 @@ exports.createProduct = async (req, res) => {
         newProduct.quantity = productQuantity
         newProduct.description = productDescription
         newProduct.image = productImage
-        newProduct.weight = productWeight;
+        
 
         // here we are telling it to wait for the data to actually be stored before returning any responses to the user. the Async keyword is needed if we want to use the await.
         await newProduct.save();// This is THE function that stores the variables into the collection on the DB
@@ -63,9 +63,9 @@ exports.getAllProducts = async (req, res) => {
     try {
         const products = await Product.find();
 
-        res.json(products);
+        res.status(200).json(products);
     } catch (error) {
-        res.status(200).json({ "Message": "Products not found!" });
+        res.status(500).json({ "Message": "Products not found!" });
 
     }
 };
@@ -73,12 +73,15 @@ exports.getAllProducts = async (req, res) => {
 
 exports.getSpecificProduct = async (req, res) => {
     try {
-        const productID = req.params.product_id;
+        const productID = req.params.productID;
+        //console.log(productID);
         if (!productID) {
-            res.status(404).json({ "Message": "product does not exist!" })
+            res.status(404).json({ "Message": "product does not exist!" });
         }
         const product = await Product.findById(productID);
-
+        if (!product) {
+            res.status(404).json({ "Message": "product does not exist!" });
+        }
         res.status(200).json(product);
     } catch (error) {
         res.status(204).json({ "Message": "Product not found!" });
@@ -89,7 +92,7 @@ exports.getSpecificProduct = async (req, res) => {
 
 exports.updateSpecificProduct = async (req, res) => {
     try {
-        const productId = req.params.product_id;
+        const productId = req.params.productID;
         const updatedProduct = await Product.findByIdAndUpdate(productId,
             {
                 name: req.body.name,
@@ -115,8 +118,7 @@ exports.updateSpecificProduct = async (req, res) => {
 
 exports.patchSpecificProduct = async (req, res) => {
     try {
-        const productId = req.params.product_id;
-
+        const productId = req.params.productID;
         const patchedProduct = await Product.findByIdAndUpdate(productId,
             {   
                 name: req.body.name,

@@ -83,7 +83,7 @@ exports.deleteSpecificBuyer = async (req, res) => {
         deleteCartWithBuyer(buyerId);
         const buyer = await Buyer.findByIdAndDelete(buyerId);
         
-        res.status(200).json(buyer);
+        res.status(202).json(buyer);
     } catch (error) {
         res.status(500).json({ "Message": "Buyer not found!" })
     } 

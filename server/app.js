@@ -76,9 +76,9 @@ app.post("/products", createProduct);
 app.delete("/products/:productID", deleteSpecificProduct);
 app.delete("/products", deleteAllProducts);
 app.get("/products", getAllProducts);
-app.get("/products/:product_id", getSpecificProduct); 
-app.put("/products/:product_id", updateSpecificProduct);
-app.patch("/products/:product_id", patchSpecificProduct);
+app.get("/products/:productID", getSpecificProduct); 
+app.put("/products/:productID", updateSpecificProduct);
+app.patch("/products/:productID", patchSpecificProduct);
 
 
 

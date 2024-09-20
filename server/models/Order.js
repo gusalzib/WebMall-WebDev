@@ -17,7 +17,7 @@ var orderScehma = new Schema({
     }], 
     shipping_address: { type: String }, 
     order_number: { type: String },
-    total_sum: { type: String },
+    total_sum: { type: Number },
     status: { type: String },
     store_id: { type: String },
     order_date: { type: String },

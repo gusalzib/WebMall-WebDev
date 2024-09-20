@@ -8,9 +8,9 @@ var productSchema = new Schema({
     discount: { type: String }, 
     image: { type: String },
     size: { type: String },
-    quantity: { type: String },
+    quantity: { type: Number },
     color: { type: String },
-    price: { type: String },
+    price: { type: Number },
     name: { type: String },
 })
 
