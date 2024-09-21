@@ -20,11 +20,15 @@ exports.createbuyer = async (req, res) => {
         const buyerCity = req.body.city;
         const buyerPassword = req.body.password;
 
+        const checkEmail = (buyerEmail) => {
+            return buyerEmail.match(/^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+        };
         //make sure the fields are not empty or null
         if (!buyerFname || !buyerMinit || !BuyerLname || !BuyerPhoneNumber || !buyerEmail || !buyerStreet || !buyerZipcode || !buyerCity || !buyerPassword) {
             res.send("Missing buyer information!");
+        } else if (!checkEmail) {
+            res.json({ "Message": "Invalid email." });
         }
-
         newBuyer.fname = buyerFname;
         newBuyer.minit = buyerMinit;
         newBuyer.lname = BuyerLname;
