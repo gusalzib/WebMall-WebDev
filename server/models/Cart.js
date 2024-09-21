@@ -6,15 +6,16 @@ var cartSchema = new Schema({
     products: [{
         category: {type: String}, 
         description: { type: String }, 
-        discount: { type: String }, 
+        discount: { type: Number }, 
         image: { type: String },
         size: { type: String },
-        quantity: { type: String },
+        quantity: { type: Number },
         color: { type: String },
-        price: { type: String },
+        price: { type: Number },
         name: { type: String },
     }], 
-    total_sum: { type: String }, 
+    total_sum: { type: Number }, 
+
 })
 
 

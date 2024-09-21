@@ -5,8 +5,9 @@ var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
 
+
 // Variables
-var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/animalDevelopmentDB';
+var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/webmall';
 var port = process.env.PORT || 3000;
 
 // Connect to MongoDB
@@ -64,6 +65,84 @@ app.use(function(err, req, res, next) {
     res.json(err_res);
 });
 
+
+/* ===============================PRODUCT ENDPOINT========================================== */
+/* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
+we pass these variables as prarmeters of the endpoints here. */
+const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
+        getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
+
+app.post("/products", createProduct);
+app.delete("/products/:productID", deleteSpecificProduct);
+app.delete("/products", deleteAllProducts);
+app.get("/products", getAllProducts);
+app.get("/products/:productID", getSpecificProduct); 
+app.put("/products/:productID", updateSpecificProduct);
+app.patch("/products/:productID", patchSpecificProduct);
+
+
+
+
+/* ===============================Orders ENDPOINTS========================================== */
+const { createOrder, deleteSpecificOrder, deleteAllOrders, getAllOrders,
+        getSpecificOrder, updateSpecificOrder, patchSpecificOrder } = require("./controllers/orderController.js");
+
+app.post("/orders", createOrder);
+app.get("/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
+app.get("/orders/:order_id", getSpecificOrder);
+app.delete("/orders/:order_id", deleteSpecificOrder);
+app.delete("/orders", deleteAllOrders);
+app.put("/orders/:order_id", updateSpecificOrder);
+app.patch("/orders/:order_id", patchSpecificOrder);
+
+// app.delete("/deleteFirstOrder", async (req, res) => {
+//     try {
+//         const order = await Order.deleteOne({});
+
+//         res.status(200).json(order);
+//     } catch (error) {
+//         res.status(500).json({ "Message": "Order not found!" })
+//     }
+
+// });
+
+
+/* ===============================BUYER ENDPOINTS========================================== */
+const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
+
+app.post("/buyers", createbuyer);
+
+
+app.get("/buyers", getAllBuyers);
+app.get("/buyers/:buyer_id", getSpecificBuyer);
+app.put("/buyers/:buyer_id", updateSpecificBuyer);
+app.patch("/buyers/:buyer_id", patchSpecificBuyer);
+app.delete("/buyers/:buyer_id", deleteSpecificBuyer);
+app.delete("/buyers", deleteAllBuyers);
+
+//delete the first buyer in the buyers collection (not the latest but the first one, like popping an element of a stack)
+// app.delete("/deleteABuyer", async (req, res) => {
+//     try {
+//         const buyer = await Buyer.deleteOne({});
+
+//         res.status(200).json(buyer);
+//     } catch (error) {
+//         res.status(500).json({ "Message": "Buyer not found!" })
+//     }
+
+// });
+
+/* ===============================CART ENDPOINT========================================== */
+const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById } = require('./controllers/cartController.js');
+
+app.post("/carts", createCart);
+app.delete("/carts",deleteAllCarts);
+app.delete("/carts/:cart", deleteCartById);
+app.get("/carts",getAllCarts);
+app.get("/carts/:cart_id", getCartById);
+app.put("/carts/:cart_id", putProductInCart);
+
+
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
@@ -71,4 +150,17 @@ app.listen(port, function(err) {
     console.log(`Frontend (production): http://localhost:${port}/`);
 });
 
+
+
+/* ===============================SELLER ENDPOINT========================================== */
+
+const sellersRouter = require("../server/routers/sellers.router");
+
+app.use("/", sellersRouter);
+
+
+/* =============================== Export App Ins ========================================== */
+
+
 module.exports = app;
+
