@@ -95,11 +95,12 @@ exports.deleteSpecificBuyer = async (req, res) => {
 
 exports.deleteAllBuyers = async (req, res) => {
     try {
-        const buyer = await Buyer.deleteMany({});
-
-        res.status(200).json(buyer);
+        await Cart.deleteMany({});  
+        const result = await Buyer.deleteMany({});
+        res.status(200).json(result);
     } catch (error) {
-        res.status(500).json({ "Message": "Buyer not found!" })
+        console.error("Error deleting all buyers: ", error);  
+        res.status(500).json({ "Message": "Could not delete buyers!" });
     }
 };
 

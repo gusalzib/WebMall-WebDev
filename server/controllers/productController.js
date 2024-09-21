@@ -54,7 +54,8 @@ exports.deleteAllProducts = async (req, res) => {
         const deletedProduct = await Product.deleteMany({});
         res.status(200).json(deletedProduct);// 202 mean Accepted the request with no problems
     } catch (error) {
-        res.status(500).json({ "Message": "Failed to delete products please try again or contact support." })
+        console.error("Error deleting all buyers: ", error);  
+        res.status(400).json({ "Message": "Failed to delete products please try again or contact support." })
     }
 }
 

@@ -111,13 +111,14 @@ app.patch("/orders/:order_id", patchSpecificOrder);
 const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
 
 app.post("/buyers", createbuyer);
-app.delete("/buyers/:buyer_id", deleteSpecificBuyer);
-app.delete("/buyers", deleteAllBuyers);
+
+
 app.get("/buyers", getAllBuyers);
 app.get("/buyers/:buyer_id", getSpecificBuyer);
 app.put("/buyers/:buyer_id", updateSpecificBuyer);
 app.patch("/buyers/:buyer_id", patchSpecificBuyer);
-
+app.delete("/buyers/:buyer_id", deleteSpecificBuyer);
+app.delete("/buyers", deleteAllBuyers);
 
 //delete the first buyer in the buyers collection (not the latest but the first one, like popping an element of a stack)
 // app.delete("/deleteABuyer", async (req, res) => {
