@@ -54,7 +54,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products"
+						"url": "localhost:3001/products"
 					},
 					"response": []
 				},
@@ -82,7 +82,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/products"
+						"url": "localhost:3001/products"
 					},
 					"response": []
 				},
@@ -110,7 +110,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/products/"
+						"url": "localhost:3001/products/"
 					},
 					"response": []
 				},
@@ -142,7 +142,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products/{{productID}}"
+						"url": "localhost:3001/products/{{productID}}"
 					},
 					"response": []
 				},
@@ -174,7 +174,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products/{{productID}}"
+						"url": "localhost:3001/products/{{productID}}"
 					},
 					"response": []
 				},
@@ -197,7 +197,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/products/"
+						"url": "localhost:3001/products/"
 					},
 					"response": []
 				},
@@ -220,7 +220,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/products"
+						"url": "localhost:3001/products"
 					},
 					"response": []
 				}
@@ -276,7 +276,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders"
+						"url": "localhost:3001/orders"
 					},
 					"response": []
 				},
@@ -314,7 +314,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders"
+						"url": "localhost:3001/orders"
 					},
 					"response": []
 				},
@@ -342,7 +342,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": "localhost:3001/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -374,7 +374,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": "localhost:3001/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -406,7 +406,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": "localhost:3001/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -434,7 +434,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": "localhost:3001/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -462,7 +462,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/orders"
+						"url": "localhost:3001/orders"
 					},
 					"response": []
 				}
@@ -517,7 +517,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers"
+						"url": "localhost:3001/buyers"
 					},
 					"response": []
 				},
@@ -555,7 +555,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers"
+						"url": "localhost:3001/buyers"
 					},
 					"response": []
 				},
@@ -593,7 +593,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": "localhost:3001/buyers/{{buyerID}}"
 					},
 					"response": []
 				},
@@ -630,7 +630,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": "localhost:3001/buyers/{{buyerID}}"
 					},
 					"response": []
 				},
@@ -667,7 +667,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": "localhost:3001/buyers/{{buyerID}}"
 					},
 					"response": []
 				},
@@ -699,7 +699,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": "localhost:3001/buyers/{{buyerID}}"
 					},
 					"response": []
 				},
@@ -731,7 +731,7 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers"
+						"url": "localhost:3001/buyers"
 					},
 					"response": []
 				}
