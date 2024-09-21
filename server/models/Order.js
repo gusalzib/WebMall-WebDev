@@ -27,4 +27,4 @@ var orderScehma = new Schema({
 
 
 
-module.exports = mongoose.model("order", orderScehma);
+module.exports = mongoose.model("orders", orderScehma);
