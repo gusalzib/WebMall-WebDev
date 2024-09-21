@@ -47,19 +47,45 @@ exports.getCartById = async (req, res) => {
 
 exports.putProductInCart = async (req, res) => {  
     const cartId = req.params.cart_id;
-    const productID = req.body.productID;
-    const productPrice = await Product.findOne({_id :productID }).then(product => product.price);
-    const totalSumBeforeUpdate = await Cart.findOne({_id :cartId }).then(cart => cart.total_sum);
-    const new_sum = totalSumBeforeUpdate + productPrice;
+    const cart = await Cart.findById( cartId);
+    const productId = req.body.productID;
+
+    const product = await cart.products.find(products => products.product_id === productId);
+    const productPrice = await Product.findById(productId).then(product => product.price);
+    const cartTotalsum = cart.total_sum;
+    const new_sum = cartTotalsum + productPrice;
+
+    if(product) {
+
+        //const productToUpdate = cart.find(products => products.products_id === productID);
+        const newQuantity =  product.product_quantity +1 ;   
+        console.log("this is the quantity" + newQuantity);  
+        const updatedQuantity = await Cart.findOneAndUpdate(
+            {_id: cartId, "products.product_id" : productId},
+            {$set:{"products.$.product_quantity": newQuantity}},
+            {new:true}
+            )    
+        updatedCart = await Cart.findById(cartId);
+        updatedCart.total_sum = new_sum;
+        console.log ("if number > 0 works ");
+        await updatedCart.save();
     
-    const updatedCart = await Cart.findByIdAndUpdate(cartId,
-        {
-            $push: {
-                products:{$each : req.body.products }
+    } else {
+        console.log(" THERE IS NO PRODUCT ");
+        const myProduct = {
+            product_id : productId,
+            product_quantity : 1,
+            product_price : productPrice
+            } 
+        updatedCart = await Cart.findByIdAndUpdate(cartId,
+            {
+                $push: { products: myProduct,
             },
-            total_sum : new_sum,
-        },
-        {new: true}
-    );
+                total_sum : new_sum,
+            },
+            {new: true}   
+        );
+        await updatedCart.save();
+    }
     res.status(200).json(updatedCart);
 }
