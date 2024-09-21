@@ -185,8 +185,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(202). Deletion request accepted\", function(){\r",
-									"    pm.response.to.have.status(202);\r",
+									"pm.test(\"Response is CREATED. Status(200). Deletion request accepted\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -208,8 +208,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(202). Deletion request accepted\", function(){\r",
-									"    pm.response.to.have.status(202);\r",
+									"pm.test(\"Response is CREATED. Status(200). Deletion request accepted\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -417,8 +417,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(202)\", function(){\r",
-									"    pm.response.to.have.status(202);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -445,8 +445,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(202)\", function(){\r",
-									"    pm.response.to.have.status(202);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -678,8 +678,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(202)\", function(){\r",
-									"    pm.response.to.have.status(202);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -710,8 +710,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(202)\", function(){\r",
-									"    pm.response.to.have.status(202);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});"
 								],
 								"type": "text/javascript",

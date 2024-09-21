@@ -72,7 +72,7 @@ exports.deleteAllOrders = async (req, res) => {
     try {
         const order = await Order.deleteMany({});
 
-        res.status(202).json(order);
+        res.status(200).json(order);
     } catch (error) {
         res.status(500).json({ "Message": "Order not found!" })
     }
@@ -84,7 +84,7 @@ exports.deleteSpecificOrder = async (req, res) => {
         const orderId = req.params.order_id;
         const order = await Order.findByIdAndDelete(orderId);
 
-        res.status(202).json(order);
+        res.status(200).json(order);
     } catch (error) {
         res.status(500).json({ "Message": "Order not found!" })
     }

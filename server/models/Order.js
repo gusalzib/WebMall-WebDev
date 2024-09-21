@@ -20,7 +20,7 @@ var orderScehma = new Schema({
     total_sum: { type: Number },
     status: { type: String },
     store_id: { type: String },
-    order_date: { type: Date },
+    order_date: { type: String },
     payment_id: { type: String }, 
 
 })

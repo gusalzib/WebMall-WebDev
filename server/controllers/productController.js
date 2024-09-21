@@ -42,7 +42,7 @@ exports.deleteSpecificProduct = async (req, res) => {
     try {
         const productID = req.params.productID;
         const deletedProduct = await Product.findByIdAndDelete(productID);
-        res.status(202).json(deletedProduct);// 202 mean Accepted the request with no problems
+        res.status(200).json(deletedProduct);// 202 mean Accepted the request with no problems
     } catch (error) {
         res.status(500).json({ "Message": "Failed to delete product please try again or contact support." });
     }
@@ -52,7 +52,7 @@ exports.deleteSpecificProduct = async (req, res) => {
 exports.deleteAllProducts = async (req, res) => {
     try {
         const deletedProduct = await Product.deleteMany({});
-        res.status(202).json(deletedProduct);// 202 mean Accepted the request with no problems
+        res.status(200).json(deletedProduct);// 202 mean Accepted the request with no problems
     } catch (error) {
         res.status(500).json({ "Message": "Failed to delete products please try again or contact support." })
     }
