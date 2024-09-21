@@ -2,20 +2,56 @@ var mongoose = require('mongoose');
 var Schema = mongoose.Schema;
 // remove store_name from the ER diagram!
 // payment_id so that the order can be linked to the payment
+
+//ref references the schema of the objectId
 var orderScehma = new Schema({
-    buyer_id: {type: String}, 
+    buyer_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Buyer'
+    }, 
     products: [{
-        product_id: { bsonType: "objectId"},
-        product_quantity: { type: Number},
-        product_price: {type: Number}
+        product_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Product'
+        },
+        product_quantity: {
+            type: Number, 
+            min: [0, 'cannot be ngative value']
+        },
+        product_price: {
+            type: Number,
+            min: [0, 'cannot be ngative value']
+        }
     }], 
-    shipping_address: { type: String, required: true }, 
-    order_number: { type: String, required: true },
-    total_sum: { type: Number, required: true, min: [0, 'cannot be ngative value'] },
-    status: { type: String, required: true },
-    store_id: { type: String, required: true },
-    order_date: { type: String, required: true },
-    payment_id: { type: String, required: true }, 
+    shipping_address: {
+        type: String,
+        required: true
+    }, 
+    order_number: {
+        type: String,
+        required: true
+    },
+    total_sum: {
+        type: Number, required: true,
+        min: [0, 'cannot be ngative value']
+    },
+    status: {
+        type: String, required: true,
+        enum: ['pending', 'delivered', 'cancelled']
+    },
+    store_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        required: true,
+        ref: 'Store'
+    },
+    order_date: {
+        type: String,
+        required: true
+    },
+    payment_id: {
+        type: String,
+        required: true
+    } 
 
 })
     // the old schema

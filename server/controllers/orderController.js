@@ -2,6 +2,10 @@
 
 //post/create an order instance in the database
 const Order = require("../models/Order.js");
+var Buyer = require("../models/Buyer.js");
+var Store = require("../models/Store.js");
+
+var storeId = '66eee5a8089c9540b45d570d';
 
 exports.createOrder = async (req, res) => {
 

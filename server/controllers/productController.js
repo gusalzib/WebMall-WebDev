@@ -1,6 +1,7 @@
 /* ===============================PRODUCT ENDPOINT========================================== */
 var Product = require("../models/Product.js");
 
+
 exports.createProduct = async (req, res) => {
     try {
         const newProduct = new Product();
