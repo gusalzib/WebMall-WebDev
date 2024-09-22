@@ -120,3 +120,18 @@ exports.removeProduct = async (req, res) => {
     }
 
 }
+exports.emptyCart = async (req, res) => {
+    const cartId = await req.params.cart_id;
+    const cart = await Cart.findById(cartId);
+
+    if (cart.products){
+        const updatedCart = await Cart.findOneAndUpdate(
+            {_id: cartId},
+            {$set: {products : [] }},
+            {new:true}
+            )    
+        res.status(200).json(updatedCart);
+    }else{
+        res.status(200).json({"Message": "Cart is empty"});
+    }
+}

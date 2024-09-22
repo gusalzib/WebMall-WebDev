@@ -133,7 +133,7 @@ app.delete("/buyers", deleteAllBuyers);
 // });
 
 /* ===============================CART ENDPOINT========================================== */
-const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct } = require('./controllers/cartController.js');
+const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
 app.post("/carts", createCart);
 app.delete("/carts",deleteAllCarts);
@@ -142,7 +142,7 @@ app.get("/carts",getAllCarts);
 app.get("/carts/:cart_id", getCartById);
 app.put("/carts/:cart_id", putProductInCart);
 app.put("/carts/removeProduct/:cart_id", removeProduct);
-
+app.put("/carts/removeAllProducts/:cart_id",emptyCart)
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
