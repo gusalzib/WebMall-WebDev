@@ -29,109 +29,140 @@ exports.deleteCartById = async (req, res) => {  //delete a cart (only used for p
 }
 
 exports.deleteAllCarts = async (req, res) => {
-const deletedCarts =await Cart.deleteMany({});
-res.status(200).json({deletedCarts});
-
+    try{
+    const deletedCarts =await Cart.deleteMany({});
+    res.status(200).json({deletedCarts});
+    } catch (error){
+        res.status(404).json({"Message" : "No carts found."})
+    }
 }
 
 exports.getAllCarts = async (req, res) => {
-    const carts = await Cart.find();
-    res.status(200).json({carts});
+    try{
+        const carts = await Cart.find();
+        if(carts.length >0){
+            res.status(200).json({carts});
+            console.log(carts.length);
+        }else{
+            res.status(404).json({"Message" : "No carts found"})
+        }
+    }catch (error){
+        res.status(404).json({"Message" : "No carts found"})
+    }
 }
 exports.getCartById = async (req, res) => {
-    const cartId = req.params.cart_id;
-    const carts = await Cart.find({_id : cartId});
-    res.status(200).json({carts});
+    try{
+        const cartId = req.params.cart_id;
+        const carts = await Cart.find({_id : cartId});
+        res.status(200).json({carts});
+    } catch (error){
+        res.status(404).json({"Message" : "Cart not found."})
+    }
 }
 
 
 exports.putProductInCart = async (req, res) => {  
-    const cartId = req.params.cart_id;
-    const cart = await Cart.findById( cartId);
-    const productId = req.body.productID;
+    try{
+        const cartId = req.params.cart_id;
+        const cart = await Cart.findById( cartId);
+        const productId = req.body.productID;
+            try {
+            const product = await cart.products.find(products => products.product_id === productId);
+            const productPrice = await Product.findById(productId).then(product => product.price);
+            const cartTotalsum = cart.total_sum;
+            const new_sum = cartTotalsum + productPrice;
 
-    const product = await cart.products.find(products => products.product_id === productId);
-    const productPrice = await Product.findById(productId).then(product => product.price);
-    const cartTotalsum = cart.total_sum;
-    const new_sum = cartTotalsum + productPrice;
-
-    if(product) {
-        const newQuantity =  product.product_quantity +1 ;   
-        const updatedQuantity = await Cart.findOneAndUpdate(
-            {_id: cartId, "products.product_id" : productId},
-            {$set:{"products.$.product_quantity": newQuantity}},
-            {new:true}
-            )    
-        updatedCart = await Cart.findById(cartId);
-        updatedCart.total_sum = new_sum;
-        await updatedCart.save();
-    
-    } else {
-        const myProduct = {
-            product_id : productId,
-            product_quantity : 1,
-            product_price : productPrice
-            } 
-        updatedCart = await Cart.findByIdAndUpdate(cartId,
-            {
-                $push: { products: myProduct,
-            },
-                total_sum : new_sum,
-            },
-            {new: true}   
-        );
-        await updatedCart.save();
+            if(product) {
+                const newQuantity =  product.product_quantity +1 ;   
+                const updatedQuantity = await Cart.findOneAndUpdate(
+                    {_id: cartId, "products.product_id" : productId},
+                    {$set:{"products.$.product_quantity": newQuantity}},
+                    {new:true}
+                    )    
+                updatedCart = await Cart.findById(cartId);
+                updatedCart.total_sum = new_sum;
+                await updatedCart.save();
+            
+            } else {
+                const myProduct = {
+                    product_id : productId,
+                    product_quantity : 1,
+                    product_price : productPrice
+                    } 
+                updatedCart = await Cart.findByIdAndUpdate(cartId,
+                    {
+                        $push: { products: myProduct,
+                    },
+                        total_sum : new_sum,
+                    },
+                    {new: true}   
+                );
+                await updatedCart.save();
+            }
+            res.status(200).json(updatedCart);
+        } catch (error){
+            res.status(404).json({"Message" : "Product not found."})
+        }
+    } catch (error){
+        res.status(404).json({"Message" : "Cart is not found."});
     }
-    res.status(200).json(updatedCart);
 }
 
 exports.removeProduct = async (req, res) => {
-    const cartId = await req.params.cart_id;
-    const productId = await req.body.product_ID;
-    const cart = await Cart.findById(cartId);
-    const product = await cart.products.find(products => products.product_id === productId);
-    const productPrice = await Product.findById(productId).then(product => product.price);
-    const new_sum = cart.total_sum - productPrice;
-    var updatedCart = "";
-    
-    if (product){
-        if (product.product_quantity >=2){
-            const newQuantity =  product.product_quantity -1 ;   
-            const updatedQuantity = await Cart.findOneAndUpdate(
-                {_id: cartId, "products.product_id" : productId},
-                {$set:{"products.$.product_quantity": newQuantity}},
-                {new:true}
-                )    
-            updatedCart = await Cart.findById(cartId);
-            updatedCart.total_sum = new_sum;
-            await updatedCart.save();
-            res.status(200).json(updatedCart);
+    try {
+        const cartId = await req.params.cart_id;
+        const productId = await req.body.product_ID;
+        const cart = await Cart.findById(cartId);
+        const product = await cart.products.find(products => products.product_id === productId);
+        const productPrice = await Product.findById(productId).then(product => product.price);
+        const new_sum = cart.total_sum - productPrice;
+        var updatedCart = "";
+        
+        if (product){
+            if (product.product_quantity >=2){
+                const newQuantity =  product.product_quantity -1 ;   
+                const updatedQuantity = await Cart.findOneAndUpdate(
+                    {_id: cartId, "products.product_id" : productId},
+                    {$set:{"products.$.product_quantity": newQuantity}},
+                    {new:true}
+                    )    
+                updatedCart = await Cart.findById(cartId);
+                updatedCart.total_sum = new_sum;
+                await updatedCart.save();
+                res.status(200).json(updatedCart);
 
-        } else if (product.product_quantity <=1){
-            updatedCart = await Cart.findOneAndUpdate(
-                {_id: cartId, "products.product_id" : productId},
-                {$pull: {products : {product_id : productId}}},
-                {new:true}
-                )    
-            res.status(200).json(updatedCart);
-        } 
-    }else {
-        res.status(404).json({"Message": "Product not found!"})
+            } else if (product.product_quantity <=1){
+                updatedCart = await Cart.findOneAndUpdate(
+                    {_id: cartId, "products.product_id" : productId},
+                    {$pull: {products : {product_id : productId}}},
+                    {new:true}
+                    )    
+                res.status(200).json(updatedCart);
+            } 
+        }else {
+            res.status(404).json({"Message": "Product not found!"})
+        }
+    } catch (error) {
+        res.status(404).json({"Message": "Cart not found!"})
     }
-
 }
-exports.emptyCart = async (req, res) => {
-    const cartId = await req.params.cart_id;
-    const cart = await Cart.findById(cartId);
 
-    if (cart.products){
-        const updatedCart = await Cart.findOneAndUpdate(
-            {_id: cartId},
-            {$set: {products : [] }},
-            {new:true}
-            )    
-        res.status(200).json(updatedCart);
-    }else{
-        res.status(200).json({"Message": "Cart is empty"});
+exports.emptyCart = async (req, res) => {
+    try {
+        const cartId = await req.params.cart_id;
+        const cart = await Cart.findById(cartId);
+
+        if (cart.products.lenght > 0){
+            const updatedCart = await Cart.findOneAndUpdate(
+                {_id: cartId},
+                {$set: {products : [] }},
+                {new:true}
+                )    
+            res.status(200).json(updatedCart);
+        }else{
+            res.status(200).json({"Message": "Cart is empty"});
+        }
+    } catch (error) {
+        res.status(404).json({"Message" : "Cart not found"})
     }
 }
