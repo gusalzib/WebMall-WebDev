@@ -16,24 +16,32 @@ var orderScehma = new Schema({
         },
         product_quantity: {
             type: Number, 
-            min: [0, 'cannot be ngative value']
+            min: [0, 'cannot be negative value']
         },
         product_price: {
             type: Number,
-            min: [0, 'cannot be ngative value']
+            min: [0, 'cannot be negative value']
         }
     }], 
-    shipping_address: {
+    street: {
         type: String,
         required: true
     }, 
+    city: {
+        type: String,
+        required: true
+    },
+    zipcode: {
+        type: String,
+        required: true
+    },
     order_number: {
         type: String,
         required: true
     },
     total_sum: {
         type: Number, required: true,
-        min: [0, 'cannot be ngative value']
+        min: [0, 'cannot be negative value']
     },
     status: {
         type: String, required: true,
@@ -45,7 +53,7 @@ var orderScehma = new Schema({
         ref: 'Store'
     },
     order_date: {
-        type: String,
+        type: Date,
         required: true
     },
     payment_id: {

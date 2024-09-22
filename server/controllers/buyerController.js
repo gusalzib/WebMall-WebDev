@@ -44,7 +44,7 @@ exports.createbuyer = async (req, res) => {
         buyer_id = newBuyer._id;
         createBuyerCart(buyer_id);
 
-        res.status(201).json(newBuyer);
+        res.status(200).json(newBuyer);
         
 
     } catch (error) {
