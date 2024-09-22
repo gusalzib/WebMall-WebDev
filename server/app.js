@@ -133,7 +133,7 @@ app.delete("/buyers", deleteAllBuyers);
 // });
 
 /* ===============================CART ENDPOINT========================================== */
-const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById } = require('./controllers/cartController.js');
+const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct } = require('./controllers/cartController.js');
 
 app.post("/carts", createCart);
 app.delete("/carts",deleteAllCarts);
@@ -141,7 +141,7 @@ app.delete("/carts/:cart", deleteCartById);
 app.get("/carts",getAllCarts);
 app.get("/carts/:cart_id", getCartById);
 app.put("/carts/:cart_id", putProductInCart);
-
+app.put("/carts/removeProduct/:cart_id", removeProduct);
 
 app.listen(port, function(err) {
     if (err) throw err;

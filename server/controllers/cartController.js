@@ -56,10 +56,7 @@ exports.putProductInCart = async (req, res) => {
     const new_sum = cartTotalsum + productPrice;
 
     if(product) {
-
-        //const productToUpdate = cart.find(products => products.products_id === productID);
         const newQuantity =  product.product_quantity +1 ;   
-        console.log("this is the quantity" + newQuantity);  
         const updatedQuantity = await Cart.findOneAndUpdate(
             {_id: cartId, "products.product_id" : productId},
             {$set:{"products.$.product_quantity": newQuantity}},
@@ -67,11 +64,9 @@ exports.putProductInCart = async (req, res) => {
             )    
         updatedCart = await Cart.findById(cartId);
         updatedCart.total_sum = new_sum;
-        console.log ("if number > 0 works ");
         await updatedCart.save();
     
     } else {
-        console.log(" THERE IS NO PRODUCT ");
         const myProduct = {
             product_id : productId,
             product_quantity : 1,
@@ -88,4 +83,40 @@ exports.putProductInCart = async (req, res) => {
         await updatedCart.save();
     }
     res.status(200).json(updatedCart);
+}
+
+exports.removeProduct = async (req, res) => {
+    const cartId = await req.params.cart_id;
+    const productId = await req.body.product_ID;
+    const cart = await Cart.findById(cartId);
+    const product = await cart.products.find(products => products.product_id === productId);
+    const productPrice = await Product.findById(productId).then(product => product.price);
+    const new_sum = cart.total_sum - productPrice;
+    var updatedCart = "";
+    
+    if (product){
+        if (product.product_quantity >=2){
+            const newQuantity =  product.product_quantity -1 ;   
+            const updatedQuantity = await Cart.findOneAndUpdate(
+                {_id: cartId, "products.product_id" : productId},
+                {$set:{"products.$.product_quantity": newQuantity}},
+                {new:true}
+                )    
+            updatedCart = await Cart.findById(cartId);
+            updatedCart.total_sum = new_sum;
+            await updatedCart.save();
+            res.status(200).json(updatedCart);
+
+        } else if (product.product_quantity <=1){
+            updatedCart = await Cart.findOneAndUpdate(
+                {_id: cartId, "products.product_id" : productId},
+                {$pull: {products : {product_id : productId}}},
+                {new:true}
+                )    
+            res.status(200).json(updatedCart);
+        } 
+    }else {
+        res.status(404).json({"Message": "Product not found!"})
+    }
+
 }
