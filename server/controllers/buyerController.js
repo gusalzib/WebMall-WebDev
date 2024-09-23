@@ -1,38 +1,38 @@
 /* ===============================BUYER ENDPOINTS========================================== */
 const Buyer = require("../models/Buyer.js");
+var Cart = require("../models/Cart.js");
+const emailValidator = require('validator');
+
 
 exports.sample = async (req, res) => {
     
 };
 
-var buyer_id = "";
+
 exports.createbuyer = async (req, res) => {
     try {
         const newBuyer = new Buyer();
 
         const buyerFname = req.body.fname;
         const buyerMinit = req.body.minit;
-        const BuyerLname = req.body.lname;
-        const BuyerPhoneNumber = req.body.phone_number;
+        const buyerLname = req.body.lname;
+        const buyerPhoneNumber = req.body.phone_number;
         const buyerEmail = req.body.email;
         const buyerStreet = req.body.street;
         const buyerZipcode = req.body.zipcode;
         const buyerCity = req.body.city;
         const buyerPassword = req.body.password;
+        
+        if (!buyerFname || !buyerMinit || !buyerLname || !buyerPhoneNumber || !buyerEmail || !buyerStreet
+            || !buyerZipcode || !buyerCity || !buyerPassword) {
+                res.status(400).send("Missing buyer information.");
+                return;
+        }    
 
-        const checkEmail = (buyerEmail) => {
-            return buyerEmail.match(/^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
-        };
-        //make sure the fields are not empty or null
-        if (!buyerFname || !buyerMinit || !BuyerLname || !BuyerPhoneNumber || !buyerEmail || !buyerStreet || !buyerZipcode || !buyerCity || !buyerPassword) {
-            res.send("Missing buyer information!");
-        } else if (!checkEmail) {
-            res.json({ "Message": "Invalid email." });
-        }
         newBuyer.fname = buyerFname;
         newBuyer.minit = buyerMinit;
-        newBuyer.lname = BuyerLname;
-        newBuyer.phone_number = BuyerPhoneNumber;
+        newBuyer.lname = buyerLname;
+        newBuyer.phone_number = buyerPhoneNumber;
         newBuyer.email = buyerEmail;
         newBuyer.street = buyerStreet;
         newBuyer.zipcode = buyerZipcode;
@@ -40,15 +40,48 @@ exports.createbuyer = async (req, res) => {
         newBuyer.password = buyerPassword;
 
         await newBuyer.save();
+        console.log(newBuyer._id)
+        var buyerId = newBuyer._id;
+        if (!buyerId) {
+            res.status(400).json({ "Message": "Could not find buyer ID" });
+            return; 
+        }
+        
+        const newCart = new Cart();
 
-        buyer_id = newBuyer._id;
-        createBuyerCart(buyer_id);
+        const buyer_id = buyerId;
+        const products = [];
+        const total_sum = 0;
 
-        res.status(201).json(newBuyer);
+        if (!buyer_id || (total_sum != 0)) {
+            res.status(400).json({ "Message": "Please fill in empty fields!" });
+            return;
+        }
+
+        newCart.buyer_id = buyer_id;
+        newCart.products = products;
+        newCart.total_sum = total_sum;
+
+        await newCart.save();    
+
+        res.status(200).json({
+            buyerID: buyerId,
+            cartID: newCart._id
+        });
         
 
     } catch (error) {
-        res.status(500).send(error);
+
+        if (error.name === 'ValidatorError') {
+            //catches the invalid email error
+            res.status(400).json({ error: error.errors });
+            return;
+        } else if (error._message === 'buyers validation failed') {
+            // catches the invalid password error
+            res.status(400).json({ error: error.errors });
+            return;
+        }
+        res.status(500).json({ "Message": "Buyer could not be registered" });
     }
 
 };
@@ -57,39 +90,77 @@ exports.createbuyer = async (req, res) => {
 /* The Cart object should created only when a buyer is registered. This is why, we created this method which is called whenever a 
 buyer post request is made to create a buyer and at the same time create cart which contains in it the buyer id that it belongs to. */
 
-var Cart = require("../models/Cart.js");
 
-async function createBuyerCart(buyerId) {
-    const newCart = new Cart();
 
-    const buyer_id = buyerId;
-    const products = [];
-    const total_sum = 0;
+// async function createBuyerCart(buyerId) {
 
-    newCart.buyer_id = buyer_id;
-    newCart.products = products;
-    newCart.total_sum = total_sum;
+//     try {
+        
+    
+//         const newCart = new Cart();
 
-    await newCart.save();
-}
+//         const buyer_id = buyerId;
+//         const products = [];
+//         const total_sum = 0;
+
+//         if (!buyer_id || (total_sum != 0)) {
+//             res.status(400).json({ "Message": "Please fill in empty fields!" });
+//         }
+
+//         newCart.buyer_id = buyer_id;
+//         newCart.products = products;
+//         newCart.total_sum = total_sum;
+
+//         await newCart.save();       
+//     } catch (error) {
+//         res.status(400).json({ "Message": "Failed to create cart. Try again!" });
+//     }
+
+// }
 
 //find the cart by buyer id. fetch the cart id and then delete the cart by its id. 
 async function deleteCartWithBuyer(buyerId) {
+
     const cart = await Cart.findOne({ "buyer_id": buyerId });
+    if (!cart) {
+        return { success: false, message: "Cart does not exist" };
+    }
     const cart_id = cart._id;
-    await Cart.findByIdAndDelete(cart_id);
+    if (!cart_id) {
+        return { success: false, message: "Cart does not exist" };
+    }
+    await Cart.findByIdAndDelete(cart_id);      
+    return { success: true, message: "Cart deleted successfully" };
+
 }
 
 
 exports.deleteSpecificBuyer = async (req, res) => {
     try {
+
         const buyerId = req.params.buyer_id;
-        deleteCartWithBuyer(buyerId);
+        if (!buyerId) {
+            res.status(400).json({ "Message": "Buyer does not exist" });
+            return;
+        }
+
         const buyer = await Buyer.findByIdAndDelete(buyerId);
-        
+        if (!buyer) {
+            res.status(400).json({ "Message": "Could not find buyer by ID. Please make sure buyer exists." });
+            return;
+        }
+
+        const deleteCartResult = await deleteCartWithBuyer(buyerId);
+
+        if (!deleteCartResult.success) {
+            res.status(400).json({ "Message": deleteCartResult.message });
+            return;
+        }
+
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(500).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ "Message": "Buyer not found!" });
+        return;
     } 
 };
 
@@ -100,7 +171,7 @@ exports.deleteAllBuyers = async (req, res) => {
         res.status(200).json(result);
     } catch (error) {
         console.error("Error deleting all buyers: ", error);  
-        res.status(500).json({ "Message": "Could not delete buyers!" });
+        res.status(400).json({ "Message": "Could not delete buyers!" });
     }
 };
 
@@ -178,4 +249,6 @@ exports.patchSpecificBuyer = async (req, res) => {
         res.status(500).json({ "Message": "Buyer not found!" })
     }
 };
+
+
 

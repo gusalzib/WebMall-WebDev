@@ -1,6 +1,7 @@
 /* ===============================PRODUCT ENDPOINT========================================== */
 var Product = require("../models/Product.js");
 
+
 exports.createProduct = async (req, res) => {
     try {
         const newProduct = new Product();
@@ -14,26 +15,34 @@ exports.createProduct = async (req, res) => {
         const productDescription = req.body.description;
         const productImage = req.body.image;
         const productQuantity = req.body.quantity;
+                
+        var productValidation = validateProduct(productName, productPrice, productDiscount, productCategory, productColor, productSize, productQuantity,
+            productDescription, productImage);
         
+        if (!productValidation.success) {
+            res.status(400).json({ "Message": productValidation.message });
+            return;
+        }
 
         newProduct.name = productName;
         newProduct.category = productCategory;
-        newProduct.price = productPrice
-        newProduct.discount = productDiscount
-        newProduct.size = productSize
-        newProduct.color = productColor
-        newProduct.quantity = productQuantity
-        newProduct.description = productDescription
-        newProduct.image = productImage
-        
+        newProduct.price = productPrice;
+        newProduct.discount = productDiscount;
+        newProduct.size = productSize;
+        newProduct.color = productColor;
+        newProduct.quantity = productQuantity;
+        newProduct.description = productDescription;
+        newProduct.image = productImage;
 
         // here we are telling it to wait for the data to actually be stored before returning any responses to the user. the Async keyword is needed if we want to use the await.
         await newProduct.save();// This is THE function that stores the variables into the collection on the DB
 
-        // 201 code indictes Create successfully
-        res.status(201).json(newProduct);
+        res.status(200).json(newProduct);
     } catch (error) {
+        console.log(error)
         res.status(500).json({ "Message": "Failed to create product please try again or contact support." });
+        return;
+
     }
 }; 
 
@@ -41,10 +50,22 @@ exports.createProduct = async (req, res) => {
 exports.deleteSpecificProduct = async (req, res) => {
     try {
         const productID = req.params.productID;
+        
+        if (!productID) {
+            res.status(400).send("Product does not exist.");
+            return;
+        }
+
         const deletedProduct = await Product.findByIdAndDelete(productID);
-        res.status(200).json(deletedProduct);// 202 mean Accepted the request with no problems
+
+        if (!deletedProduct) {
+            res.status(400).send("Product is not deleted. Please try again.");
+            return;
+        }
+        res.status(200).json(deletedProduct);
     } catch (error) {
         res.status(500).json({ "Message": "Failed to delete product please try again or contact support." });
+        return;
     }
 };
 
@@ -52,10 +73,16 @@ exports.deleteSpecificProduct = async (req, res) => {
 exports.deleteAllProducts = async (req, res) => {
     try {
         const deletedProduct = await Product.deleteMany({});
+
+        if (!deletedProduct) {
+            res.status(400).send("Products could not be deleted. Please try again.");
+            return;
+        }
         res.status(200).json(deletedProduct);// 202 mean Accepted the request with no problems
     } catch (error) {
         console.error("Error deleting all buyers: ", error);  
-        res.status(400).json({ "Message": "Failed to delete products please try again or contact support." })
+        res.status(400).json({ "Message": "Failed to delete products please try again or contact support." });
+        return;
     }
 }
 
@@ -64,10 +91,14 @@ exports.getAllProducts = async (req, res) => {
     try {
         const products = await Product.find();
 
+        if (!products) {
+            res.status(404).send("Product was not found");
+            return;
+        }
         res.status(200).json(products);
     } catch (error) {
         res.status(500).json({ "Message": "Products not found!" });
-
+        return;
     }
 };
 
@@ -78,33 +109,83 @@ exports.getSpecificProduct = async (req, res) => {
         //console.log(productID);
         if (!productID) {
             res.status(404).json({ "Message": "product does not exist!" });
+            return;
         }
         const product = await Product.findById(productID);
         if (!product) {
             res.status(404).json({ "Message": "product does not exist!" });
+            return;
         }
         res.status(200).json(product);
     } catch (error) {
-        res.status(204).json({ "Message": "Product not found!" });
+        res.status(500).json({ "Message": "Product not found!" });
+        return;
     }
 };
 
+function validateProduct(name, price, discount, category, color, size, quantity, description, image) {
+    
+        if (!name || !price || !discount || !category || !color || !size || !quantity || !description || !image) {
+            
+            return { success: false, message: "Missing product information." };
+            
+        } else if (typeof discount != "number" ||typeof price != "number"||typeof quantity!= "number") {
+            
+            return { success: false, message: "Quantity, price and discount must be a number value." };
+            
+        }else if (price < 0 || discount < 0 || quantity < 0) {
+            
+            return {success: false, message: "Cannot enter a negative value"};
+        } 
+        else if ((name.length > 100)) {
+            
+            return { success: false, message: "Product name is too long." };
+            
+        } else if ((description.length > 700)) {
+            
+            return { success: false, message: "Product description is too long." };
+            
+        }else if (discount > 100) {
+            
+            return { success: false, message: "Max discount is 100%" };
+            
+        } else {
+            return {success: true, message: "Success"};
+    }
+}
 
 
 exports.updateSpecificProduct = async (req, res) => {
     try {
         const productId = req.params.productID;
+        if (!productId) {
+            res.status(404).json({ "Message": "product does not exist!" });
+            return;
+        }
+
+        var name = req.body.name;
+        var price = req.body.price;
+        var discount = req.body.discount;
+        var category = req.body.category;
+        var color = req.body.color;
+        var size = req.body.size;
+        var quantity = req.body.quantity;
+        var description = req.body.description;
+        var image = req.body.image;
+        
+        validateProduct(name, price, discount, category, color, size, quantity, description, image);
+
         const updatedProduct = await Product.findByIdAndUpdate(productId,
             {
-                name: req.body.name,
-                price: req.body.price,
-                discount: req.body.discount,
-                category: req.body.category,
-                color: req.body.color,
-                size: req.body.size,
-                quantity: req.body.quantity,
-                description: req.body.description,
-                image: req.body.image,
+                name: name,
+                price: price,
+                discount: discount,
+                category: category,
+                color: color,
+                size: size,
+                quantity: quantity,
+                description: description,
+                image: image,
             },
             { new: true }
         );
@@ -112,7 +193,8 @@ exports.updateSpecificProduct = async (req, res) => {
 
         res.status(200).json(updatedProduct);
     } catch (error) {
-        res.status(500).json({ "Message": "Product not found!" })
+        res.status(500).json({ "Message": "Product not found!" });
+        return;
     }
 };
 
@@ -120,17 +202,35 @@ exports.updateSpecificProduct = async (req, res) => {
 exports.patchSpecificProduct = async (req, res) => {
     try {
         const productId = req.params.productID;
+        if (!productId) {
+            res.status(400).send("Product was not found.");
+            return;
+        }
+
+
+        var name = req.body.name;
+        var price = req.body.price;
+        var discount = req.body.discount;
+        var category = req.body.category;
+        var color = req.body.color;
+        var size = req.body.size;
+        var quantity = req.body.quantity;
+        var description = req.body.description;
+        var image = req.body.image;
+        
+        validateProduct(name, price, discount, category, color, size, quantity, description, image);
+
         const patchedProduct = await Product.findByIdAndUpdate(productId,
             {   
-                name: req.body.name,
-                price: req.body.price,
-                discount: req.body.discount,
-                category: req.body.category,
-                color: req.body.color,
-                size: req.body.size,
-                quantity: req.body.quantity,
-                description: req.body.description,
-                image: req.body.image,
+                name: name,
+                price: price,
+                discount: discount,
+                category: category,
+                color: color,
+                size: size,
+                quantity: quantity,
+                description: description,
+                image: image,
             }
         );
         

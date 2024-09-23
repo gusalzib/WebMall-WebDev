@@ -111,7 +111,7 @@ app.patch("/orders/:order_id", patchSpecificOrder);
 const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
 
 app.post("/buyers", createbuyer);
-
+app.post("/carts/:cart_id/buyers", createbuyer);
 
 app.get("/buyers", getAllBuyers);
 app.get("/buyers/:buyer_id", getSpecificBuyer);
@@ -140,8 +140,8 @@ app.delete("/carts",deleteAllCarts);
 app.delete("/carts/:cart", deleteCartById);
 app.get("/carts",getAllCarts);
 app.get("/carts/:cart_id", getCartById);
-app.put("/carts/:cart_id", putProductInCart);
-app.put("/carts/removeProduct/:cart_id", removeProduct);
+app.put("/carts/:cart_id/:product_id", putProductInCart);
+app.put("/carts/removeProduct/:cart_id/:product_id", removeProduct);
 app.put("/carts/removeAllProducts/:cart_id",emptyCart)
 
 /* ===============================ARCHIVE ENDPOINT========================================== */

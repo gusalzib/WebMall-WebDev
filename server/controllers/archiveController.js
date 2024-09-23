@@ -30,9 +30,9 @@ exports.getAllArchives = async (req, res) => {
     try {   
         const archives = await Archive.find();
         if(!archives.length == 0){
-            res.status(202).json(archives);
+            res.status(200).json(archives);
         }else{
-            res.status(202).json({"Message" : "There is no archive "});
+            res.status(200).json({"Message" : "There is no archive "});
         }
     }catch (error){
         res.status(404).json({"Message" : "No archives found."})

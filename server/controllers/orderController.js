@@ -1,31 +1,60 @@
 /* ===============================Orders ENDPOINTS========================================== */
-
+const mongoose = require('mongoose');
 //post/create an order instance in the database
 const Order = require("../models/Order.js");
+var Buyer = require("../models/Buyer.js");
+var Store = require("../models/Store.js");
+var Cart = require("../models/Cart.js");
+
+var storeId = '66eee5a8089c9540b45d570d';
+var order_counter = 1;
+// var order_number = Store.store_name + order_counter;
+var tempOrderNumber = 'myStore353';
+
 
 exports.createOrder = async (req, res) => {
+    var cartId = req.body.cart_id;
+    var buyerId = req.body.buyer_id;
+    console.log("This is cart id " + cartId)
+    console.log("This is buyer id "+buyerId)
+    var cart = await Cart.findById(cartId);
+    var buyer = await Buyer.findById(buyerId);
 
+   
+    
+    var storeId = req.body.store_id;
+        // console.log(cart);
+        // console.log(buyer);
     try {
         const newOrder = new Order();
 
-        const orderBuyerID = req.body.buyer_id;
-        const purchasedProducts = req.body.products;
-        const orderShippingAddress = req.body.shipping_address;
-        const orderNumber = req.body.order_number;
-        const total_sum = req.body.total_sum;
+        const orderBuyerID = buyerId;
+        const orderStreet = buyer.street;
+        const orderCity = buyer.city;
+        const orderZipcode = buyer.zipcode;
+        const orderNumber = tempOrderNumber;
+        const total_sum = cart.total_sum;
         const orderStatus = req.body.status;
-        const orderStoreId = req.body.store_id;
-        const orderDate = req.body.order_date;
+        const orderStoreId = storeId;
+        const orderDate = new Date(req.body.order_date);
         const orderPaymentId = req.body.payment_id;
 
-        //make sure the fields are not empty or null
-        if (!orderBuyerID || !orderShippingAddress || !purchasedProducts || !orderNumber || !total_sum || !orderStatus || !orderStoreId || !orderDate || !orderPaymentId) {
-            res.send("Missing order information!");
-        }
+        // console.log("variables");        
+        // console.log(orderBuyerID);
+        // console.log(orderNumber);
+        // console.log(total_sum);
+        // console.log(orderStatus);
+        // console.log(orderStoreId);
+        // console.log(orderDate);
+        // console.log(orderPaymentId);
+
+
+        validateOrder(res, orderBuyerID, cartId, orderStoreId, orderDate, orderNumber, orderPaymentId, orderStatus);
 
         newOrder.buyer_id = orderBuyerID;
-        newOrder.products = purchasedProducts;
-        newOrder.shipping_address = orderShippingAddress;
+        newOrder.street = orderStreet;
+        newOrder.city = orderCity;
+        newOrder.zipcode = orderZipcode;
         newOrder.order_number = orderNumber;
         newOrder.total_sum = total_sum;
         newOrder.status = orderStatus;
@@ -34,9 +63,29 @@ exports.createOrder = async (req, res) => {
         newOrder.payment_id = orderPaymentId;
 
         await newOrder.save();
-
-        res.status(201).json(newOrder);
+        // console.log(newOrder._id);
+        // console.log(productsArray);
+            console.log(cart.products)
+         if (!(cart.products.length === 0)) {
+            var productsArray = cart.products;
+            var order = await Order.findByIdAndUpdate(newOrder._id,
+            {
+                $push: {
+                    products: {
+                        $each: productsArray
+                    }
+                }
+                
+            },
+            {new: true}
+        );
+         } else {
+             res.status(400).json({ "Message": "Cart is empty. Cannot place an empty order." })
+             return;
+        }
+        res.status(200).json(newOrder);
     } catch (error) {
+        console.log(error)
         res.status(500).send({ "Error message": "Failed to place an order please try again or contact support." });
     }
 
@@ -46,6 +95,10 @@ exports.getAllOrders = async (req, res) => {
     try {
         const orders = await Order.find();
         console.log(orders);// print the objects in the console to debug
+        if (!orders) {
+            res.status(404).json({ "Message": "Could not fetch orders" });
+            return;
+        }
         res.status(200).json(orders);
     } catch (error) {
         res.status(500).json({ "Error message": "Could not fetch orders", error });
@@ -56,10 +109,15 @@ exports.getSpecificOrder = async (req, res) => {
     try {
         const orderId = req.params.order_id;
         if (!orderId) {
-            res.status(500).json({"Message": "order id does not exist!"})
+            res.status(400).json({"Message": "order id does not exist!"})
         }
 
         const order = await Order.findById(orderId);
+        if (!order) {
+            res.status(404).json({ "Message": "Order does not exist!" });
+            return;
+        }
+
         console.log(order);// print the objects in the console to debug
         res.status(200).json(order);
 
@@ -73,8 +131,12 @@ exports.deleteAllOrders = async (req, res) => {
         const order = await Order.deleteMany({});
 
         res.status(200).json(order);
+        if (!order) {
+            res.status(404).json({ "Message": "Order does not exist!" });
+            return;
+        }
     } catch (error) {
-        res.status(500).json({ "Message": "Order not found!" })
+        res.status(400).json({ "Message": "Order not found!" })
     }
 };
 
@@ -82,8 +144,15 @@ exports.deleteAllOrders = async (req, res) => {
 exports.deleteSpecificOrder = async (req, res) => {
     try {
         const orderId = req.params.order_id;
+        if (!orderId) {
+            res.status(400).send("Order was not found.");
+            return;
+        }
         const order = await Order.findByIdAndDelete(orderId);
-
+        if (!order) {
+            res.status(404).json({ "Message": "Order does not exist!" });
+            return;
+        }
         res.status(200).json(order);
     } catch (error) {
         res.status(500).json({ "Message": "Order not found!" })
@@ -96,14 +165,33 @@ exports.updateSpecificOrder = async (req, res) => {
     The $each operator is used in case the body params contain more than one element that need to be added to the array  */
     try {
         const orderId = req.params.order_id;
+        if (!orderId) {
+            res.status(400).send("Order was not found.");
+            return;
+        }
+        var cartId = req.body.cart_id;
+        var cart = await Cart.findById(cartId);
+        var productsArray = cart.products;
+
+        var buyerId = req.body.buyer_id;
+        var storeId = req.body.store_id;
+        var paymentId = req.body.payment_id;
+        var status = req.body.status;
+        var date = new Date(req.body.order_date);
+        var orderNumber = req.body.order_number;
+
+        validateOrder(res, buyerId, cartId, storeId, date, orderNumber, paymentId, status);
+        /* We check the validity of the buyer, cart and store IDs but we do not allow any updates. */
         const order = await Order.findByIdAndUpdate(orderId,
             {
                 $push: {
-                    products: { $each: req.body.products }
+                    products: { $each:  productsArray}
                 },
-                order_date: req.body.order_date,
-                buyer_id: req.body.buyer_id,
-                payment_id: req.body.payment_id
+
+                payment_id: paymentId,
+                status: status,
+                order_date: date,
+                order_number: orderNumber
             },
             { new: true }
         );
@@ -111,7 +199,7 @@ exports.updateSpecificOrder = async (req, res) => {
 
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({ "Message": "Order not found!" })
+        res.status(400).json({ "Message": "Order not found! " + error.stack })
     }
 };
 
@@ -119,17 +207,62 @@ exports.updateSpecificOrder = async (req, res) => {
 exports.patchSpecificOrder = async (req, res) => {
     try {
         const orderId = req.params.order_id;
+        if (!orderId) {
+            res.status(400).send("Order was not found.");
+            return;
+        }
+        var cartId = req.body.cart_id;
+        var cart = await Cart.findById(cartId);
+        var productsArray = cart.products;
+
+        var buyerId = req.body.buyer_id;
+        var storeId = req.body.store_id;
+        var paymentId = req.body.payment_id;
+        var status = req.body.status;
+        var date = new Date(req.body.order_date);
+        var orderNumber = req.body.order_number;
+
+        validateOrder(res, buyerId, cartId, storeId, date, orderNumber, paymentId, status);
+        /* We check the validity of the buyer, cart and store IDs but we do not allow any updates. */
 
         const order = await Order.findByIdAndUpdate(orderId,
-            {   
-                
-                order_date : req.body.order_date,
-                buyer_id: req.body.buyer_id,
-                payment_id: req.body.payment_id
-            }
+            {
+                $push: {
+                    products: { $each:  productsArray}
+                },
+
+                payment_id: paymentId,
+                status: status,
+                order_date: date,
+                order_number: orderNumber
+            },
+            { new: true }
         );
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({"Message": "Order not found!"})
+        res.status(400).json({"Message": "Order not found!"})
     }
 };
+
+function validateOrder(res, buyer_id, cart_id, store_id, order_date, order_number, payment_id, status) {
+
+    if (!buyer_id || !cart_id || !store_id || !order_date || !order_number || !payment_id || !status) {
+            res.status(400).send("Missing order information.");
+            return;
+    }else if (!mongoose.Types.ObjectId.isValid(buyer_id)) {
+            res.status(400).send("Buyer_id is invalid.")
+            return;
+    }else if (!mongoose.Types.ObjectId.isValid(cart_id)) {
+            res.status(400).send("cart_id is invalid.")
+            return;
+    }else if (!mongoose.Types.ObjectId.isValid(store_id)) {
+            res.status(400).send("store_id is invalid.")
+            return;
+    }else if ( !(order_date instanceof Date)) {
+            res.status(400).send("Invalid date format.");
+            return;
+    }else if (!['pending', 'delivered', 'cancelled'].includes(status)) {
+            res.status(400).send("Please enter a valid order status.");
+            return;
+    } 
+}
