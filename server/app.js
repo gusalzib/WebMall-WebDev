@@ -145,10 +145,13 @@ app.put("/carts/removeProduct/:cart_id", removeProduct);
 app.put("/carts/removeAllProducts/:cart_id",emptyCart)
 
 /* ===============================ARCHIVE ENDPOINT========================================== */
-const { createArchive, getAllArchives  } = require('./controllers/archiveController.js');
+const { createArchive, getAllArchives, getBuyersArchive, getArchiveSpecificOrder  } = require('./controllers/archiveController.js');
 
 app.post("/archive", createArchive);
 app.get("/archive", getAllArchives);
+app.get("/archive/buyersArchive", getBuyersArchive);
+app.get("/archive/specificOrder", getArchiveSpecificOrder);
+
 
 
 app.listen(port, function(err) {
