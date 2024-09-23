@@ -2,9 +2,9 @@
 	"info": {
 		"_postman_id": "c2df480b-8da9-4c67-bcce-5855058b1a5d",
 		"name": "server",
-		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
-		"_exporter_id": "38096643",
-		"_collection_link": "https://dazzling-pandas.postman.co/workspace/Dazzling-Pandas-Workspace~27f03e78-c3c7-460c-8656-bd9d6d846b14/collection/38096643-c2df480b-8da9-4c67-bcce-5855058b1a5d?action=share&source=collection_link&creator=38096643"
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38097807",
+		"_collection_link": "https://dazzling-pandas.postman.co/workspace/Dazzling-Pandas-Workspace~27f03e78-c3c7-460c-8656-bd9d6d846b14/collection/38096643-c2df480b-8da9-4c67-bcce-5855058b1a5d?action=share&source=collection_link&creator=38097807"
 	},
 	"item": [
 		{
@@ -59,7 +59,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products"
+						"url": {
+							"raw": "localhost:3000/products",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products"
+							]
+						}
 					},
 					"response": []
 				},
@@ -87,7 +96,16 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/products"
+						"url": {
+							"raw": "localhost:3000/products",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products"
+							]
+						}
 					},
 					"response": []
 				},
@@ -115,7 +133,17 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/products/"
+						"url": {
+							"raw": "localhost:3000/products/",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products",
+								""
+							]
+						}
 					},
 					"response": []
 				},
@@ -147,7 +175,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products/{{productID}}"
+						"url": {
+							"raw": "localhost:3000/products/{{productID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products",
+								"{{productID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -179,7 +217,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products/{{productID}}"
+						"url": {
+							"raw": "localhost:3000/products/{{productID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products",
+								"{{productID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -202,7 +250,17 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/products/"
+						"url": {
+							"raw": "localhost:3000/products/",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products",
+								""
+							]
+						}
 					},
 					"response": []
 				},
@@ -225,7 +283,16 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/products"
+						"url": {
+							"raw": "localhost:3000/products",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products"
+							]
+						}
 					},
 					"response": []
 				},
@@ -278,7 +345,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/products"
+						"url": {
+							"raw": "localhost:3000/products",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products"
+							]
+						}
 					},
 					"response": []
 				}
@@ -323,7 +399,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers"
+						"url": {
+							"raw": "localhost:3000/buyers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers"
+							]
+						}
 					},
 					"response": []
 				},
@@ -361,7 +446,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers"
+						"url": {
+							"raw": "localhost:3000/buyers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers"
+							]
+						}
 					},
 					"response": []
 				},
@@ -399,7 +493,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": {
+							"raw": "localhost:3000/buyers/{{buyerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers",
+								"{{buyerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -436,7 +540,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": {
+							"raw": "localhost:3000/buyers/{{buyerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers",
+								"{{buyerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -473,7 +587,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": {
+							"raw": "localhost:3000/buyers/{{buyerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers",
+								"{{buyerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -505,7 +629,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers/{{buyerID}}"
+						"url": {
+							"raw": "localhost:3000/buyers/{{buyerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers",
+								"{{buyerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -537,7 +671,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/buyers"
+						"url": {
+							"raw": "localhost:3000/buyers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"buyers"
+							]
+						}
 					},
 					"response": []
 				},
@@ -745,7 +888,16 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/carts"
+						"url": {
+							"raw": "localhost:3000/carts",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts"
+							]
+						}
 					},
 					"response": []
 				},
@@ -878,7 +1030,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders"
+						"url": {
+							"raw": "localhost:3000/orders",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders"
+							]
+						}
 					},
 					"response": []
 				},
@@ -916,7 +1077,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders"
+						"url": {
+							"raw": "localhost:3000/orders",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders"
+							]
+						}
 					},
 					"response": []
 				},
@@ -944,7 +1114,17 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": {
+							"raw": "localhost:3000/orders/{{orderID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								"{{orderID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -978,7 +1158,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": {
+							"raw": "localhost:3000/orders/{{orderID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								"{{orderID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1010,7 +1200,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": {
+							"raw": "localhost:3000/orders/{{orderID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								"{{orderID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1038,7 +1238,17 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/orders/{{orderID}}"
+						"url": {
+							"raw": "localhost:3000/orders/{{orderID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								"{{orderID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1066,7 +1276,16 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "localhost:3000/orders"
+						"url": {
+							"raw": "localhost:3000/orders",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders"
+							]
+						}
 					},
 					"response": []
 				}
@@ -1117,7 +1336,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/sellers"
+						"url": {
+							"raw": "localhost:3000/sellers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sellers"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1145,7 +1373,16 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/sellers"
+						"url": {
+							"raw": "localhost:3000/sellers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sellers"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1184,7 +1421,17 @@
 								}
 							]
 						},
-						"url": "localhost:3000/sellers/{{sellerID}}"
+						"url": {
+							"raw": "localhost:3000/sellers/{{sellerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sellers",
+								"{{sellerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1221,7 +1468,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/sellers/{{sellerID}}"
+						"url": {
+							"raw": "localhost:3000/sellers/{{sellerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sellers",
+								"{{sellerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1253,7 +1510,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/sellers/{{sellerID}}"
+						"url": {
+							"raw": "localhost:3000/sellers/{{sellerID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sellers",
+								"{{sellerID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1299,7 +1566,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/sellers"
+						"url": {
+							"raw": "localhost:3000/sellers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sellers"
+							]
+						}
 					},
 					"response": []
 				}
@@ -1322,7 +1598,16 @@
 								}
 							}
 						},
-						"url": "localhost:3000/archive"
+						"url": {
+							"raw": "localhost:3000/archive",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"archive"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1336,7 +1621,16 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "localhost:3000/archive"
+						"url": {
+							"raw": "localhost:3000/archive",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"archive"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1360,7 +1654,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/archive/buyersArchive"
+						"url": {
+							"raw": "localhost:3000/archive/buyersArchive",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"archive",
+								"buyersArchive"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1384,7 +1688,17 @@
 								}
 							}
 						},
-						"url": "localhost:3000/archive/specificOrder"
+						"url": {
+							"raw": "localhost:3000/archive/specificOrder",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"archive",
+								"specificOrder"
+							]
+						}
 					},
 					"response": []
 				}
@@ -1395,6 +1709,25 @@
 			"item": [
 				{
 					"name": "Create a store",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"storeID\", jsonData._id);",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
 						"strictSSL": false
 					},
@@ -1403,14 +1736,23 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"store_name\": \"marijuana store for Jimi Hendrix alone\",\n    \"location\": \"heaven\",\n    \"org_number\": \"666\",\n    \"description\": \"feel the groove\",\n    \"banner_img\": \"glass prism dispersing white light into colours\",\n    \"logo_img\": \"pigs\",\n    \"products\": \"imaginary marijuana products\",\n    \"sellers\": \"these babies sell themselves\"\n}",
+							"raw": "{\n    \"store_name\": \"marijuana store for Ibrahim in chatty mode\",\n    \"location\": \"heaven\",\n    \"org_number\": \"2333232233\",\n    \"description\": \"feel the groove\",\n    \"banner_img\": \"glass prism dispersing white light into colours\",\n    \"logo_img\": \"pigs\",\n    \"products\": \"imaginary marijuana products\",\n    \"sellers\": \"these babies sell themselves\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": "localhost:3000/stores"
+						"url": {
+							"raw": "localhost:3000/stores",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"stores"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1431,15 +1773,54 @@
 								}
 							}
 						},
-						"url": "localhost:3000/stores"
+						"url": {
+							"raw": "localhost:3000/stores",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"stores"
+							]
+						}
 					},
 					"response": []
 				},
 				{
 					"name": "Get a store by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200). Get request accepted.\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "localhost:3000/stores/{{storeID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"stores",
+								"{{storeID}}"
+							]
+						}
 					},
 					"response": []
 				},
@@ -1461,8 +1842,11 @@
 						{
 							"listen": "prerequest",
 							"script": {
-								"packages": {},
-								"type": "text/javascript"
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
 							}
 						}
 					],
@@ -1471,14 +1855,24 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "",
+							"raw": "{\n    \"store_name\": \"Xtacy store for Ibrahim in chatty mode\",\n    \"location\": \"heaven\",\n    \"org_number\": \"2333232233\",\n    \"description\": \"sddd the groove\",\n    \"banner_img\": \"glass prism dispersing white light into colours\",\n    \"logo_img\": \"pigs\",\n    \"products\": \"imaginary marijuana products\",\n    \"sellers\": \"these babies sell themselves\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": "localhost:3000/stores/{{storeID}}"
+						"url": {
+							"raw": "localhost:3000/stores/{{storeID}}",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"stores",
+								"{{storeID}}"
+							]
+						}
 					},
 					"response": []
 				}
