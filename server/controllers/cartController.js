@@ -133,7 +133,7 @@ exports.removeProduct = async (req, res) => {
 
             } else if (product.product_quantity <=1){
                 updatedCart = await Cart.findOneAndUpdate(
-                    {_id: cartId, "products.product_id" : productId},
+                    {_id: cartId, "products.product_id" : productId},  //could this be removed?
                     {$pull: {products : {product_id : productId}}},
                     {new:true}
                     )    

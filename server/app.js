@@ -143,6 +143,14 @@ app.get("/carts/:cart_id", getCartById);
 app.put("/carts/:cart_id", putProductInCart);
 app.put("/carts/removeProduct/:cart_id", removeProduct);
 app.put("/carts/removeAllProducts/:cart_id",emptyCart)
+
+/* ===============================ARCHIVE ENDPOINT========================================== */
+const { createArchive  } = require('./controllers/archiveController.js');
+
+app.post("/archive", createArchive);
+
+
+
 app.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
