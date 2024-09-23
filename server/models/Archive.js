@@ -3,11 +3,13 @@ var Schema = mongoose.Schema;
 
 
 var archiveSchema = new Schema({
-    products: {type: String}, 
+    products: [{
+        product_id: {type: String}, 
+    }], 
     order_id: { type: String }, 
     payment_id: { type: String }, 
-    buyer_name: { type: String },
-    payment_date: { type: String },
+    buyer_id: { type: String },
+    order_date: { type: String },
 
 })
 
