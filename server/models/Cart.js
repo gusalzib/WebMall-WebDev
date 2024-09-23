@@ -4,15 +4,9 @@ var Schema = mongoose.Schema;
 var cartSchema = new Schema({
     buyer_id: {type: String}, 
     products: [{
-        category: {type: String}, 
-        description: { type: String }, 
-        discount: { type: Number }, 
-        image: { type: String },
-        size: { type: String },
-        quantity: { type: Number },
-        color: { type: String },
-        price: { type: Number },
-        name: { type: String },
+        product_id: {type: String}, 
+        product_quantity: {type: Number},
+        product_price: {type: Number}
     }], 
     total_sum: { type: Number }, 
 
