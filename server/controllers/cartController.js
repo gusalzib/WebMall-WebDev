@@ -53,7 +53,7 @@ exports.getAllCarts = async (req, res) => {
 exports.getCartById = async (req, res) => {
     try{
         const cartId = req.params.cart_id;
-        const carts = await Cart.find({_id : cartId});
+        const carts = await Cart.findById(cartId);
         res.status(200).json({carts});
     } catch (error){
         res.status(404).json({"Message" : "Cart not found."})

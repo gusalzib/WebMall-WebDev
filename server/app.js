@@ -111,7 +111,7 @@ app.patch("/orders/:order_id", patchSpecificOrder);
 const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
 
 app.post("/buyers", createbuyer);
-
+app.post("/carts/:cart_id/buyers", createbuyer);
 
 app.get("/buyers", getAllBuyers);
 app.get("/buyers/:buyer_id", getSpecificBuyer);
