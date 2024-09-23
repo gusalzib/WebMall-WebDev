@@ -162,7 +162,6 @@ app.listen(port, function(err) {
 });
 
 
-
 /* ===============================SELLER ENDPOINT========================================== */
 
 const sellersRouter = require("../server/routers/sellers.router");
@@ -170,8 +169,8 @@ const sellersRouter = require("../server/routers/sellers.router");
 app.use("/", sellersRouter);
 
 
-/* =============================== Export App Ins ========================================== */
+/* ===============================STORE ENDPOINT========================================== */
 
+const storesRouter = require("../server/routers/stores.router");
 
-module.exports = app;
-
+app.use("/", storesRouter);
