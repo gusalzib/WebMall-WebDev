@@ -15,9 +15,14 @@ exports.createProduct = async (req, res) => {
         const productDescription = req.body.description;
         const productImage = req.body.image;
         const productQuantity = req.body.quantity;
-        
-        validateProduct(productName, productPrice, productDiscount, productCategory, productColor, productSize, productQuantity,
+                
+        var productValidation = validateProduct(productName, productPrice, productDiscount, productCategory, productColor, productSize, productQuantity,
             productDescription, productImage);
+        
+        if (!productValidation.success) {
+            res.status(400).json({ "Message": productValidation.message });
+            return;
+        }
 
         newProduct.name = productName;
         newProduct.category = productCategory;
@@ -28,12 +33,13 @@ exports.createProduct = async (req, res) => {
         newProduct.quantity = productQuantity;
         newProduct.description = productDescription;
         newProduct.image = productImage;
-        
+
         // here we are telling it to wait for the data to actually be stored before returning any responses to the user. the Async keyword is needed if we want to use the await.
         await newProduct.save();// This is THE function that stores the variables into the collection on the DB
 
         res.status(200).json(newProduct);
     } catch (error) {
+        console.log(error)
         res.status(500).json({ "Message": "Failed to create product please try again or contact support." });
         return;
 
@@ -118,26 +124,34 @@ exports.getSpecificProduct = async (req, res) => {
 };
 
 function validateProduct(name, price, discount, category, color, size, quantity, description, image) {
+    
         if (!name || !price || !discount || !category || !color || !size || !quantity || !description || !image) {
-            res.status(400).send("Missing product information.");
-            return;
+            
+            return { success: false, message: "Missing product information." };
+            
         } else if (typeof discount != "number" ||typeof price != "number"||typeof quantity!= "number") {
-            res.status(400).send("Quantity, price and discount must be a number value.")
-            return;
-        }else if (productPrice < 0 || productDiscount < 0 || productQuantity < 0) {
-            res.status(400).send("Cannot enter a negative value");
-            return;
+            
+            return { success: false, message: "Quantity, price and discount must be a number value." };
+            
+        }else if (price < 0 || discount < 0 || quantity < 0) {
+            
+            return {success: false, message: "Cannot enter a negative value"};
         } 
         else if ((name.length > 100)) {
-            res.status(400).send("Product name is too long.");
-            return;
+            
+            return { success: false, message: "Product name is too long." };
+            
         } else if ((description.length > 700)) {
-            res.status(400).send("Product description is too long.");
-            return;
+            
+            return { success: false, message: "Product description is too long." };
+            
         }else if (discount > 100) {
-            res.status(400).send("Max discount is 100%");
-            return;
-        }
+            
+            return { success: false, message: "Max discount is 100%" };
+            
+        } else {
+            return {success: true, message: "Success"};
+    }
 }
 
 
