@@ -65,7 +65,7 @@ exports.putProductInCart = async (req, res) => {
     try{
         const cartId = req.params.cart_id;
         const cart = await Cart.findById( cartId);
-        const productId = req.body.productID;
+        const productId = req.params.product_id;
             try {
             const product = await cart.products.find(products => products.product_id === productId);
             const productPrice = await Product.findById(productId).then(product => product.price);
@@ -111,7 +111,7 @@ exports.putProductInCart = async (req, res) => {
 exports.removeProduct = async (req, res) => {
     try {
         const cartId = await req.params.cart_id;
-        const productId = await req.body.product_ID;
+        const productId = await req.params.product_id;
         const cart = await Cart.findById(cartId);
         const product = await cart.products.find(products => products.product_id === productId);
         const productPrice = await Product.findById(productId).then(product => product.price);

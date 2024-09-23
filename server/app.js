@@ -140,8 +140,8 @@ app.delete("/carts",deleteAllCarts);
 app.delete("/carts/:cart", deleteCartById);
 app.get("/carts",getAllCarts);
 app.get("/carts/:cart_id", getCartById);
-app.put("/carts/:cart_id", putProductInCart);
-app.put("/carts/removeProduct/:cart_id", removeProduct);
+app.put("/carts/:cart_id/:product_id", putProductInCart);
+app.put("/carts/removeProduct/:cart_id/:product_id", removeProduct);
 app.put("/carts/removeAllProducts/:cart_id",emptyCart)
 
 /* ===============================ARCHIVE ENDPOINT========================================== */
