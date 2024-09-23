@@ -129,10 +129,7 @@ exports.getSpecificOrder = async (req, res) => {
 exports.deleteAllOrders = async (req, res) => { 
     try {
         const order = await Order.deleteMany({});
-        if (!orderId) {
-            res.status(400).send("Order was not found.");
-            return;
-        }
+
         res.status(200).json(order);
         if (!order) {
             res.status(404).json({ "Message": "Order does not exist!" });
@@ -202,7 +199,7 @@ exports.updateSpecificOrder = async (req, res) => {
 
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({ "Message": "Order not found! " + error.stack })
+        res.status(400).json({ "Message": "Order not found! " + error.stack })
     }
 };
 
@@ -243,7 +240,7 @@ exports.patchSpecificOrder = async (req, res) => {
         );
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({"Message": "Order not found!"})
+        res.status(400).json({"Message": "Order not found!"})
     }
 };
 

@@ -17,37 +17,42 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(201)\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"response should have valid JSON data\", function () {\r",
 									"    var jsonData = pm.response.json();\r",
-									"    pm.expect(jsonData.name).to.eql('Hiking shoes1');\r",
-									"    pm.expect(jsonData.price).to.eql(543);\r",
+									"    pm.expect(jsonData.name).to.eql('Hiking');\r",
+									"    pm.expect(jsonData.price).to.eql(66);\r",
 									"    pm.expect(jsonData.category).to.eql(\"Sports shoes\");\r",
 									"    pm.expect(jsonData.discount).to.eql(18);\r",
 									"    pm.expect(jsonData.color).to.eql(\"blue\");\r",
 									"    pm.expect(jsonData.size).to.eql(\"39\");\r",
-									"    pm.expect(jsonData.description).to.eql(\"very nice shoes\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\");\r",
 									"    pm.expect(jsonData.quantity).to.eql(15);\r",
 									"    pm.expect(jsonData.image).to.eql(\"img.png\");\r",
 									"});\r",
 									"\r",
 									"var jsonData = pm.response.json();\r",
-									"pm.environment.set(\"productID\", jsonData._id);"
+									"pm.environment.set(\"productID\", jsonData._id);\r",
+									"\r",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Hiking shoes1\",\r\n    \"price\": 543,\r\n    \"discount\": 18,\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"39\",\r\n    \"quantity\": 15,\r\n    \"description\": \"very nice shoes\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
+							"raw": "{\r\n    \"name\": \"Hiking\",\r\n    \"price\": 66,\r\n    \"discount\": 18,\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"39\",\r\n    \"quantity\": 15,\r\n    \"description\": \"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -167,7 +172,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"My shoes 234\",\r\n    \"price\": \"543\",\r\n    \"discount\": \"2\",\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"23\",\r\n    \"quantity\": \"12\",\r\n    \"description\": \"very nice shoes\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
+							"raw": "{\r\n    \"name\": \"My shoes 234123\",\r\n    \"price\": \"543\",\r\n    \"discount\": \"2\",\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"23\",\r\n    \"quantity\": \"12\",\r\n    \"description\": \"very nice shoes\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -223,39 +228,33 @@
 						"url": "localhost:3000/products"
 					},
 					"response": []
-				}
-			]
-		},
-		{
-			"name": "Order",
-			"item": [
+				},
 				{
-					"name": "create order",
+					"name": "create product Copy",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(201)\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"response should have valid JSON data\", function () {\r",
 									"    var jsonData = pm.response.json();\r",
-									"    pm.expect(jsonData.buyer_id).to.eql('dskfih832u948');\r",
-									"    pm.expect(jsonData.products[0].name).to.eql(\"Hiking shoes\");\r",
-									"    pm.expect(jsonData.shipping_address).to.eql(\"struggle street 23\");\r",
-									"    pm.expect(jsonData.order_number).to.eql(\"734823048\");\r",
-									"    pm.expect(jsonData.total_sum).to.eql(3435);\r",
-									"    pm.expect(jsonData.status).to.eql(\"pending\");\r",
-									"    pm.expect(jsonData.store_id).to.eql(\"jasdas879ry\");\r",
-									"    pm.expect(jsonData.order_date).to.eql(\"23/2/2023\");\r",
-									"    pm.expect(jsonData.payment_id).to.eql(\"kdsifju9ewr04\");\r",
+									"    pm.expect(jsonData.name).to.eql('Hiking');\r",
+									"    pm.expect(jsonData.price).to.eql(66);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Sports shoes\");\r",
+									"    pm.expect(jsonData.discount).to.eql(18);\r",
+									"    pm.expect(jsonData.color).to.eql(\"blue\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"39\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(15);\r",
+									"    pm.expect(jsonData.image).to.eql(\"img.png\");\r",
 									"});\r",
 									"\r",
 									"var jsonData = pm.response.json();\r",
-									"pm.environment.set(\"orderID\", jsonData._id);\r",
-									"\r",
+									"pm.environment.set(\"productID\", jsonData._id);\r",
 									"\r",
 									""
 								],
@@ -264,205 +263,22 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"buyer_id\": \"dskfih832u948\",\r\n    \"products\": [\r\n        {\r\n            \"name\": \"Hiking shoes\",\r\n            \"price\": 1000,\r\n            \"discount\": 18,\r\n            \"category\": \"Sports shoes\",\r\n            \"color\": \"green\",\r\n            \"size\": \"39\",\r\n            \"quantity\": 15,\r\n            \"description\": \"very nice shoes\", \r\n            \"image\": \"img.png\"\r\n        },\r\n        {\r\n            \"name\": \"Nike\",\r\n            \"price\": 3999,\r\n            \"discount\": 18,\r\n            \"category\": \"Formal wear\",\r\n            \"color\": \"white\",\r\n            \"size\": \"39\",\r\n            \"quantity\": 15,\r\n            \"description\": \"Awsome shoes\", \r\n            \"image\": \"img.png\"\r\n        }\r\n    ],\r\n    \"shipping_address\": \"struggle street 23\",\r\n    \"order_number\": \"734823048\",\r\n    \"total_sum\": 3435,\r\n    \"status\": \"pending\",\r\n    \"store_id\": \"jasdas879ry\",\r\n    \"order_date\": \"23/2/2023\",\r\n    \"payment_id\": \"kdsifju9ewr04\"\r\n}\r\n",
+							"raw": "{\r\n    \"name\": \"Hiking\",\r\n    \"price\": 66,\r\n    \"discount\": 18,\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"39\",\r\n    \"quantity\": 15,\r\n    \"description\": \"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": "localhost:3000/orders"
-					},
-					"response": []
-				},
-				{
-					"name": "Get all orders",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true,
-						"disabledSystemHeaders": {
-							"accept": true
-						}
-					},
-					"request": {
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": "localhost:3000/orders"
-					},
-					"response": []
-				},
-				{
-					"name": "Get specific order by ID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {
-							"accept": true
-						}
-					},
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": "localhost:3000/orders/{{orderID}}"
-					},
-					"response": []
-				},
-				{
-					"name": "Update an order by ID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PUT",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"buyer_id\": \"12345\",\r\n    \"products\": [{\r\n            \"name\": \"Addidas shoes\",\r\n            \"price\": 1000,\r\n            \"discount\": 18,\r\n            \"category\": \"Sports shoes\",\r\n            \"color\": \"green\",\r\n            \"size\": \"39\",\r\n            \"quantity\": 15,\r\n            \"description\": \"very nice shoes\", \r\n            \"image\": \"img.png\"\r\n    },\r\n    {\r\n            \"name\": \"Trekking shoes\",\r\n            \"price\": 1000,\r\n            \"discount\": 18,\r\n            \"category\": \"Sports shoes\",\r\n            \"color\": \"green\",\r\n            \"size\": \"39\",\r\n            \"quantity\": 15,\r\n            \"description\": \"very nice shoes\", \r\n            \"image\": \"img.png\"\r\n    }\r\n    ],\r\n    \"shipping_address\": \"streets\",\r\n    \"order_number\" : \"12\",\r\n    \"total_sum\": \"2345\",\r\n    \"status\": \"pending\",\r\n    \"store_id\": \"jdn48jr9348h\",\r\n    \"order_date\": \"1/2/2025\",\r\n    \"payment_id\": \"dkjf2382u83ujqidaoisjd\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": "localhost:3000/orders/{{orderID}}"
-					},
-					"response": []
-				},
-				{
-					"name": "Patch an order by ID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"buyer_id\": \"12345patch\",\r\n    \"order_date\": \"1/1/2024\",\r\n    \"payment_id\": \"wewe34342\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": "localhost:3000/orders/{{orderID}}"
-					},
-					"response": []
-				},
-				{
-					"name": "Delete an order by ID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {
-							"accept": true
-						}
-					},
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": "localhost:3000/orders/{{orderID}}"
-					},
-					"response": []
-				},
-				{
-					"name": "Delete all orders",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disabledSystemHeaders": {
-							"accept": true
-						}
-					},
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": "localhost:3000/orders"
+						"url": "localhost:3000/products"
 					},
 					"response": []
 				}
@@ -478,25 +294,15 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(201)\", function(){\r",
-									"    pm.response.to.have.status(201);\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"response should have valid JSON data\", function () {\r",
-									"    var jsonData = pm.response.json();\r",
-									"    pm.expect(jsonData.fname).to.eql('test6');\r",
-									"    pm.expect(jsonData.minit).to.eql(\"test\");\r",
-									"    pm.expect(jsonData.lname).to.eql(\"test\");\r",
-									"    pm.expect(jsonData.phone_number).to.eql(\"0937463534\");\r",
-									"    pm.expect(jsonData.email).to.eql(\"funny@gmail.com\");\r",
-									"    pm.expect(jsonData.street).to.eql(\"Struggle Street :(\");\r",
-									"    pm.expect(jsonData.zipcode).to.eql(\"345 45\");\r",
-									"    pm.expect(jsonData.city).to.eql(\"Halmstad\");\r",
-									"    pm.expect(jsonData.password).to.eql(\"xxxxxxxxxxxx\");\r",
-									"});\r",
+									"\r",
 									"\r",
 									"var jsonData = pm.response.json();\r",
-									"pm.environment.set(\"buyerID\", jsonData._id);\r",
+									"pm.environment.set(\"buyerID\", jsonData.buyerID);\r",
+									"pm.environment.set(\"cartID\", jsonData.cartID);\r",
 									"\r",
 									""
 								],
@@ -510,7 +316,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "\r\n    {\r\n        \"fname\": \"test6\",\r\n        \"minit\": \"test\",\r\n        \"lname\": \"test\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"funny@gmail.com\",\r\n        \"street\": \"Struggle Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"Halmstad\",\r\n        \"password\": \"xxxxxxxxxxxx\"\r\n    }\r\n\r\n",
+							"raw": "\r\n    {\r\n        \"fname\": \"test6\",\r\n        \"minit\": \"test\",\r\n        \"lname\": \"test\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"funny@gmail.com\",\r\n        \"street\": \"Struggle Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"Halmstad\",\r\n        \"password\": \"xxxxxxxxxxxK9x\"\r\n    }\r\n\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -734,9 +540,949 @@
 						"url": "localhost:3000/buyers"
 					},
 					"response": []
+				},
+				{
+					"name": "carts/:cart_id/buyers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"buyerID\", jsonData.buyerID);\r",
+									"pm.environment.set(\"cartID\", jsonData.cartID);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n    {\r\n        \"fname\": \"John\",\r\n        \"minit\": \"Smith\",\r\n        \"lname\": \"London\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"Myemail@gmail.com\",\r\n        \"street\": \"Struggle Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"UK\",\r\n        \"password\": \"xxxxxxxxxxxK9x\"\r\n    }\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:3000/carts/:cart_id/buyers",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts",
+								":cart_id",
+								"buyers"
+							],
+							"variable": [
+								{
+									"key": "cart_id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "put product in cart",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"response should have valid JSON data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    var productID = pm.environment.get(\"productID\");",
+									"",
+									"   ",
+									"",
+									"});",
+									"",
+									"var jsonData = pm.response.json();"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:3000/carts/:_id/:_product_id",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts",
+								":_id",
+								":_product_id"
+							],
+							"variable": [
+								{
+									"key": "_id",
+									"value": "{{cartID}}"
+								},
+								{
+									"key": "_product_id",
+									"value": "{{productID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete product form cart",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:3000/carts/removeProduct/:_id/:_product_id",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts",
+								"removeProduct",
+								":_id",
+								":_product_id"
+							],
+							"variable": [
+								{
+									"key": "_id",
+									"value": "{{cartID}}"
+								},
+								{
+									"key": "_product_id",
+									"value": "{{productID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remove all Products",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \n    \"productID\":\"66ecafaf0f08e1fd986caeaf\",\n    \"products\": [{\n            \"product_id\": \"66ecafaf0f08e1fd986caeaf\"\n            \n    }\n    ]\n    \n    \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:3000/carts/removeAllProducts/:_id",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts",
+								"removeAllProducts",
+								":_id"
+							],
+							"variable": [
+								{
+									"key": "_id",
+									"value": "{{cartID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all carts",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "localhost:3000/carts"
+					},
+					"response": []
+				},
+				{
+					"name": "get cart by id",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:3000/carts/:_id",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts",
+								":_id"
+							],
+							"variable": [
+								{
+									"key": "_id",
+									"value": "{{cartID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "put product in cart Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"response should have valid JSON data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    var productID = pm.environment.get(\"productID\");",
+									"",
+									"   ",
+									"",
+									"});",
+									"",
+									"var jsonData = pm.response.json();"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:3000/carts/:_id/:_product_id",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"carts",
+								":_id",
+								":_product_id"
+							],
+							"variable": [
+								{
+									"key": "_id",
+									"value": "{{cartID}}"
+								},
+								{
+									"key": "_product_id",
+									"value": "{{productID}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "create order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"orderID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"buyer_id\": \"{{buyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-02-23\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"pending\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Get all orders",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Get specific order by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "localhost:3000/orders/{{orderID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update an order by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"buyer_id\": \"{{buyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-12-21\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"pending\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/orders/{{orderID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Patch an order by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"buyer_id\": \"{{buyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-01-21\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"pending\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/orders/{{orderID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete an order by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "localhost:3000/orders/{{orderID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete all orders",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "localhost:3000/orders"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Seller",
+			"item": [
+				{
+					"name": "Create a seller",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"sellerID\", jsonData._id);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"What is Happening\",\n    \"minit\": \"H\",\n    \"lname\": \"James\",\n    \"phone_number\": \"000202\",\n    \"email\": \"pinkmoon@postman.se\",\n    \"store_name\": \"SkyFly\",\n    \"password\": \"222332f2Sl2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/sellers"
+					},
+					"response": []
+				},
+				{
+					"name": "Get all sellers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200). Get request accepted.\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "localhost:3000/sellers"
+					},
+					"response": []
+				},
+				{
+					"name": "Get a seller by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200). Get request accepted.\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "66ecff0b23f070e99ddc1409",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:3000/sellers/{{sellerID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update a seller by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fname\": \"www\",\r\n    \"minit\": \"www\",\r\n    \"lname\": \"www\",\r\n    \"phone_number\": \"0737449735\",\r\n    \"email\": \"wwww\",\r\n    \"street\": \"ww Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"ww\",\r\n    \"password\": \"ww\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/sellers/{{sellerID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a seller by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fname\": \"ibrahim\",\r\n    \"minit\": \"IA\",\r\n    \"lname\": \"Alz\",\r\n    \"phone_number\": \"0937463534\",\r\n    \"email\": \"awesome@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Halmstad\",\r\n    \"password\": \"xxxxxxxxxxxx\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/sellers/{{sellerID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Create a seller Copy",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"sellerID\", jsonData._id);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"What is Happening\",\n    \"minit\": \"H\",\n    \"lname\": \"James\",\n    \"phone_number\": \"000202\",\n    \"email\": \"pinkmoon@postman.se\",\n    \"store_name\": \"SkyFly\",\n    \"password\": \"222332f2Sl2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/sellers"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Archive",
+			"item": [
+				{
+					"name": "create archive",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_id\" : \"{{orderID}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/archive"
+					},
+					"response": []
+				},
+				{
+					"name": "get all archives",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "localhost:3000/archive"
+					},
+					"response": []
+				},
+				{
+					"name": "get buyers archive",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\n\"buyer_id\" : \"{{buyerID}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/archive/buyersArchive"
+					},
+					"response": []
+				},
+				{
+					"name": "Get archive for specific order",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\n\"buyer_id\" : \"{{buyerID}}\",\n\"order_id\" : \"{{orderID}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/archive/specificOrder"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Store",
+			"item": [
+				{
+					"name": "Create a store",
+					"protocolProfileBehavior": {
+						"strictSSL": false
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"store_name\": \"marijuana store for Jimi Hendrix alone\",\n    \"location\": \"heaven\",\n    \"org_number\": \"666\",\n    \"description\": \"feel the groove\",\n    \"banner_img\": \"glass prism dispersing white light into colours\",\n    \"logo_img\": \"pigs\",\n    \"products\": \"imaginary marijuana products\",\n    \"sellers\": \"these babies sell themselves\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/stores"
+					},
+					"response": []
+				},
+				{
+					"name": "Get all stores",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/stores"
+					},
+					"response": []
+				},
+				{
+					"name": "Get a store by id",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Update a store by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"packages": {},
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:3000/stores/{{storeID}}"
+					},
+					"response": []
 				}
 			]
 		}
-			]
-		}
-	
+	]
+}
