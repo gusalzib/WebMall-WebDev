@@ -25,3 +25,16 @@ exports.createArchive = async (req, res) => {
         res.status(404).json({"Message": "Order not found"});
     }
 }
+
+exports.getAllArchives = async (req, res) => {
+    try {   
+        const archives = await Archive.find();
+        if(!archives.length == 0){
+            res.status(202).json(archives);
+        }else{
+            res.status(202).json({"Message" : "There is no archive "});
+        }
+    }catch (error){
+        res.status(404).json({"Message" : "No archives found."})
+    }
+}
