@@ -66,8 +66,10 @@ exports.putProductInCart = async (req, res) => {
         const cartId = req.params.cart_id;
         const cart = await Cart.findById( cartId);
         const productId = req.params.product_id;
+        console.log(productId)
             try {
-            const product = await cart.products.find(products => products.product_id === productId);
+            const product = await cart.products.find(products => products.product_id.equals(productId));
+            console.log(product)
             const productPrice = await Product.findById(productId).then(product => product.price);
             const cartTotalsum = cart.total_sum;
             const new_sum = cartTotalsum + productPrice;
@@ -113,7 +115,7 @@ exports.removeProduct = async (req, res) => {
         const cartId = await req.params.cart_id;
         const productId = await req.params.product_id;
         const cart = await Cart.findById(cartId);
-        const product = await cart.products.find(products => products.product_id === productId);
+        const product = await cart.products.find(products => products.product_id.equals(productId));
         const productPrice = await Product.findById(productId).then(product => product.price);
         const new_sum = cart.total_sum - productPrice;
         var updatedCart = "";
@@ -151,8 +153,9 @@ exports.emptyCart = async (req, res) => {
     try {
         const cartId = await req.params.cart_id;
         const cart = await Cart.findById(cartId);
-
-        if (cart.products.lenght > 0){
+    
+        if (cart.products.length > 0){
+            console.log("inside if");
             const updatedCart = await Cart.findOneAndUpdate(
                 {_id: cartId},
                 {$set: {products : [] }},

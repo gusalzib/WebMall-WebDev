@@ -135,24 +135,22 @@ app.delete("/buyers", deleteAllBuyers);
 /* ===============================CART ENDPOINT========================================== */
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
-app.post("/carts", createCart);
-app.delete("/carts",deleteAllCarts);
-app.delete("/carts/:cart", deleteCartById);
-app.get("/carts",getAllCarts);
-app.get("/carts/:cart_id", getCartById);
-app.put("/carts/:cart_id/:product_id", putProductInCart);
+app.put("/carts/emptyCart/:cart_id",emptyCart);
 app.put("/carts/removeProduct/:cart_id/:product_id", removeProduct);
-app.put("/carts/removeAllProducts/:cart_id",emptyCart)
+app.put("/carts/:cart_id/:product_id", putProductInCart);
+app.get("/carts/:cart_id", getCartById);
+app.post("/carts", createCart);
+app.delete("/carts/:cart", deleteCartById);
+app.delete("/carts",deleteAllCarts);
+app.get("/carts",getAllCarts);
 
 /* ===============================ARCHIVE ENDPOINT========================================== */
 const { createArchive, getAllArchives, getBuyersArchive, getArchiveSpecificOrder  } = require('./controllers/archiveController.js');
 
-app.post("/archive", createArchive);
+app.get("/archive/specificOrder/:buyer_id/:order_id", getArchiveSpecificOrder);
+app.get("/archive/buyersArchive/:buyer_id", getBuyersArchive);
 app.get("/archive", getAllArchives);
-app.get("/archive/buyersArchive", getBuyersArchive);
-app.get("/archive/specificOrder", getArchiveSpecificOrder);
-
-
+app.post("/archive", createArchive);
 
 app.listen(port, function(err) {
     if (err) throw err;
