@@ -4,7 +4,10 @@ var Schema = mongoose.Schema;
 var cartSchema = new Schema({
     buyer_id: {type: String}, 
     products: [{
-        product_id: {type: String}, 
+        product_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Product'
+        },
         product_quantity: {type: Number},
         product_price: {type: Number}
     }], 

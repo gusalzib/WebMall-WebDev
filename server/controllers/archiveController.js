@@ -54,14 +54,13 @@ exports.getBuyersArchive = async (req, res) => {
 }
 
 exports.getArchiveSpecificOrder = async (req, res) => {
+
     try{
-        const buyerId = req.body.buyer_id;
-        console.log(buyerId);
-        const orderId = req.body.order_id;
-        const buyersArchive = await Archive.find({buyer_id : buyerId});
-        console.log(buyersArchive);
-        const specificOrder = await buyersArchive.find(archive => archive.order_id === orderId);
-        if (!buyersArchive){
+        const buyerId = req.params.buyer_id;
+        const orderId = req.params.order_id;
+        const specificOrder = await Archive.findOne({order_id : orderId,buyer_id : buyerId});
+
+        if (!specificOrder){
             res.status(200).json({"Message" : "Buyer nr: "+buyerId+" has no archive"})
         }else{
             res.status(200).json(specificOrder);

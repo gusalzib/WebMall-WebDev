@@ -145,7 +145,7 @@ function validateProduct(name, price, discount, category, color, size, quantity,
             
             return { success: false, message: "Product description is too long." };
             
-        }else if (discount > 100) {
+        } else if (discount > 100) {
             
             return { success: false, message: "Max discount is 100%" };
             

@@ -4,12 +4,21 @@ var Schema = mongoose.Schema;
 
 var archiveSchema = new Schema({
     products: [{
-        product_id: {type: String}, 
-    }], 
-    order_id: { type: String }, 
-    payment_id: { type: String }, 
-    buyer_id: { type: String },
-    order_date: { type: String },
+        product_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Product'
+        }}],
+
+    order_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Order'
+    },
+    payment_id: { type: String, required: true }, 
+    buyer_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Buyer'
+    },
+    order_date: { type: String, required: true },
 
 })
 
