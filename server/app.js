@@ -35,10 +35,6 @@ app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
-// Catch all non-error handler for api (i.e., 404 Not Found)
-app.use('/api/*', function (req, res) {
-    res.status(404).json({ 'message': 'Not Found' });
-});
 
 // Configuration for serving frontend in production mode
 // Support Vuejs HTML 5 history mode
@@ -72,13 +68,13 @@ we pass these variables as prarmeters of the endpoints here. */
 const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
         getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
 
-app.post("/products", createProduct);
-app.delete("/products/:productID", deleteSpecificProduct);
-app.delete("/products", deleteAllProducts);
-app.get("/products", getAllProducts);
-app.get("/products/:productID", getSpecificProduct); 
-app.put("/products/:productID", updateSpecificProduct);
-app.patch("/products/:productID", patchSpecificProduct);
+app.post("/api/products", createProduct);
+app.delete("/api/products/:productID", deleteSpecificProduct);
+app.delete("/api/products", deleteAllProducts);
+app.get("/api/products", getAllProducts);
+app.get("/api/products/:productID", getSpecificProduct); 
+app.put("/api/products/:productID", updateSpecificProduct);
+app.patch("/api/products/:productID", patchSpecificProduct);
 
 
 
@@ -172,3 +168,8 @@ app.use("/", sellersRouter);
 const storesRouter = require("../server/routers/stores.router");
 
 app.use("/", storesRouter);
+
+// Catch all non-error handler for api (i.e., 404 Not Found)
+app.use('/api/*', function (req, res) {
+    res.status(404).json({ 'message': 'Not Found' });
+});
