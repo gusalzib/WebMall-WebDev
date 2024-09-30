@@ -44,10 +44,6 @@
                         <input v-model="buyer.city" type="text" id="city"/>
                         </br>
                         <button id="update-button" class="submit-button" v-on:click="updateBuyer()" type="button">Update</button>
-                    
-
-                    
-
                 </div>
 
                 <div v-else-if="activeSection === 'order_history'">
@@ -96,7 +92,7 @@ export default {
         activeSection: 'my_profile',
         message: 'none',
           buyer: {
-              fname: 'testing',
+              fname: '',
               lname: '',
               minit: '',
               phone_number: '',

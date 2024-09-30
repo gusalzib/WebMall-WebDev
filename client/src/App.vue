@@ -9,8 +9,9 @@
       <router-link class="nav-links" to="/">Stores</router-link>
       <router-link class="nav-links" to="/buyers">Buyer</router-link>
       <router-link class="nav-links" to="">Order</router-link>
-      <router-link class="nav-links" to="/">Login</router-link>
-      <router-link class="nav-links-cart" to="/"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
+      <router-link class="nav-links" to="/login">Login</router-link>
+      <router-link class="nav-links" to="/signup">Sign up</router-link>
+      <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
 
     <div id="nav-mobile-view" class="toggled">
@@ -21,8 +22,9 @@
       <router-link class="nav-links-mobile-view" to="/">Stores</router-link>
       <router-link class="nav-links-mobile-view" to="/buyers">Buyer</router-link>
       <router-link class="nav-links-mobile-view" to="">Order</router-link>
-      <router-link class="nav-links-mobile-view" to="/">Login</router-link>
-      <router-link class="nav-links-cart" to="/"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
+      <router-link class="nav-links-mobile-view" to="/login">Login</router-link>
+      <router-link class="nav-links" to="/signup">Sign up</router-link>
+      <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
 
 

@@ -4,7 +4,18 @@ var morgan = require('morgan');
 var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
-
+const session = require('express-session');
+const cookie = require('express-cookie');
+const cookieParser = require('cookie-parser');
+const encrypt = require('bcrypt');
+const confetti = require('canvas-confetti');
+/*
+npm install cookie-parser
+npm install express-cookie
+npm install express-session
+npm install bcrypt
+npm install canvas-confetti
+*/
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/webmall';
@@ -61,6 +72,27 @@ app.use(function(err, req, res, next) {
     res.json(err_res);
 });
 
+app.use(session({
+    secret: 'webmall',
+    resave: false,
+    saveUninitialized: false
+}));
+
+const isAuthenticated = (req, res, next) => {
+    if (req.session.isAuthenticated) {
+        next();
+    } else {
+        res.redirect('/');
+    }
+}
+app.get('/user', (req, res) => {
+    req.session.user = true;
+    console.log(req.session)
+})
+const { validateUser } = require("./controllers/loginController.js");
+app.post("/api/login", validateUser);
+
+
 
 /* ===============================PRODUCT ENDPOINT========================================== */
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
@@ -106,7 +138,7 @@ app.patch("/api/orders/:order_id", patchSpecificOrder);
 
 /* ===============================BUYER ENDPOINTS========================================== */
 const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
-
+app.post('/api/signup', createbuyer);
 app.post("/api/buyers", createbuyer);
 app.post("/api/carts/:cart_id/buyers", createbuyer);
 

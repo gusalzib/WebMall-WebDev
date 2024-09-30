@@ -8,6 +8,10 @@
     --pink-lavendar: #dcb8cb;
 }
 
+body{
+    background-color: whitesmoke !important;
+}
+
 /*All submit buttons should have this class name to maintian a consistent style*/
 .submit-button {
     color: black;
@@ -37,6 +41,15 @@
     margin-bottom: 1.3em;
     color: rgb(203, 4, 4);
     display: none;
+}
+#confirmation_message {
+    display: none;
+    padding: 10px;
+
+    font-size: 2em;
+
+    color: rgb(54, 112, 38);
+
 }
 
 
@@ -109,8 +122,8 @@
     }
     
 
-    .nav-links-mobile-view {
-    }
+    /* .nav-links-mobile-view {
+    } */
     .top-link{
         margin-top: 6%;
     }
@@ -431,8 +444,65 @@ li {
         }
 }
 
-/*==========================ORDERS PAGE===================================*/
+/*==========================SIGNUP PAGE===================================*/
+.signup-container{
+    border: 2px var(--slate-gray) solid;
+    margin: 6% auto;
+    margin-bottom: 20px;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    background-color: var(--columbia-blue-darker);
+}
+.signup-container label{
+    text-align: left;
+    font-weight: 600;
+}
 
+.signup-form{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.signup-submit-button{
+    margin: 5px auto;
+    margin-bottom: 15px;
+    width: 50%;
+}
+/*==========================Login PAGE===================================*/
+.login-container {
+    border: 2px var(--slate-gray) solid;
+    margin: 6% auto;
+    margin-bottom: 20px;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    background-color: var(--columbia-blue-darker);
+}
+
+.login-container label {
+    text-align: left;
+    font-weight: 600;
+}
+
+.login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-submit-button {
+    margin: 5px auto;
+    margin-bottom: 15px;
+    width: 50%;
+}
 /*==========================CART PAGE===================================*/
 
 /*==========================SELLER PAGE===================================*/

@@ -2,15 +2,25 @@
 const Buyer = require("../models/Buyer.js");
 var Cart = require("../models/Cart.js");
 const emailValidator = require('validator');
-
-
-exports.sample = async (req, res) => {
-    
-};
+const session = require('express-session');
+const cookie = require('express-cookie');
+const cookieParser = require('cookie-parser');
+const encrypt = require('bcrypt');
+const confetti = require('canvas-confetti');
 
 
 exports.createbuyer = async (req, res) => {
     try {
+        /* Before creating buyer we need to check whether the buyer already exists */
+        const { email } = req.body.email;
+
+        const buyer = await Buyer.findOne({ email });
+        if (buyer) {
+            return res.redirect('/login');
+        }
+
+
+
         const newBuyer = new Buyer();
 
         const buyerFname = req.body.fname;
