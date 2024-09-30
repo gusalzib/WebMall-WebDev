@@ -208,7 +208,7 @@ exports.updateSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;
         if (!buyerId) {
-            res.status(404).json({ "Message": "buyer id does not exist!" })
+            res.status(400).json({ "Message": "buyer id is required!" })
         }
         const buyer = await Buyer.findByIdAndUpdate(buyerId,
             {

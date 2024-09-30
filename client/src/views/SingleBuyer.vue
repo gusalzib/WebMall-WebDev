@@ -1,0 +1,182 @@
+<template>
+  <div>
+    <b-container fluid>
+      <!-- <b-button class="btn_message" variant="primary" v-on:click="getBuyer()">Get buyer</b-button> -->
+      <p class="dsd" style="z-index: 100; color: red; height: 50px;">This is an error message:  {{ message }}</p>
+
+      <div class="single-buyer-container">
+            <div class="single-buyer-sidebar">
+                <div id="single-buyer-sidebar-menu">
+                    <h3>Control Panel</h3>
+                    <a id="sidebar-links" @click.native="setActive('my_profile')">My profile</a>
+                    <a id="sidebar-links" @click.native="setActive('edit_profile')">Edit profile</a>
+                    <a id="sidebar-links" @click.native="setActive('order_history')">Order history</a>
+                    <a id="sidebar-links" @click.native="setActive('payment_method')">Payment method</a>
+                </div>
+            </div>
+
+            <div id="single-buyer-card">
+                <div id="edit-profile" v-if="activeSection === 'edit_profile'">
+                    <h3>Edit Profile</h3>
+                    
+                        <label>First name: </label>
+                        <input v-model="buyer.fname" type="text" id="fname"/>
+                        </br>
+                        <label>Last name: </label>
+                        <input v-model="buyer.lname" type="text" id="lname"/>
+                        </br>
+                        <label>Middle name: </label>
+                        <input v-model="buyer.minit" type="text" id="minit"/>
+                        </br>
+                        <label>Phone number: </label>
+                        <input v-model="buyer.phone_number" type="text" id="phone_number"/>
+                        </br>
+                        <label>Email: </label>
+                        <input v-model="buyer.email" type="email" id="email"/>
+                        </br>
+                        <label>Street: </label>
+                        <input v-model="buyer.street" type="text" id="street"/>
+                        </br>
+                        <label>Zipcode: </label>
+                        <input v-model="buyer.zipcode" type="text" id="zipcode"/>
+                        </br>
+                        <label>City: </label>
+                        <input v-model="buyer.city" type="text" id="city"/>
+                        </br>
+                        <button id="update-button" class="submit-button" v-on:click="updateBuyer()" type="button">Update</button>
+                    
+
+                    
+
+                </div>
+
+                <div v-else-if="activeSection === 'order_history'">
+                    <h3>Order History</h3>
+                    <li v-for="order in orders" :key = "order._id">
+                        <hr>
+                        <p>Order date: {{ order.order_date }}</p>
+                        <p>Order number: {{ order.order_number }}</p>
+                        <p>Payment ID: {{ order.payment_id }}</p>
+                        <p>Status: {{ order.status }}</p>
+                    </li>
+
+                </div>
+                <div v-else-if="activeSection === 'payment_method'">
+                    <h3>Change Payment Method</h3>
+                </div>
+                <div v-else>
+                    <h3 id="single-buyer-detail">{{ buyer.fname }} {{ buyer.lname }}</h3>
+                    <hr>
+                    <p >Phone: {{ buyer.phone_number }} </p>
+                    <p >E-mail:  {{ buyer.email }}</p>
+                    <p >Street:  {{ buyer.street }}</p>
+                    <p >Zipcode:  {{ buyer.zipcode }}</p>
+                    <p >City:  {{ buyer.city }}</p>
+                </div>
+                <div id="error_message" v-if="error_message">Message: {{ error_message }}</div>
+            </div>
+      </div>
+
+    </b-container>
+
+    
+  </div>
+</template>
+
+<script>
+
+// @ is an alias to /src
+import { Api } from '@/Api';
+import axios from 'axios';
+
+export default {
+  name: 'buyer',
+  data() {
+      return {
+        activeSection: 'my_profile',
+        message: 'none',
+          buyer: {
+              fname: 'testing',
+              lname: '',
+              minit: '',
+              phone_number: '',
+              email: '',
+              street: '',
+              zipcode: '',
+              city: '',
+          },
+          orders: [],
+          error_message: ''
+        
+    }
+    },
+    mounted() {
+        this.getBuyer();
+        this.orderHistory();
+  },
+    methods: {
+        getBuyer() {
+            var buyerId = this.$route.params.buyer_id;
+            Api.get(`/buyers/${buyerId}`)
+                .then(response => {
+                    this.buyer = response.data;
+                })
+                .catch(error => {
+                    this.error_message = error.message;
+        })
+        }, 
+        setActive(section) {
+            try {
+                this.activeSection = section;
+            } catch (error) {
+                this.error_message = error.message;
+                console.log(this.message);
+            }
+            
+    },
+        async updateBuyer() {
+            //axios.put(url[, data[, config]])
+            try {
+                const buyerId = this.$route.params.buyer_id;
+                console.log('Buyer Id ' + buyerId);
+                var response = await Api.put(`/buyers/${buyerId}`, this.buyer);
+                console.log(response.status)
+                if (!response.status === 200) {
+                    document.getElementById("error_message").innerHTML = "Buyer not found!";
+                    document.getElementById("error_message").style.display = "block";
+                }
+                console.log('updated' + response.data);
+            } catch (error) {
+                this.error_message = error.message;
+            }
+            
+        }, 
+        orderHistory() {
+            try {
+                const buyerId = this.$route.params.buyer_id;
+                console.log(buyerId);
+                Api.get(`/buyers/${buyerId}/orders`).then(response => {
+
+                    if (response.status === 200) {
+
+                        this.orders = response.data;
+                         
+                    } else {
+                        this.error_message = "No orders yet."
+                        
+                    }
+                })
+                .catch(error => {
+                    this.error_message = "No orders found.";
+                    
+                });
+                
+            } catch (error) {
+                this.error_message = error.message;
+            }
+        }
+  }
+}
+</script>
+
+<style src="../css/style.css"></style>

@@ -36,12 +36,4 @@ export default {
 }
 </script>
 
-<style>
-.btn_message {
-  margin-bottom: 1em;
-  color: red;
-}
-.fs-4{
-  color: red;
-}
-</style>
+<style src="../css/style.css"></style>

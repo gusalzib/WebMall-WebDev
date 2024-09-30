@@ -1,0 +1,440 @@
+:root {
+    --heavy-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    --light-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    --slate-gray: #828a95;
+    --columbia-blue-lighter: #ceeaf7;
+    --columbia-blue-darker: #ccd7e4;
+    --thistle: #d5c9df;
+    --pink-lavendar: #dcb8cb;
+}
+
+/*All submit buttons should have this class name to maintian a consistent style*/
+.submit-button {
+    color: black;
+    border-radius: 10px;
+    padding: 5px;
+    margin-left: 50px;
+    background-color: var(--pink-lavendar);
+    border: 1px var(--slate-gray) solid;
+    box-shadow: var(--heavy-shadow);
+
+}
+
+.submit-button:hover {
+    background-color: var(--thistle);
+
+
+}
+
+.btn_message {
+    margin: 5%;
+    background-color: var(--pink-lavendar) !important;
+    color: #2c3e50 !important;
+    border: none ;
+}
+
+#error_message{
+    margin-bottom: 1.3em;
+    color: rgb(203, 4, 4);
+    display: none;
+}
+
+
+#app {
+    font-family: 'Avenir', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-align: center;
+    color: #2c3e50;
+}
+/*==========================NAVIGATION BAR===================================*/
+#nav {
+    width: 100%;
+    position: fixed;
+    background-color: var(--columbia-blue-lighter);
+    padding: 20px;
+    z-index: 1000;
+
+}
+
+
+#cart-icon {
+    width: 70px;
+    height: 50px;
+    position: fixed;
+    top: 5px;
+    right: 10px;
+
+}
+
+.nav-links, .nav-links-mobile-view {
+    border: 1px var(--slate-gray) solid;
+    text-decoration: none;
+    color: black;
+    font-weight:700;
+    padding: 10px 20px;
+    background-color: var(--thistle);
+    border-radius: 8px;
+    margin: 0 5px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
+
+
+}
+
+
+
+.nav-links:hover, .nav-links-mobile-view:hover {
+    background-color: white;
+}
+
+.menu-icon{
+    display: none;
+}
+
+
+@media only screen and (max-width: 800px){
+    .nav-links{
+        display: none;
+        
+    }
+    .menu-icon{
+        display: block;
+    }
+    .menu-icon img{
+        float: left;
+        width: 30px;
+        height: 30px;
+        display: block;
+        z-index: 100;
+    }
+    
+
+    .nav-links-mobile-view {
+    }
+    .top-link{
+        margin-top: 6%;
+    }
+    #nav-mobile-view{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+}
+
+
+/*===========================PRODUCTS PAGE===========================================*/
+
+
+li {
+    list-style: none;
+}
+
+.cards-container {
+    width: 100%;
+    height: 10%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 3fr));
+    gap: 10px;
+    padding: 20px;
+    background-color: var(--columbia-blue-darker);
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
+}
+
+#product-card {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border: 2px var(--slate-gray) solid;
+    background-color: whitesmoke;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+
+
+}
+
+#product-image {
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+#product-image:hover{
+    transform: scale(1.05);
+}
+#product-name {
+    color: black;
+}
+
+#product-price {
+    color: red;
+    font-size: 1.4rem;
+}
+
+#product-discount {
+    color: #33AD15;
+    font-size: 1.3rem;
+    text-decoration: line-through;
+}
+
+/* ===========================Product Filter================================ */
+.product-filter {
+    width: 55%;
+    height: 100px;
+    margin: 3% auto;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 2px var(--slate-gray) solid;
+    background-color: var(--columbia-blue-darker);
+    box-shadow: var(--heavy-shadow);
+    padding: 20px;
+}
+
+#selection {
+    width: 200px;
+    padding: 5px;
+    margin: auto 20px;
+    box-shadow: var(--light-shadow);
+
+}
+
+.search-container {
+    display: inline-block;
+    margin: 3% auto;
+}
+
+.search-container input[type="text"] {
+    padding: 5px;
+    border-radius: 10px;
+    box-shadow: var(--light-shadow);
+
+}
+
+.search-container button {
+
+    padding: 6px 10px;
+    margin-top: 8px;
+    margin-right: 16px;
+    background: transparent;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+}
+
+
+
+/*==========================BUYERS PAGE===================================*/
+.buyer-container{
+    width: 90%; 
+    margin: 5% auto;
+    border: 3px var(--slate-gray) solid ;
+    background-color: var(--columbia-blue-darker);
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 3fr));
+    gap: 10px;
+}
+
+#buyer-card {
+    width: 100%;
+    height: 100%;
+    background-color: whitesmoke;
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--light-shadow);
+    overflow: hidden;
+    padding: 20px;
+    transition: transform 750ms;
+    margin: 20px auto;
+    cursor: pointer;
+
+}
+
+
+#buyer-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--heavy-shadow);
+}
+
+#buyer-detail {
+    color: #333;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+
+}
+
+#buyer-card p {
+    color: var(--slate-gray);
+    font-size: 1em;
+    margin-bottom: 8px;
+    text-align: left;
+    font-weight: bold;
+}
+
+#single-buyer-link{
+    text-decoration: none;
+}
+/*Single buyer page style*/
+.single-buyer-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100%;
+    margin: 5% auto;
+    border: 3px var(--slate-gray) solid;
+    background-color: var(--columbia-blue-darker);
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
+    padding: 30px;
+
+
+}
+
+.single-buyer-sidebar{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    background-color: whitesmoke;
+    border: 1px var(--columbia-blue-darker) solid;
+    border-radius: 10px;
+    box-shadow: var(--light-shadow);
+    width: 20%;
+    min-height: 100%;
+}
+
+#single-buyer-sidebar-menu{
+    padding: 40px 0;
+    padding-top: 5px;
+}
+
+#sidebar-links{
+    display: block;
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    background-color: var(--thistle);
+    margin: auto;
+    border: 0.5px var(--slate-gray) solid;
+    cursor: pointer;
+}
+#sidebar-links:hover{
+    background-color: var(--pink-lavendar);
+}
+#single-buyer-card {
+    width: 70%;
+    height: 100%;
+    background-color: whitesmoke;
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--light-shadow);
+    overflow: hidden;
+    padding: 20px;
+    transition: transform 750ms;
+    margin:  auto;
+    margin-right: 5%;
+    cursor: pointer;
+
+}
+
+
+/* #single-buyer-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--heavy-shadow);
+} */
+
+#single-buyer-detail {
+    color: #333;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+
+}
+
+#single-buyer-card p {
+    color: var(--slate-gray);
+    font-size: 1em;
+    margin-bottom: 8px;
+    text-align: left;
+    font-weight: bold;
+}
+
+#edit-profile{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#update-buyer-form label{
+    align-content: start;
+}
+
+#edit-profile input[type="text"], input[type="email"]{
+    width: 100%;
+}
+
+#edit-profile h3{
+    margin: 3px auto;
+}
+
+#edit-profile button{
+    margin: 5px auto;
+    width: 50%;
+}
+
+@media only screen and (max-width: 800px) {
+    .buyer-container {
+        width: 100%;
+        margin: 5% 0;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 3fr));
+    }
+
+    #buyer-card{
+        max-width: 100%;
+        margin: 10px auto;
+        padding: 20px 10px;
+    }
+
+    .single-buyer-container{
+        margin: 8% auto;
+        flex-direction: column;
+    }
+
+    .single-buyer-sidebar{
+        width: 90%;
+        margin: 10px auto;
+    }
+
+    #single-buyer-card{
+        width: 90%;
+        margin: 10px auto;
+    }
+    
+}
+
+@media only screen and (max-width: 450px) {
+    .single-buyer-container {
+            margin: 15% auto;
+            flex-direction: column;
+        }
+}
+
+/*==========================ORDERS PAGE===================================*/
+
+/*==========================CART PAGE===================================*/
+
+/*==========================SELLER PAGE===================================*/
+
+/*==========================HOME PAGE===================================*/

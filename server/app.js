@@ -81,15 +81,16 @@ app.patch("/api/products/:productID", patchSpecificProduct);
 
 /* ===============================Orders ENDPOINTS========================================== */
 const { createOrder, deleteSpecificOrder, deleteAllOrders, getAllOrders,
-        getSpecificOrder, updateSpecificOrder, patchSpecificOrder } = require("./controllers/orderController.js");
+        getSpecificOrder, updateSpecificOrder, patchSpecificOrder, getOrdersOfSpecificBuyer } = require("./controllers/orderController.js");
 
-app.post("/orders", createOrder);
-app.get("/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
-app.get("/orders/:order_id", getSpecificOrder);
-app.delete("/orders/:order_id", deleteSpecificOrder);
-app.delete("/orders", deleteAllOrders);
-app.put("/orders/:order_id", updateSpecificOrder);
-app.patch("/orders/:order_id", patchSpecificOrder);
+app.post("/api/orders", createOrder);
+app.get("/api/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
+app.get("/api/orders/:order_id", getSpecificOrder);
+app.get("/api/buyers/:buyer_id/orders", getOrdersOfSpecificBuyer);
+app.delete("/api/orders/:order_id", deleteSpecificOrder);
+app.delete("/api/orders", deleteAllOrders);
+app.put("/api/orders/:order_id", updateSpecificOrder);
+app.patch("/api/orders/:order_id", patchSpecificOrder);
 
 // app.delete("/deleteFirstOrder", async (req, res) => {
 //     try {
@@ -106,16 +107,15 @@ app.patch("/orders/:order_id", patchSpecificOrder);
 /* ===============================BUYER ENDPOINTS========================================== */
 const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
 
-app.post("/buyers", createbuyer);
-app.post("/carts/:cart_id/buyers", createbuyer);
+app.post("/api/buyers", createbuyer);
+app.post("/api/carts/:cart_id/buyers", createbuyer);
 
-app.get("/buyers", getAllBuyers);
-app.get("/buyers/:buyer_id", getSpecificBuyer);
-app.put("/buyers/:buyer_id", updateSpecificBuyer);
-app.patch("/buyers/:buyer_id", patchSpecificBuyer);
-app.delete("/buyers/:buyer_id", deleteSpecificBuyer);
-app.delete("/buyers", deleteAllBuyers);
-
+app.get("/api/buyers", getAllBuyers);
+app.get("/api/buyers/:buyer_id", getSpecificBuyer);
+app.put("/api/buyers/:buyer_id", updateSpecificBuyer);
+app.patch("/api/buyers/:buyer_id", patchSpecificBuyer);
+app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
+app.delete("/api/buyers", deleteAllBuyers);
 //delete the first buyer in the buyers collection (not the latest but the first one, like popping an element of a stack)
 // app.delete("/deleteABuyer", async (req, res) => {
 //     try {
