@@ -131,14 +131,14 @@ app.delete("/buyers", deleteAllBuyers);
 /* ===============================CART ENDPOINT========================================== */
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
-app.put("/carts/emptyCart/:cart_id",emptyCart);
-app.put("/carts/removeProduct/:cart_id/:product_id", removeProduct);
-app.put("/carts/:cart_id/:product_id", putProductInCart);
-app.get("/carts/:cart_id", getCartById);
-app.post("/carts", createCart);
-app.delete("/carts/:cart", deleteCartById);
-app.delete("/carts",deleteAllCarts);
-app.get("/carts",getAllCarts);
+app.put("/Api/carts/emptyCart/:cart_id",emptyCart);
+app.put("/Api/carts/removeProduct/:cart_id/:product_id", removeProduct);
+app.put("/Api/carts/:cart_id/:product_id", putProductInCart);
+app.get("/Api/carts/:cart_id", getCartById);
+app.post("/Api/carts", createCart);
+app.delete("/Api/carts/:cart", deleteCartById);
+app.delete("/Api/carts",deleteAllCarts);
+app.get("/Api/carts",getAllCarts);
 
 /* ===============================ARCHIVE ENDPOINT========================================== */
 const { createArchive, getAllArchives, getBuyersArchive, getArchiveSpecificOrder  } = require('./controllers/archiveController.js');

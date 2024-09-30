@@ -35,7 +35,7 @@
             <option value="saab">Z - A</option>
         </select>
 
-    </br>
+    <br>
         <button id="filter-submit-button">Apply Filter</button>
       </div>
       <div class="cards-container">

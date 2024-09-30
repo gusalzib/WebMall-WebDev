@@ -1,12 +1,13 @@
 <template>
   <div id="app">
     <div id="nav">
+      
       <router-link id="nav-links" to="/">Home</router-link>
       <router-link id="nav-links" to="/products">Products</router-link>
       <router-link id="nav-links" to="/">About us</router-link>
       <router-link id="nav-links" to="/">Stores</router-link>
       <router-link id="nav-links" to="/">Login</router-link>
-      <router-link id="nav-links-cart" to="/"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
+      <router-link id="nav-links-carts" to="/carts"> <img id="cart-icon" src="/shopping-cart.png"></router-link>
     </div>
     <!-- Render the content of the current page view -->
      <!-- <a href="https://www.flaticon.com/free-icons/shopping-cart" title="shopping cart icons">Shopping cart icons created by Freepik - Flaticon</a> -->
@@ -15,13 +16,6 @@
 </template>
 
 <style>
-#app {
-  font-family: 'Avenir', Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
 
 #nav{
   width: 100%;
@@ -29,6 +23,17 @@
   background-color: #ceeaf7;
   padding: 20px;
   
+  
+}
+
+#app {
+  font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  background-color: #828a95;
+  padding: 0px;
 }
 
 
@@ -42,6 +47,8 @@
   
 }
 
+
+
 #nav-links{
   border: 1px var(--slate-gray) solid;
   text-decoration: none;
@@ -53,6 +60,6 @@
   box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
 }
 #nav-links:hover{
-  background-color: white;
+  background-color:#dcbbcb;
 }
 </style>
