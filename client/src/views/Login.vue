@@ -4,12 +4,12 @@
     <form id="login-form" class="login-form"  method="POST">
         <label>Email: </label>
         <input v-model="buyer.email" type="email" id="email"/>
-        </br>
+        <br>
         <label>Password:</label>
         <input v-model="buyer.password" type="password" id="password"/>
         <button id="update-button" class="submit-button signup-submit-button" v-on:click="login()" type="button">Login</button>
     </form>
-    <div class="login-info-message">Don't have an account? </br> <router-link class="signup-link" to="/signup">Sign up here.</router-link></div>
+    <div class="login-info-message">Don't have an account? <br> <router-link class="signup-link" to="/signup">Sign up here.</router-link></div>
   </div>
   <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
 </template>
@@ -48,9 +48,10 @@ export default {
                     document.getElementById("confirmation_message").style.display = "block";
 
                     this.confirmation_message = "Login successfull!";
+                    location.window.href="/home"
                   this.triggerConfetti();
 
-                  response.redirect('/home');
+                  
                     
               } else {
                 this.confirmation_message = "Login failed. Please try again!";
