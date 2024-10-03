@@ -35,22 +35,27 @@ export default {
               city: '',
               password: ''
         },
-
+        confirmation_message : ""
     }
   },
   methods: {
       async login() {
           try {
-              var response = await Api.post('/login', this.buyer);
+            var response = await Api.post('/login', this.buyer, {withCredentials:true});
               if (response.status === 200) {
                   // response.redirect('/signupConfirmation')
                     document.getElementById("login-form").reset();
                     document.getElementById("confirmation_message").style.display = "block";
 
-                    this.confirmation_message = "Login successfull!";
-                    location.window.href="/home"
-                  this.triggerConfetti();
-
+                    this.confirmation_message = response.data;
+                    
+                    setTimeout(()=>{
+                      this.triggerConfetti();
+                    }, 1000);
+                    setTimeout(()=>{  
+                       window.location.replace( "/home");
+                     }, 3000);
+              
                   //
                     
               } else {
@@ -58,6 +63,10 @@ export default {
                 
               }
           } catch (error) {
+            if (error.response?.status === 401){
+              this.confirmation_message = "Login failed. Please try again!";
+              document.getElementById("confirmation_message").style.display = "block";
+            }
               this.message = error.message;
         }
       }, 

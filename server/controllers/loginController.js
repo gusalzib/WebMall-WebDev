@@ -13,25 +13,24 @@ exports.validateUser = async (req, res) => {
         const { email, password } = req.body;
 
         const buyer = await Buyer.findOne({ email });
-        res.cookie('buyer_id', buyer._id, {
-            maxAge: 24*60*60*1000,
-            secure: true, 
-            sameSite: "none"
-        })
         if (!buyer) {
-            return res.send("User not found!");
-        }   
-        
-        // // const checkPassword = await bcrypt.compare(password, buyer.password);
-
-        // if (!checkPassword) {
-        //     return res.send("Incorrect password!");
-        // }
+            return res.status(404).json("User not found!");
+        }
+        if(password !== buyer.password){
+            
+            return res.status(401).json("Incorrect password!");
+           }
 
         req.session.isAuthenticated = true;
         req.session.buyer_id = buyer._id;
-        req.session.email = email;
-        res.send('logged in')
+        req.session.save(err => {
+            if(err) {
+                console.error ("Error saving session:", err);
+                return res.status(400).json("Failed to save session.");
+            }
+        })
+
+        res.status(200).json("Login successfull!")
 
     } catch (error) {
         res.status(400).json({ "Message": "Could not find an accoutn associated with this user." });

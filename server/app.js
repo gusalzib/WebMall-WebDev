@@ -48,8 +48,18 @@ app.use(express.json());
 // HTTP request logger
 app.use(morgan('dev'));
 // Enable cross-origin resource sharing for frontend must be registered before api
-app.options('*', cors());
-app.use(cors());
+app.options('*', cors({
+    origin: "http://localhost:5173",
+    methods:["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials:true
+}));
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods:["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials:true
+}));
+
 
 // Import routes
 app.get('/api', function(req, res) {
@@ -85,33 +95,27 @@ app.use(function(err, req, res, next) {
 app.use(session({
     secret: 'webmall',
     resave: false,
-    saveUninitialized: true,
-    store: connect_mongo.create({ mongoUrl: mongoURI }),
+    saveUninitialized: false,
     cookie: {
-        secret: 'webmall'
-        , httpOnly: true
-        , maxAge: 30 * 60 * 60 * 1000
-        , secure: false
-        , overwrite: false
+        maxAge: 24*60*60*1000,
+        secure: process.env.NODE_ENV === "production",
+        httpOnly: true, 
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        path : "/"
     }
 }));
-// app.set('trust proxy', 1);
-// app.use(cookieSession({
-//                     name: 'session'
-//                     , secret: 'webmall'
-//                     , httpOnly: true
-//                     , maxAge: 30 * 60 * 60 * 1000
-//                     , secure: false
-//                     , overwrite: false
-//               }));
-// const isAuthenticated = (req, res, next) => {
-//     if (req.session.isAuthenticated) {
-//         next();
-//     } else {
-//         res.redirect('/');
-//     }
-// }
 
+const isAuthenticated = (req, res, next) => {
+    if (req.session.isAuthenticated) {
+        next();
+    } else {
+        res.redirect('/');
+    }
+}
+app.get('/user', (req, res) => {
+    req.session.user = true;
+    console.log(req.session)
+})
 
 const { validateUser } = require("./controllers/loginController.js");
 app.post("/api/login", validateUser);
@@ -176,14 +180,16 @@ app.delete("/api/buyers", deleteAllBuyers);
 /* ===============================CART ENDPOINT========================================== */
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
-app.put("/Api/carts/emptyCart/:cart_id",emptyCart);
-app.put("/Api/carts/removeProduct/:cart_id/:product_id", removeProduct);
-app.put("/Api/carts/:cart_id/:product_id", putProductInCart);
-app.get("/Api/carts/:cart_id", getCartById);
-app.post("/Api/carts", createCart);
-app.delete("/Api/carts/:cart", deleteCartById);
-app.delete("/Api/carts",deleteAllCarts);
-app.get("/Api/carts",getAllCarts);
+app.get("/api/carts/getCart", getCartById);
+
+app.put("/api/carts/emptyCart/:cart_id",emptyCart);
+app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
+app.put("/api/carts/:cart_id/:product_id", putProductInCart);
+
+app.post("/api/carts", createCart);
+app.delete("/api/carts/:cart", deleteCartById);
+app.delete("/api/carts",deleteAllCarts);
+app.get("/api/carts",getAllCarts);
 
 /* ===============================ARCHIVE ENDPOINT========================================== */
 const { createArchive, getAllArchives, getBuyersArchive, getArchiveSpecificOrder  } = require('./controllers/archiveController.js');

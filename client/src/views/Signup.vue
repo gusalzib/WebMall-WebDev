@@ -56,7 +56,7 @@ export default {
               city: '',
               password: ''
         },
-
+        confirmation_message:""
     }
   },
   methods: {
@@ -69,8 +69,13 @@ export default {
                     document.getElementById("confirmation_message").style.display = "block";
 
                     this.confirmation_message = "Signup successfull!";
-                    this.triggerConfetti()
-                    
+                    this.confirmation_message = "Signup successfull!";
+                    setTimeout(()=>{
+                      this.triggerConfetti();
+                    }, 1000);
+                    setTimeout(()=>{  
+                      window.location.replace( "/login");
+                    }, 3000);
               } else {
                 this.confirmation_message = "Signup failed. Please try again!";
                 
