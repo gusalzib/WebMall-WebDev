@@ -39,6 +39,7 @@ mongoose.connect(mongoURI).catch(function(err) {
     console.log(`Connected to MongoDB with URI: ${mongoURI}`); // mistake when forward porting
 });
 
+
 // Create Express app
 var app = express();
 // Parse requests of content-type 'application/json'
@@ -84,7 +85,7 @@ app.use(function(err, req, res, next) {
 app.use(session({
     secret: 'webmall',
     resave: false,
-    saveUninitialized: false,
+    saveUninitialized: true,
     store: connect_mongo.create({ mongoUrl: mongoURI }),
     cookie: {
         secret: 'webmall'
@@ -115,7 +116,18 @@ app.use(session({
 const { validateUser } = require("./controllers/loginController.js");
 app.post("/api/login", validateUser);
 
+app.use(cookieParser());
+app.use(cookie())
 
+app.get("/sendCookie", function(req, res) {
+    console.log('setting cookie')
+    res.cookie("yummie_cookie", "choco");
+    res.send();
+    });
+    app.get("/receiveCookie", function(req, res) {
+    res.send("Cookie reseived: "+req.cookies.yummie_cookie);
+    });
+    
 
 /* ===============================PRODUCT ENDPOINT========================================== */
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
