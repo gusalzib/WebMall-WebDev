@@ -214,6 +214,25 @@ exports.getSpecificBuyer = async (req, res) => {
 };
 
 
+exports.getBuyerProfile = async (req, res) => {
+    try {
+        // const buyerId = req.params.buyer_id;
+        const buyerId = req.session.buyer_id;
+        console.log(buyerId)
+        if (!buyerId) {
+            return res.status(404).json({ "Message": "buyer id does not exist!" });
+        }
+
+        const buyer = await Buyer.findById(buyerId);
+        console.log(buyer);// print the objects in the console to debug
+        res.status(200).json(buyer);
+
+    } catch (error) {
+        res.status(400).json({ "Error message": "Could not fetch buyers" });
+    }
+};
+
+
 exports.updateSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;

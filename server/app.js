@@ -9,12 +9,21 @@ const cookie = require('express-cookie');
 const cookieParser = require('cookie-parser');
 const encrypt = require('bcrypt');
 const confetti = require('canvas-confetti');
-/*
+const cookieSession = require('cookie-session')
+const connect_mongo = require('connect-mongo');
+const upload = require('./uploads.js')
+
+
+/*0
 npm install cookie-parser
 npm install express-cookie
 npm install express-session
 npm install bcrypt
 npm install canvas-confetti
+npm install cookie-session
+npm install connect-mongo //save the session in the db
+npm install multer //image uploads
+npm install --save axios
 */
 
 // Variables
@@ -75,20 +84,34 @@ app.use(function(err, req, res, next) {
 app.use(session({
     secret: 'webmall',
     resave: false,
-    saveUninitialized: false
-}));
-
-const isAuthenticated = (req, res, next) => {
-    if (req.session.isAuthenticated) {
-        next();
-    } else {
-        res.redirect('/');
+    saveUninitialized: false,
+    store: connect_mongo.create({ mongoUrl: mongoURI }),
+    cookie: {
+        secret: 'webmall'
+        , httpOnly: true
+        , maxAge: 30 * 60 * 60 * 1000
+        , secure: false
+        , overwrite: false
     }
-}
-app.get('/user', (req, res) => {
-    req.session.user = true;
-    console.log(req.session)
-})
+}));
+// app.set('trust proxy', 1);
+// app.use(cookieSession({
+//                     name: 'session'
+//                     , secret: 'webmall'
+//                     , httpOnly: true
+//                     , maxAge: 30 * 60 * 60 * 1000
+//                     , secure: false
+//                     , overwrite: false
+//               }));
+// const isAuthenticated = (req, res, next) => {
+//     if (req.session.isAuthenticated) {
+//         next();
+//     } else {
+//         res.redirect('/');
+//     }
+// }
+
+
 const { validateUser } = require("./controllers/loginController.js");
 app.post("/api/login", validateUser);
 
@@ -99,8 +122,8 @@ app.post("/api/login", validateUser);
 we pass these variables as prarmeters of the endpoints here. */
 const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
         getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
-
-app.post("/api/products", createProduct);
+app.post('/api/addProduct',upload.single('image'), createProduct);
+// app.post("/api/products", createProduct);
 app.delete("/api/products/:productID", deleteSpecificProduct);
 app.delete("/api/products", deleteAllProducts);
 app.get("/api/products", getAllProducts);
@@ -124,42 +147,20 @@ app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
 
-// app.delete("/deleteFirstOrder", async (req, res) => {
-//     try {
-//         const order = await Order.deleteOne({});
-
-//         res.status(200).json(order);
-//     } catch (error) {
-//         res.status(500).json({ "Message": "Order not found!" })
-//     }
-
-// });
-
-
 /* ===============================BUYER ENDPOINTS========================================== */
-const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
+const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer, getBuyerProfile } = require('./controllers/buyerController.js');
 app.post('/api/signup', createbuyer);
 app.post("/api/buyers", createbuyer);
 app.post("/api/carts/:cart_id/buyers", createbuyer);
 
 app.get("/api/buyers", getAllBuyers);
 app.get("/api/buyers/:buyer_id", getSpecificBuyer);
+app.get("/api/profile", getBuyerProfile);
+
 app.put("/api/buyers/:buyer_id", updateSpecificBuyer);
 app.patch("/api/buyers/:buyer_id", patchSpecificBuyer);
 app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
 app.delete("/api/buyers", deleteAllBuyers);
-//delete the first buyer in the buyers collection (not the latest but the first one, like popping an element of a stack)
-// app.delete("/deleteABuyer", async (req, res) => {
-//     try {
-//         const buyer = await Buyer.deleteOne({});
-
-//         res.status(200).json(buyer);
-//     } catch (error) {
-//         res.status(500).json({ "Message": "Buyer not found!" })
-//     }
-
-// });
-
 /* ===============================CART ENDPOINT========================================== */
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 

@@ -112,8 +112,8 @@ export default {
   },
     methods: {
         getBuyer() {
-            var buyerId = this.$route.params.buyer_id;
-            Api.get(`/buyers/${buyerId}`)
+            //var buyerId = this.$route.params.buyer_id;
+            Api.get('/profile')
                 .then(response => {
                     this.buyer = response.data;
                 })
@@ -131,7 +131,7 @@ export default {
             
     },
         async updateBuyer() {
-            //axios.put(url[, data[, config]])
+            // axios.put(url[, data[, config]])
             try {
                 const buyerId = this.$route.params.buyer_id;
                 console.log('Buyer Id ' + buyerId);

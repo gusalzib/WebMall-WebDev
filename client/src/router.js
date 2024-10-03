@@ -8,17 +8,20 @@ import SingleBuyer from './views/SingleBuyer.vue';
 import Signup from './views/Signup.vue';
 import SignupConfirmation from './views/confirmationViews/SignupConfirmation.vue';
 import Login from './views/Login.vue';
+import AddProduct from './views/AddProduct.vue';
 
 const routes = [
   { path: '/home', name: 'home', component: Home },
   { path: '/products', name: 'products', component: Products },
   { path: '/buyers', name: 'buyers', component: Buyers },
-  { path: '/buyers/:buyer_id', name: 'buyer', component: SingleBuyer},
+  { path: '/buyers/profile', name: 'buyer', component: SingleBuyer},
   { path: '/products', name: 'products', component: Products},
   { path: '/carts', name: 'carts', component: Carts },
   { path: '/signup', name: 'signup', component: Signup },
   { path: '/signupConfirmation', name: 'signupConfirmation', component: SignupConfirmation},
   { path: '/login', name: 'login', component: Login },
+  { path: '/addProduct', name: 'addProduct', component: AddProduct },
+  
 ]
 
 const router = createRouter({

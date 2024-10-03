@@ -45,8 +45,8 @@
                 <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
                 <!-- {{ product }} -->
                 <h3 id="product-name">{{ product.name }}</h3>
-                <p id="product-price"> {{ product.price }} SEK</p>
-                <p id="product-discount"> {{ product.discount }} SEK</p>
+                <p id="product-price"> {{ calcDiscountedPrice(product) }} SEK</p>
+                <p id="product-discount"> {{ product.price }} SEK</p>
                 <!-- <p> {{ product.color }} </p>
                 <p> {{ product.size }} </p> -->
                 <!-- <p> {{ product.category }} </p> -->
@@ -69,7 +69,7 @@ export default {
   data() {
     return {
         message: 'none',
-        products: 'no products found',
+        products: [],
         
     }
     },
@@ -87,6 +87,10 @@ export default {
                 .catch(error => {
                     this.message = error;
         })
+      },
+      calcDiscountedPrice(product) {
+        var discountedPrice = product.price - ((product.discount / 100) * product.price);
+        return discountedPrice.toFixed(2);
     }
   }
 }

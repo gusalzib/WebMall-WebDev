@@ -1,5 +1,6 @@
 /* ===============================PRODUCT ENDPOINT========================================== */
 var Product = require("../models/Product.js");
+var path = require('path');
 
 
 exports.createProduct = async (req, res) => {
@@ -7,23 +8,35 @@ exports.createProduct = async (req, res) => {
         const newProduct = new Product();
         //creating two variables to read the article info from the body params. 
         const productName = req.body.name;
-        const productPrice = req.body.price;
+        const productPrice = Number(req.body.price);
         const productCategory = req.body.category;
-        const productDiscount = req.body.discount;
+        const productDiscount = Number(req.body.discount);
         const productColor = req.body.color;
         const productSize = req.body.size;
         const productDescription = req.body.description;
-        const productImage = req.body.image;
-        const productQuantity = req.body.quantity;
+        const productImage = req.file ? path.basename(req.file.path) : null;
+        
+        const productQuantity = Number(req.body.quantity);
+        console.log('Product info: ')
+        console.log(productName)
+        console.log(productPrice)
+        console.log(productCategory)
+        console.log(productDiscount)
+        console.log(productColor)
+        console.log(productSize)
+        console.log(productDescription)
+        console.log(productImage)
+        console.log('xxxxxxxxxxxxxProduct infoxxxxxxxxxxxxxx')
                 
         var productValidation = validateProduct(productName, productPrice, productDiscount, productCategory, productColor, productSize, productQuantity,
             productDescription, productImage);
         
         if (!productValidation.success) {
+            console.log('validation:' + productValidation.message)
             res.status(400).json({ "Message": productValidation.message });
             return;
         }
-
+        
         newProduct.name = productName;
         newProduct.category = productCategory;
         newProduct.price = productPrice;
@@ -127,7 +140,7 @@ exports.getSpecificProduct = async (req, res) => {
 
 function validateProduct(name, price, discount, category, color, size, quantity, description, image) {
     
-        if (!name || !price || !discount || !category || !color || !size || !quantity || !description || !image) {
+        if (!name || !price || !discount || !category || !color || !size || !quantity || !description) {
             
             return { success: false, message: "Missing product information." };
             

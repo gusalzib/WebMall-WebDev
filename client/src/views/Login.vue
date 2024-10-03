@@ -50,7 +50,7 @@ export default {
                     this.confirmation_message = "Login successfull!";
                   this.triggerConfetti();
 
-                  response.redirect('/home');
+                  //response.redirect('/home');
                     
               } else {
                 this.confirmation_message = "Login failed. Please try again!";
