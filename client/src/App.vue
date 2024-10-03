@@ -15,7 +15,6 @@
       <router-link class="nav-links" to="/signup">Sign up</router-link>
       <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
-
     <div id="nav-mobile-view" class="toggled">
       <div class="menu-icon"><img src="../public/menu-bar.png" @click="toggleMenu()"></div>
       <router-link class="nav-links-mobile-view top-link" to="/home">Home</router-link>
