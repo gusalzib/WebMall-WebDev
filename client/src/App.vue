@@ -191,12 +191,12 @@ export default {
   methods: {
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
-      if (menu.style.display === 'flex') {
-          menu.classList.remove('toggled');
-          menu.style.display = 'none';
-        } else {
+      if (menu.style.display === 'none') {
           menu.classList.add('toggled');
           menu.style.display = 'flex';
+        } else {
+          menu.classList.remove('toggled');
+          menu.style.display = 'none';
         }
     }
   }

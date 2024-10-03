@@ -41,7 +41,6 @@
       <div class="cards-container">
         <li v-for="product in products" :key = "product._id">
             <div id="product-card">
-                
                 <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
                 <!-- {{ product }} -->
                 <h3 id="product-name">{{ product.name }}</h3>

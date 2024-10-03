@@ -1,79 +1,90 @@
 <template>
 
-    <div class="Cart"></div>
-        <p class="cart-text">This is my text.</p>
-        <b-button class="btn_message" variant="primary" v-on:click="getCartById()">Get products</b-button>
-          <p class="col-xl-9">This is an error message:  {{ message }}</p>
-    
-    
-    <div v-if="cart && cart.products" class="cart-card-container">
-        <div v-for="product in cart.products" :key="product.product_id._id" class="cart-card"> 
-            <div class="cart-picture-card">
-                <img :src="`/product_images/${product.product_id.image}`" alt="Product Image" />
+<div class="Cart"></div>
+    <!-- <p class="cart-text">This is my text.</p> -->
+    <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
+      <p class="error_message">  {{ message }}</p>
+
+
+<div class="cart-card-container" v-if="cartProducts.length >  0">
+    <div v-for="product in products" :key="product._id" class="cart-card"> 
+        <div class="cart-picture-card">
+            <img :src="`../public/product_images/${product.image}`" alt="Product Image" />
+        </div>
+        <div class="cart-text-card">
+            <p id="product-name"> {{ product.name }} </p>
+            <p id="product-price"> {{ product.price }} SEK</p>
+            <!-- <p id="product-description"> {{ product.description }}</p> -->
+        </div>
+        <div class="cart-counter"> 
+            <div class="cart-upper-part">
+                <button class="minus-button">-</button>
+                <div class="counter-square">{{ product.quantity }}</div>
+                <button class="plus-button">+</button>
             </div>
-            <div class="cart-text-card">
-                <p id="product-name"> {{ product.name }} </p>
-                <p id="product-price"> {{ product.price }} SEK</p>
-                <!-- <p id="product-description"> {{ product.description }}</p> -->
-            </div>
-            <div class="cart-counter"> 
-                <div class="cart-upper-part">
-                    <button class="minus-button">-</button>
-                    <div class="counter-square">2</div>
-                    <button class="plus-button">+</button>
-                </div>
-                <div class="cart-lower-part">
-                    <p class="number-of-items">items:</p>
-                    <p class="total_sum">Total:</p>
-                </div>
+            <div class="cart-lower-part">
+                <p class="number-of-items">items:</p>
+                <p class="total_sum">Total:</p>
             </div>
         </div>
     </div>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+</div>
+<div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
     </template>
     
     <script>
     import { Api } from '@/Api'
-    
+    import axios from 'axios';
     export default {
         name: "Carts",
         data() {
         return {
             cart: null,
             message: 'none',
+            cartProducts: [],
+            productID: [],
+            products: []
             
         }
     },
     
     mounted() {
-                this.getCartById();
+        this.getCartById();
+        
         },
     methods: {
         
-        getCartById() {
-            //console.log("Session after login:! cart", req.session);
-            console.log("I GOT HERE")
-            console.log (Api)
+         getCartById() {
                 Api.get("/carts/getCart",{withCredentials:true})
                     .then(response => {
                         
                         this.cart = response.data.cart;
-                        
-    
+                        this.cartProducts = this.cart.products;
+                        console.log(this.cartProducts)
+                        // console.log(this.cart)
+                        for (let i = 0; i <= this.cartProducts.length-1; i++){
+                            this.productID[i] = this.cartProducts[i].product_id;
+                            console.log(this.productID[i])
+                        }
+                        this.getProductsInfo();
                     })
                     .catch(error => {
                         this.message = error;
             })
+        },
+        getProductsInfo() {
+            for (let i = 0; i<= this.cartProducts.length-1; i++){
+                Api.get(`/products/${this.productID[i]}`).then(response => {
+                    if (response.status === 200) {
+                        this.products[i] = response.data;
+                        console.log(this.products[i])
+
+                    } else {
+                        this.message = error.message;
+                    }
+                })
+            }
+            
         }
       }
     };
