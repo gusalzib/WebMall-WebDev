@@ -140,7 +140,7 @@ exports.getSpecificProduct = async (req, res) => {
 
 function validateProduct(name, price, discount, category, color, size, quantity, description, image) {
     
-        if (!name || !price || !discount || !category || !color || !size || !quantity || !description) {
+        if (!name || !price  || !category || !color || !size || !quantity || !description) {
             
             return { success: false, message: "Missing product information." };
             

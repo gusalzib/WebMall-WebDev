@@ -6,7 +6,7 @@ try {
     const storage = multer.diskStorage({
         destination: function (req, file, cb) {
             // Set the destination where files will be stored
-            cb(null, path.join(__dirname, './public/product_images')); 
+            cb(null, path.join(__dirname, '../client/public/product_images')); 
         },
         filename: function (req, file, cb) {
             // Generate a unique filename for each uploaded file
