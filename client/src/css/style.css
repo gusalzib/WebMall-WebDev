@@ -80,6 +80,7 @@ main{
     padding: 20px;
     z-index: 1000;
     top: 0;
+    left: 0;    top: 0;
     left: 0;
 }
 
@@ -145,6 +146,13 @@ main{
         display: flex;
         flex-direction: column;
         position: fixed;
+<<<<<<< HEAD
+        margin-bottom: 5%;
+        top: 0;
+        left: 0;
+=======
+        z-index: 1000;
+>>>>>>> a7c2765 (add removeOneProduct and addOneproduct with buttons in cart)
         margin-bottom: 5%;
         top: 0;
         left: 0;

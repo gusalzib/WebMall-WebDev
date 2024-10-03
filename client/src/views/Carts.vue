@@ -14,20 +14,21 @@
         <div class="cart-text-card">
             <p id="product-name"> {{ product.name }} </p>
             <p id="product-price"> {{ product.price }} SEK</p>
+            <p id="product-discount">{{ product.discount }} SEK </p>
             <!-- <p id="product-description"> {{ product.description }}</p> -->
         </div>
         <div class="cart-counter"> 
             <div class="cart-upper-part">
-                <button class="minus-button">-</button>
+                <button class="minus-button" @click="removeOneProductFromCart(product._id)" >-</button>
                 <div class="counter-square">{{ product.quantity }}</div>
-                <button class="plus-button">+</button>
+                <button class="plus-button" @click="putProductInCart(product._id)">+</button>
             </div>
             <div class="cart-lower-part">
                 <p class="number-of-items">items:</p>
                 <p class="total_sum">Total:</p>
             </div>
         </div>
-    </div>
+    </div>ß
 </div>
 <div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
     </template>
@@ -43,7 +44,8 @@
             message: 'none',
             cartProducts: [],
             productID: [],
-            products: []
+            products: [],
+            cart_id: null,
             
         }
     },
@@ -60,6 +62,7 @@
                         
                         this.cart = response.data.cart;
                         this.cartProducts = this.cart.products;
+                        this.cart_id = this.cart._id;
                         console.log(this.cartProducts)
                         // console.log(this.cart)
                         for (let i = 0; i <= this.cartProducts.length-1; i++){
@@ -69,7 +72,7 @@
                         this.getProductsInfo();
                     })
                     .catch(error => {
-                        this.message = error;
+                        this.message = error.message;
             })
         },
         getProductsInfo() {
@@ -85,7 +88,27 @@
                 })
             }
             
+        },
+        putProductInCart(product_id){
+            Api.put(`/carts/${this.cart_id}/${product_id}`)
+                .then(response => {
+                
+                    this.getCartById();
+                })
+                .catch(error => {
+                    this.message = error.message;
+                })
+        },
+        removeOneProductFromCart(product_id){
+            Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
+                .then(response => {
+                    this.getCartById();
+                })
+                .catch(error => {
+                    this.message = error.message
+                })
         }
+
       }
     };
     
