@@ -1,9 +1,30 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
+import Products from './views/Products.vue'
+import Carts from './views/Carts.vue'
+import Buyers from './views/Buyers.vue';
+import SingleBuyer from './views/SingleBuyer.vue';
+import Signup from './views/Signup.vue';
+import SignupConfirmation from './views/confirmationViews/SignupConfirmation.vue';
+import Login from './views/Login.vue';
+import AddProduct from './views/AddProduct.vue';
+import Orders from './views/Orders.vue';
 
 const routes = [
-  { path: '/', name: 'home', component: Home }
+  { path: '/home', name: 'home', component: Home },
+  { path: '/products', name: 'products', component: Products },
+  { path: '/buyers', name: 'buyers', component: Buyers },
+  { path: '/buyers/profile', name: 'buyer', component: SingleBuyer},
+  { path: '/products', name: 'products', component: Products},
+  { path: '/carts', name: 'carts', component: Carts },
+  { path: '/signup', name: 'signup', component: Signup },
+  { path: '/signupConfirmation', name: 'signupConfirmation', component: SignupConfirmation},
+  { path: '/login', name: 'login', component: Login },
+  { path: '/addProduct', name: 'addProduct', component: AddProduct },
+  { path: '/orders', name: 'orders', component: Orders },
+  
+  
 ]
 
 const router = createRouter({

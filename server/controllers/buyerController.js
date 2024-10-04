@@ -2,15 +2,25 @@
 const Buyer = require("../models/Buyer.js");
 var Cart = require("../models/Cart.js");
 const emailValidator = require('validator');
-
-
-exports.sample = async (req, res) => {
-    
-};
+const session = require('express-session');
+const cookie = require('express-cookie');
+const cookieParser = require('cookie-parser');
+const encrypt = require('bcrypt');
+const confetti = require('canvas-confetti');
 
 
 exports.createbuyer = async (req, res) => {
     try {
+        /* Before creating buyer we need to check whether the buyer already exists */
+        const { email } = req.body.email;
+
+        const buyer = await Buyer.findOne({ email });
+        if (buyer) {
+            return res.redirect('/login');
+        }
+
+
+
         const newBuyer = new Buyer();
 
         const buyerFname = req.body.fname;
@@ -204,11 +214,30 @@ exports.getSpecificBuyer = async (req, res) => {
 };
 
 
+exports.getBuyerProfile = async (req, res) => {
+    try {
+        // const buyerId = req.params.buyer_id;
+        const buyerId = req.session.buyer_id;
+        console.log(buyerId)
+        if (!buyerId) {
+            return res.status(404).json({ "Message": "buyer id does not exist!" });
+        }
+
+        const buyer = await Buyer.findById(buyerId);
+        console.log(buyer);// print the objects in the console to debug
+        res.status(200).json(buyer);
+
+    } catch (error) {
+        res.status(400).json({ "Error message": "Could not fetch buyers" });
+    }
+};
+
+
 exports.updateSpecificBuyer = async (req, res) => {
     try {
-        const buyerId = req.params.buyer_id;
+        const buyerId = req.session.buyer_id;
         if (!buyerId) {
-            res.status(404).json({ "Message": "buyer id does not exist!" })
+            res.status(400).json({ "Message": "buyer id is required!" })
         }
         const buyer = await Buyer.findByIdAndUpdate(buyerId,
             {
@@ -225,7 +254,7 @@ exports.updateSpecificBuyer = async (req, res) => {
         );
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(500).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ "Message": "Buyer not found!" })
     }
 };
 

@@ -4,7 +4,27 @@ var morgan = require('morgan');
 var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
+const session = require('express-session');
+const cookie = require('express-cookie');
+const cookieParser = require('cookie-parser');
+const encrypt = require('bcrypt');
+const confetti = require('canvas-confetti');
+const cookieSession = require('cookie-session')
+const connect_mongo = require('connect-mongo');
+const upload = require('./uploads.js')
 
+
+/*0
+npm install cookie-parser
+npm install express-cookie
+npm install express-session
+npm install bcrypt
+npm install canvas-confetti
+npm install cookie-session
+npm install connect-mongo //save the session in the db
+npm install multer //image uploads
+npm install --save axios
+*/
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/webmall';
@@ -19,6 +39,7 @@ mongoose.connect(mongoURI).catch(function(err) {
     console.log(`Connected to MongoDB with URI: ${mongoURI}`); // mistake when forward porting
 });
 
+
 // Create Express app
 var app = express();
 // Parse requests of content-type 'application/json'
@@ -27,18 +48,24 @@ app.use(express.json());
 // HTTP request logger
 app.use(morgan('dev'));
 // Enable cross-origin resource sharing for frontend must be registered before api
-app.options('*', cors());
-app.use(cors());
+app.options('*', cors({
+    origin: "http://localhost:5173",
+    methods:["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials:true
+}));
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods:["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials:true
+}));
+
 
 // Import routes
 app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
-// Catch all non-error handler for api (i.e., 404 Not Found)
-app.use('/api/*', function (req, res) {
-    res.status(404).json({ 'message': 'Not Found' });
-});
 
 // Configuration for serving frontend in production mode
 // Support Vuejs HTML 5 history mode
@@ -65,84 +92,104 @@ app.use(function(err, req, res, next) {
     res.json(err_res);
 });
 
+app.use(session({
+    secret: 'webmall',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 24*60*60*1000,
+        secure: process.env.NODE_ENV === "production",
+        httpOnly: true, 
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        path : "/"
+    }
+}));
+
+const isAuthenticated = (req, res, next) => {
+    if (req.session.isAuthenticated) {
+        next();
+    } else {
+        res.redirect('/');
+    }
+}
+app.get('/user', (req, res) => {
+    req.session.user = true;
+    console.log(req.session)
+})
+
+const { validateUser } = require("./controllers/loginController.js");
+app.post("/api/login", validateUser);
+
+app.use(cookieParser());
+app.use(cookie())
+
+app.get("/sendCookie", function(req, res) {
+    console.log('setting cookie')
+    res.cookie("yummie_cookie", "choco");
+    res.send();
+    });
+    app.get("/receiveCookie", function(req, res) {
+    res.send("Cookie reseived: "+req.cookies.yummie_cookie);
+    });
+    
 
 /* ===============================PRODUCT ENDPOINT========================================== */
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
 we pass these variables as prarmeters of the endpoints here. */
 const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
         getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
-
-app.post("/products", createProduct);
-app.delete("/products/:productID", deleteSpecificProduct);
-app.delete("/products", deleteAllProducts);
-app.get("/products", getAllProducts);
-app.get("/products/:productID", getSpecificProduct); 
-app.put("/products/:productID", updateSpecificProduct);
-app.patch("/products/:productID", patchSpecificProduct);
+app.post('/api/addProduct',upload.single('image'), createProduct);
+// app.post("/api/products", createProduct);
+app.delete("/api/products/:productID", deleteSpecificProduct);
+app.delete("/api/products", deleteAllProducts);
+app.get("/api/products", getAllProducts);
+app.get("/api/products/:productID", getSpecificProduct); 
+app.put("/api/products/:productID", updateSpecificProduct);
+app.patch("/api/products/:productID", patchSpecificProduct);
 
 
 
 
 /* ===============================Orders ENDPOINTS========================================== */
 const { createOrder, deleteSpecificOrder, deleteAllOrders, getAllOrders,
-        getSpecificOrder, updateSpecificOrder, patchSpecificOrder } = require("./controllers/orderController.js");
+        getSpecificOrder, updateSpecificOrder, patchSpecificOrder, getOrdersOfSpecificBuyer } = require("./controllers/orderController.js");
 
-app.post("/orders", createOrder);
-app.get("/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
-app.get("/orders/:order_id", getSpecificOrder);
-app.delete("/orders/:order_id", deleteSpecificOrder);
-app.delete("/orders", deleteAllOrders);
-app.put("/orders/:order_id", updateSpecificOrder);
-app.patch("/orders/:order_id", patchSpecificOrder);
-
-// app.delete("/deleteFirstOrder", async (req, res) => {
-//     try {
-//         const order = await Order.deleteOne({});
-
-//         res.status(200).json(order);
-//     } catch (error) {
-//         res.status(500).json({ "Message": "Order not found!" })
-//     }
-
-// });
-
+app.post("/api/orders", createOrder);
+app.get("/api/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
+app.get("/api/orders/:order_id", getSpecificOrder);
+app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
+app.delete("/api/orders/:order_id", deleteSpecificOrder);
+app.delete("/api/orders", deleteAllOrders);
+app.put("/api/orders/:order_id", updateSpecificOrder);
+app.patch("/api/orders/:order_id", patchSpecificOrder);
 
 /* ===============================BUYER ENDPOINTS========================================== */
-const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer } = require('./controllers/buyerController.js');
+const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer, getBuyerProfile } = require('./controllers/buyerController.js');
+app.post('/api/signup', createbuyer);
+app.post("/api/buyers", createbuyer);
+app.post("/api/carts/:cart_id/buyers", createbuyer);
 
-app.post("/buyers", createbuyer);
-app.post("/carts/:cart_id/buyers", createbuyer);
+app.get("/api/buyers", getAllBuyers);
+app.get("/api/buyers/:buyer_id", getSpecificBuyer);
+app.get("/api/profile", getBuyerProfile);
 
-app.get("/buyers", getAllBuyers);
-app.get("/buyers/:buyer_id", getSpecificBuyer);
-app.put("/buyers/:buyer_id", updateSpecificBuyer);
-app.patch("/buyers/:buyer_id", patchSpecificBuyer);
-app.delete("/buyers/:buyer_id", deleteSpecificBuyer);
-app.delete("/buyers", deleteAllBuyers);
-
-//delete the first buyer in the buyers collection (not the latest but the first one, like popping an element of a stack)
-// app.delete("/deleteABuyer", async (req, res) => {
-//     try {
-//         const buyer = await Buyer.deleteOne({});
-
-//         res.status(200).json(buyer);
-//     } catch (error) {
-//         res.status(500).json({ "Message": "Buyer not found!" })
-//     }
-
-// });
-
+app.put("/api/buyers/editProfile", updateSpecificBuyer);
+app.patch("/api/buyers/:buyer_id", patchSpecificBuyer);
+app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
+app.delete("/api/buyers", deleteAllBuyers);
 /* ===============================CART ENDPOINT========================================== */
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
-app.put("/carts/emptyCart/:cart_id",emptyCart);
-app.put("/carts/removeProduct/:cart_id/:product_id", removeProduct);
-app.put("/carts/:cart_id/:product_id", putProductInCart);
-app.get("/carts/:cart_id", getCartById);
-app.post("/carts", createCart);
-app.delete("/carts/:cart", deleteCartById);
-app.delete("/carts",deleteAllCarts);
-app.get("/carts",getAllCarts);
+app.get("/api/carts/getCart", getCartById);
+
+app.put("/api/carts/emptyCart/:cart_id",emptyCart);
+app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
+app.put("/api/carts/:cart_id/:product_id", putProductInCart);
+
+app.post("/api/carts", createCart);
+app.delete("/api/carts/:cart", deleteCartById);
+app.delete("/api/carts",deleteAllCarts);
+app.get("/api/carts",getAllCarts);
 
 /* ===============================ARCHIVE ENDPOINT========================================== */
 const { createArchive, getAllArchives, getBuyersArchive, getArchiveSpecificOrder  } = require('./controllers/archiveController.js');
@@ -172,3 +219,8 @@ app.use("/", sellersRouter);
 const storesRouter = require("../server/routers/stores.router");
 
 app.use("/", storesRouter);
+
+// Catch all non-error handler for api (i.e., 404 Not Found)
+app.use('/api/*', function (req, res) {
+    res.status(404).json({ 'message': 'Not Found' });
+});

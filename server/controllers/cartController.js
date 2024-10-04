@@ -51,10 +51,19 @@ exports.getAllCarts = async (req, res) => {
     }
 }
 exports.getCartById = async (req, res) => {
+    
+    const buyerId = req.session.buyer_id;
     try{
-        const cartId = req.params.cart_id;
-        const carts = await Cart.findById(cartId);
-        res.status(200).json({carts});
+        if(!buyerId){
+            return res.status(400).json({"message" : "User not logged in or email not in session."});
+        }
+        const cart = await Cart.findOne({buyer_id : buyerId })
+
+        if(!cart){
+            return res.status(404).json({"message": "Cart not found"});
+        }
+        res.status(200).json({cart});
+        
     } catch (error){
         res.status(404).json({"Message" : "Cart not found."})
     }
@@ -160,8 +169,12 @@ exports.emptyCart = async (req, res) => {
                 {_id: cartId},
                 {$set: {products : [] }},
                 {new:true}
-                )    
-            res.status(200).json(updatedCart);
+                )  
+            updatedCart = await Cart.findById(cartId);
+            updatedCart.total_sum = 0;
+            await updatedCart.save();
+            res.status(200).json(updatedCart);  
+            
         }else{
             res.status(200).json({"Message": "Cart is empty"});
         }

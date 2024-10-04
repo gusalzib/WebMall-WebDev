@@ -1,0 +1,40 @@
+const Buyer = require("../models/Buyer.js");
+const emailValidator = require('validator');
+const session = require('express-session');
+const cookie = require('express-cookie');
+const cookieParser = require('cookie-parser');
+const bcrypt = require('bcrypt');
+const confetti = require('canvas-confetti');
+
+
+exports.validateUser = async (req, res) => {
+    
+    try {
+        const { email, password } = req.body;
+
+        const buyer = await Buyer.findOne({ email });
+        if (!buyer) {
+            return res.status(404).json("User not found!");
+        }
+        if(password !== buyer.password){
+            
+            return res.status(401).json("Incorrect password!");
+           }
+
+        req.session.isAuthenticated = true;
+        req.session.buyer_id = buyer._id;
+        req.session.save(err => {
+            if(err) {
+                console.error ("Error saving session:", err);
+                return res.status(400).json("Failed to save session.");
+            }
+        })
+
+        res.status(200).json("Login successfull!")
+
+    } catch (error) {
+        res.status(400).json({ "Message": "Could not find an accoutn associated with this user." });
+        return;
+    }
+
+}
