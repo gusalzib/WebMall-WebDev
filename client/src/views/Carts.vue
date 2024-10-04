@@ -38,7 +38,7 @@
     <div class="inside-summary-box">
         <div class="left-side">
             <p id="top"> Summary of your cart:</p>
-            <p id="bottom"> number of products in cart: <br> total sum of products in cart: {{ cart_total_sum }} SEK
+            <p id="bottom"> number of products in cart: {{ numberOfProducts }}<br> total sum of products in cart: {{ cart_total_sum }} SEK
             </p>
         </div>
         <!-- <div class="middle">Im in the middle</div> -->
@@ -68,7 +68,8 @@
             quantityList: [],
             productAndQuantity: [],
             cart_id: null,
-            cart_total_sum : 0
+            cart_total_sum : 0,
+            numberOfProducts: 0,
             
             
         }
@@ -88,11 +89,11 @@
                         this.cart = response.data.cart;
                         this.cartProducts = this.cart.products;
                         this.cart_id = this.cart._id;
-                        console.log(this.cartProducts)
-                        // console.log(this.cart)
+                        this.cart_total_sum = this.cart.total_sum;
+                        
                         for (let i = 0; i <= this.cartProducts.length-1; i++){
                             this.productID[i] = this.cartProducts[i].product_id;
-                            console.log(this.productID[i])
+                            this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
                             this.quantityList[i]=this.cartProducts[i].product_quantity;
                             
                             const newProduct = {
@@ -100,12 +101,8 @@
                                 product_quantity: this.cartProducts[i].product_quantity
                             }
                             this.productAndQuantity.push(newProduct);
-                            console.log("productAndQuantity =" ,this.productAndQuantity)
-
                         }
                         this.getProductsInfo();
-
-                        
                     })
                     .catch(error => {
                         this.message = error.message;
@@ -116,8 +113,6 @@
                 Api.get(`/products/${this.productID[i]}`).then(response => {
                     if (response.status === 200) {
                         this.products[i] = response.data;
-                        console.log(this.products[i])
-
                     } else {
                         this.message = error.message;
                     }
@@ -126,10 +121,8 @@
             
         },
         getProductQuantity(product_id ){
-            
             const product = this.productAndQuantity.find(products => products.cartProduct_id === product_id)
             return product.product_quantity;
-
         },
     
         putProductInCart(product_id){
