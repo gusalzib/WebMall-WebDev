@@ -24,8 +24,8 @@
                 <button class="plus-button" @click="putProductInCart(product._id)">+</button>
             </div>
             <div class="cart-lower-part">
-                <p class="number-of-items">items:</p>
-                <p class="total_sum">Total: {{ cart_total_sum }}  </p>
+                <p class="number-of-items">items:<br>{{ getProductQuantity(product._id ) }}</p>
+                <p class="total_sum">Total: {{ (getProductQuantity(product._id ) * product.price)  }}  </p>
             </div>
           
         </div>
@@ -120,10 +120,10 @@
                     }
                 })
             }
-            
         },
         getProductQuantity(product_id ){
             const product = this.productAndQuantity.find(products => products.cartProduct_id === product_id)
+
             return product.product_quantity;
         },
     
@@ -132,6 +132,7 @@
                 .then(response => {
                 
                     this.getCartById();
+                    location.reload()
                 })
                 .catch(error => {
                     this.message = error.message;
@@ -140,7 +141,9 @@
         removeOneProductFromCart(product_id){
             Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
                 .then(response => {
-                    this.getCartById();
+                    this.getCartById().reload();
+                    //location.reload();
+                
                 })
                 .catch(error => {
                     this.message = error.message
