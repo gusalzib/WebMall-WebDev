@@ -228,16 +228,20 @@ li {
 compressed nor stretched to fit the scree width.*/
 @media only screen  and (min-width: 350px) and (max-width: 525px) {
     .cards-container{
+        margin-top: 10%;
         grid-template-columns: repeat(1, 1fr);
     }
 }
 @media only screen and (min-width: 525px) {
     .cards-container {
+        margin-top: 10%;
         grid-template-columns: repeat(2, 1fr);
     }
 }
 @media only screen and (min-width: 900px) {
+    
     .cards-container {
+        margin-top: 10%;
         grid-template-columns: repeat(4, 1fr);
     }
 }
@@ -720,6 +724,19 @@ compressed nor stretched to fit the scree width.*/
     transform: scale(1.1)
 }
 /*==========================Orders PAGE===================================*/
+.order-card-background{
+    overflow: hidden;
+        width: 100%;
+        height: 100%;
+        border: 2px var(--slate-gray) solid;
+        background: conic-gradient(from 0deg at 0% 25%, rgb(162, 65, 143), rgb(247, 229, 239), rgb(0, 152, 127) 180deg);
+        box-shadow: var(--heavy-shadow);
+        border-radius: 10px;
+        
+        cursor: pointer;
+        padding: 2px;
+        transition: transform 750ms;
+}
 #order-card{
     overflow: hidden;
     width: 100%;
@@ -728,7 +745,7 @@ compressed nor stretched to fit the scree width.*/
     background-color: whitesmoke;
     box-shadow: var(--heavy-shadow);
     border-radius: 10px;
-    margin: 5px;
+    margin: auto;
     cursor: pointer;
     padding: 10px;
     transition: transform 750ms;

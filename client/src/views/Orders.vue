@@ -8,17 +8,20 @@
         
       <div class="cards-container">
         <li v-for="order in orders" :key = "order._id">
-            <div id="order-card">
-                <p id="order-id"><strong>OrderID:</strong> {{ order._id }}</p>
-                <p id="order-name"><strong>Buyer ID:</strong> {{ order.buyer_id }}</p>
-                <p id="order-street"><strong>Street:</strong> {{ order.street }}</p>
-                <p id="order-city"><strong>City:</strong> {{ order.city }}</p>
-                <p id="order-zipcode"><strong>Zipcode:</strong> {{ order.zipcode }}</p>
-                <p id="order-order_number"><strong>Order Number:</strong> {{ order.order_number }}</p>
-                <p id="order-status"><strong>Status:</strong> {{ order.status }}</p>
-                <p id="order-total_sum"><strong>Total:</strong> {{ order.total_sum }} SEK</p>
+            <div class="order-card-background">
+                <div id="order-card">
+                    <p id="order-id"><strong>OrderID:</strong> {{ order._id }}</p>
+                    <p id="order-name"><strong>Buyer ID:</strong> {{ order.buyer_id }}</p>
+                    <p id="order-street"><strong>Street:</strong> {{ order.street }}</p>
+                    <p id="order-city"><strong>City:</strong> {{ order.city }}</p>
+                    <p id="order-zipcode"><strong>Zipcode:</strong> {{ order.zipcode }}</p>
+                    <p id="order-order_number"><strong>Order Number:</strong> {{ order.order_number }}</p>
+                    <p id="order-status"><strong>Status:</strong> {{ order.status }}</p>
+                    <p id="order-total_sum"><strong>Total:</strong> {{ order.total_sum }} SEK</p>
 
+                </div>
             </div>
+
         </li>    
       </div>
 
