@@ -2,7 +2,7 @@
   <div>
     <b-container fluid>
       <!-- <b-button class="btn_message" variant="primary" v-on:click="getBuyer()">Get buyer</b-button> -->
-      <p class="dsd" style="z-index: 100; color: red; height: 50px;">This is an error message:  {{ message }}</p>
+      <!-- <p class="dsd" style="z-index: 100; color: red; height: 50px;">This is an error message:  {{ message }}</p> -->
 
       <div class="single-buyer-container">
             <div class="single-buyer-sidebar">

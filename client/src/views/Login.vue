@@ -54,10 +54,7 @@ export default {
                     }, 1000);
                     setTimeout(()=>{  
                        window.location.replace( "/home");
-                     }, 3000);
-              
-                  //
-                    
+                     }, 3000);     
               } else {
                 this.confirmation_message = "Login failed. Please try again!";
                 
