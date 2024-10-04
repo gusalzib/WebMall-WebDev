@@ -1,7 +1,7 @@
 <template>
   <div class="home-container">
     <div class="banner-container">
-      <img class="banner-image" src="./banner3.jpeg" alt="banner image">
+      <img class="banner-image" src="./banner1.jpeg" alt="banner image">
     </div>
   </div>
 </template>

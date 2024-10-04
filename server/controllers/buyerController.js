@@ -235,7 +235,7 @@ exports.getBuyerProfile = async (req, res) => {
 
 exports.updateSpecificBuyer = async (req, res) => {
     try {
-        const buyerId = req.params.buyer_id;
+        const buyerId = req.session.buyer_id;
         if (!buyerId) {
             res.status(400).json({ "Message": "buyer id is required!" })
         }
@@ -254,7 +254,7 @@ exports.updateSpecificBuyer = async (req, res) => {
         );
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(500).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ "Message": "Buyer not found!" })
     }
 };
 

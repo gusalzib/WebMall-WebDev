@@ -645,8 +645,28 @@ compressed nor stretched to fit the scree width.*/
 .cart-lower-part {
     flex-direction: column;
 }
-/*==========================SELLER PAGE===================================*/
-
+/*==========================Orders PAGE===================================*/
+#order-card{
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border: 2px var(--slate-gray) solid;
+    background-color: whitesmoke;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 750ms;
+}
+#order-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--heavy-shadow);
+}
+#order-card p{
+    text-align: left;
+    
+}
 /*==========================HOME PAGE===================================*/
 .home-container{
     width: 100%;

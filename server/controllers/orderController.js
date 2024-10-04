@@ -107,9 +107,10 @@ exports.getAllOrders = async (req, res) => {
 
 exports.getOrdersOfSpecificBuyer = async (req, res) => {
     try {
-        const buyerId = req.params.buyer_id;
+        const buyerId = req.session.buyer_id;
+        console.log('Session buyer id '+buyerId)
         const orders = await Order.find({ "buyer_id": buyerId });
-        console.log(orders);// print the objects in the console to debug
+        console.log('Order list' +orders);// print the objects in the console to debug
         if (orders.length === 0) {
             res.status(404).send({ "Message": "Could not fetch orders" });
             return;

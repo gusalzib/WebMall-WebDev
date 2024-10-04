@@ -6,10 +6,10 @@
       <router-link class="nav-links" to="/home">Home</router-link>
       <router-link class="nav-links" to="/products">Products</router-link>
       <router-link class="nav-links" to="/addProduct">Add product</router-link>
-      <router-link class="nav-links" to="/">About us</router-link>
-      <router-link class="nav-links" to="/">Stores</router-link>
+      <!-- <router-link class="nav-links" to="/">About us</router-link>
+      <router-link class="nav-links" to="/">Stores</router-link> -->
       <router-link class="nav-links" to="/buyers">Buyer</router-link>
-      <router-link class="nav-links" to="">Order</router-link>
+      <router-link class="nav-links" to="/orders">Order</router-link>
       <router-link class="nav-links" to="/buyers/profile">profile</router-link>
       <router-link class="nav-links" to="/login">Login</router-link>
       <router-link class="nav-links" to="/signup">Sign up</router-link>
@@ -20,10 +20,10 @@
       <router-link class="nav-links-mobile-view top-link" to="/home">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
       <router-link class="nav-links-mobile-view" to="/addProduct">Add product</router-link>
-      <router-link class="nav-links-mobile-view" to="/">About us</router-link>
-      <router-link class="nav-links-mobile-view" to="/">Stores</router-link>
+      <!-- <router-link class="nav-links-mobile-view" to="/">About us</router-link>
+      <router-link class="nav-links-mobile-view" to="/">Stores</router-link> -->
       <router-link class="nav-links-mobile-view" to="/buyers">Buyer</router-link>
-      <router-link class="nav-links-mobile-view" to="">Order</router-link>
+      <router-link class="nav-links-mobile-view" to="/orders">Order</router-link>
       <router-link class="nav-links-mobile-view" to="/buyers/profile">profile</router-link>
       <router-link class="nav-links-mobile-view" to="/login">Login</router-link>
       <router-link class="nav-links-mobile-view" to="/signup">Sign up</router-link>

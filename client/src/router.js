@@ -9,6 +9,7 @@ import Signup from './views/Signup.vue';
 import SignupConfirmation from './views/confirmationViews/SignupConfirmation.vue';
 import Login from './views/Login.vue';
 import AddProduct from './views/AddProduct.vue';
+import Orders from './views/Orders.vue';
 
 const routes = [
   { path: '/home', name: 'home', component: Home },
@@ -21,6 +22,8 @@ const routes = [
   { path: '/signupConfirmation', name: 'signupConfirmation', component: SignupConfirmation},
   { path: '/login', name: 'login', component: Login },
   { path: '/addProduct', name: 'addProduct', component: AddProduct },
+  { path: '/orders', name: 'orders', component: Orders },
+  
   
 ]
 

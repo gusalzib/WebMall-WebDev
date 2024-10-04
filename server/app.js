@@ -157,7 +157,7 @@ const { createOrder, deleteSpecificOrder, deleteAllOrders, getAllOrders,
 app.post("/api/orders", createOrder);
 app.get("/api/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
 app.get("/api/orders/:order_id", getSpecificOrder);
-app.get("/api/buyers/:buyer_id/orders", getOrdersOfSpecificBuyer);
+app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
 app.delete("/api/orders/:order_id", deleteSpecificOrder);
 app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
@@ -173,7 +173,7 @@ app.get("/api/buyers", getAllBuyers);
 app.get("/api/buyers/:buyer_id", getSpecificBuyer);
 app.get("/api/profile", getBuyerProfile);
 
-app.put("/api/buyers/:buyer_id", updateSpecificBuyer);
+app.put("/api/buyers/editProfile", updateSpecificBuyer);
 app.patch("/api/buyers/:buyer_id", patchSpecificBuyer);
 app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
 app.delete("/api/buyers", deleteAllBuyers);

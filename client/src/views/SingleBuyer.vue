@@ -133,9 +133,9 @@ export default {
         async updateBuyer() {
             // axios.put(url[, data[, config]])
             try {
-                const buyerId = this.$route.params.buyer_id;
-                console.log('Buyer Id ' + buyerId);
-                var response = await Api.put(`/buyers/${buyerId}`, this.buyer);
+                //const buyerId = this.$route.params.buyer_id;
+                // console.log('Buyer Id ' + buyerId);
+                var response = await Api.put(`/buyers/editProfile`, this.buyer);
                 console.log(response.status)
                 if (!response.status === 200) {
                     document.getElementById("error_message").innerHTML = "Buyer not found!";
@@ -149,21 +149,23 @@ export default {
         }, 
         orderHistory() {
             try {
-                const buyerId = this.$route.params.buyer_id;
-                console.log(buyerId);
-                Api.get(`/buyers/${buyerId}/orders`).then(response => {
+                //const buyerId = this.$route.params.buyer_id;
+                //console.log(buyerId);
+                Api.get(`/buyers/orders`).then(response => {
 
                     if (response.status === 200) {
 
                         this.orders = response.data;
                          
                     } else {
-                        this.error_message = "No orders yet."
+                        document.getElementById("error_message").innerHTML = "No orders yet";
+                        document.getElementById("error_message").style.display = "block";
                         
                     }
                 })
                 .catch(error => {
-                    this.error_message = "No orders found.";
+                        document.getElementById("error_message").innerHTML = "No orders yet";
+                        document.getElementById("error_message").style.display = "block";
                     
                 });
                 
