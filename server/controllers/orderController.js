@@ -101,7 +101,7 @@ exports.getAllOrders = async (req, res) => {
         }
         res.status(200).json(orders);
     } catch (error) {
-        res.status(500).json({ "Error message": "Could not fetch orders", error });
+        res.status(400).json({ "Error message": "Could not fetch orders", error });
     }
 };
 

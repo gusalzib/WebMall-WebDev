@@ -54,6 +54,7 @@
                         <p>Order number: {{ order.order_number }}</p>
                         <p>Payment ID: {{ order.payment_id }}</p>
                         <p>Status: {{ order.status }}</p>
+                        <button class="delete-button" v-on:click="deleteOrder(order._id)">Delete</button>
                     </li>
 
                 </div>
@@ -102,7 +103,8 @@ export default {
               city: '',
           },
           orders: [],
-          error_message: ''
+          error_message: '',
+          deletedOrder: ''
         
     }
     },
@@ -172,6 +174,15 @@ export default {
             } catch (error) {
                 this.error_message = error.message;
             }
+        },
+        deleteOrder(orderId) {
+            Api.delete(`orders/${orderId}`).then(response => {
+                this.orders = this.orders.filter(order => order._id !== orderId)
+                
+                this.deletedOrder = response.data;
+            }).catch(error => {
+                this.error_message = error.message;
+            })
         }
   }
 }

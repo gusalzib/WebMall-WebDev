@@ -35,10 +35,18 @@ body, html{
 
 .submit-button:hover {
     background-color: var(--thistle);
-
-
 }
-
+.delete-button{
+    background-color: red;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
+    color: white;
+    border: none;
+}
+.delete-button:hover{
+    background-color: darkred;
+}
 .btn_message {
     margin: 5%;
     background-color: var(--pink-lavendar) !important;
