@@ -169,8 +169,12 @@ exports.emptyCart = async (req, res) => {
                 {_id: cartId},
                 {$set: {products : [] }},
                 {new:true}
-                )    
-            res.status(200).json(updatedCart);
+                )  
+            updatedCart = await Cart.findById(cartId);
+            updatedCart.total_sum = 0;
+            await updatedCart.save();
+            res.status(200).json(updatedCart);  
+            
         }else{
             res.status(200).json({"Message": "Cart is empty"});
         }

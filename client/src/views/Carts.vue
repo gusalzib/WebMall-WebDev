@@ -30,25 +30,27 @@
           
         </div>
     </div>
-    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" id="garbage-bin"/>
+    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
+    <div class="summary-box"> summary box 
+        <div class="inside-summary-box">
+            <div class="left-side">
+                <p id="top"> Summary of your cart:</p>
+                <p id="bottom"> number of products in cart: {{ numberOfProducts }}<br> total sum of products in cart: {{ cart_total_sum }} SEK
+                </p>
+            </div>
+            <!-- <div class="middle">Im in the middle</div> -->
+            <div class="right-side">
+                <p id="top-text"> do you want to place an order <br>
+                    of the content in your cart?</p>
+                <button class="order-button"> place an order</button>
+            </div>
+        </div>
+    </div>
+
 </div>
 <div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
 
-<div class="summary-box"> summary box 
-    <div class="inside-summary-box">
-        <div class="left-side">
-            <p id="top"> Summary of your cart:</p>
-            <p id="bottom"> number of products in cart: {{ numberOfProducts }}<br> total sum of products in cart: {{ cart_total_sum }} SEK
-            </p>
-        </div>
-        <!-- <div class="middle">Im in the middle</div> -->
-        <div class="right-side">
-            <p id="top-text"> do you want to place an order <br>
-                of the content in your cart?</p>
-            <button class="order-button"> place an order</button>
-        </div>
-    </div>
-</div>
+
 
 
     </template>
@@ -143,10 +145,17 @@
                 .catch(error => {
                     this.message = error.message
                 })
+        },
+        removeAllProductsFromCart(){
+            Api.put(`/carts/emptyCart/${this.cart_id}`)
+                .then(response => {
+                    this.message = response.data
+                })
+            this.getCartById()
         }
 
       }
-    };
+    }
     
     
     

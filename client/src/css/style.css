@@ -701,15 +701,15 @@ compressed nor stretched to fit the scree width.*/
 #top-text{
     border: 1px solid #828a95;
 }
-#garbage-bin{
-    
-    position: absolute;
-    
+.garbage-bin{
   bottom: 8px;
   right: 16px;
-    width: 60px;
-    height: 75px;
+    width: 40px;
+    height: 55px;
    
+}
+.garbage-bin:hover{
+    transform: scale(1.1)
 }
 /*==========================SELLER PAGE===================================*/
 
