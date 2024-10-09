@@ -138,7 +138,8 @@ app.get("/sendCookie", function(req, res) {
 we pass these variables as prarmeters of the endpoints here. */
 const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
         getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
-app.post('/api/addProduct',upload.single('image'), createProduct);
+app.post('/api/addProduct', upload.single('image'), createProduct);
+app.get("/api/singleProduct/:productID", getSpecificProduct); 
 // app.post("/api/products", createProduct);
 app.delete("/api/products/:productID", deleteSpecificProduct);
 app.delete("/api/products", deleteAllProducts);
@@ -181,10 +182,10 @@ app.delete("/api/buyers", deleteAllBuyers);
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
 app.get("/api/carts/getCart", getCartById);
-
+app.put("/api/carts/:cart_id/:product_id", putProductInCart);
 app.put("/api/carts/emptyCart/:cart_id",emptyCart);
 app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
-app.put("/api/carts/:cart_id/:product_id", putProductInCart);
+
 
 app.post("/api/carts", createCart);
 app.delete("/api/carts/:cart", deleteCartById);

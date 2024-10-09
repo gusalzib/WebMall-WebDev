@@ -41,14 +41,14 @@
       <div class="cards-container">
         <li v-for="product in products" :key = "product._id">
             <div id="product-card">
-                <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
+                <router-link :to="`/singleProduct/${product._id}`"><img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/></router-link>
                 <!-- {{ product }} -->
                 <h3 id="product-name">{{ product.name }}</h3>
                 <p id="product-price"> {{ calcDiscountedPrice(product) }} SEK</p>
                 <p id="product-discount"> {{ product.price }} SEK</p>
                 <!-- <p> {{ product.color }} </p>
                 <p> {{ product.size }} </p> -->
-                <!-- <p> {{ product.category }} </p> -->
+                
             </div>
         </li>    
       </div>

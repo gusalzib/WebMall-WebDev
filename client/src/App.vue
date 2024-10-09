@@ -1,22 +1,25 @@
 <template>
   <div id="app">
 
-    <div id="nav">
+    <div class="nav">
       <div class="menu-icon"><img src="../public/menu-bar.png" @click="toggleMenu()"></div>
-      <router-link class="nav-links" to="/home">Home</router-link>
-      <router-link class="nav-links" to="/products">Products</router-link>
-      <router-link class="nav-links" to="/addProduct">Add product</router-link>
-      <!-- <router-link class="nav-links" to="/">About us</router-link>
-      <router-link class="nav-links" to="/">Stores</router-link> -->
-      <router-link class="nav-links" to="/buyers">Buyer</router-link>
-      <router-link class="nav-links" to="/orders">Order</router-link>
-      <router-link class="nav-links" to="/buyers/profile">profile</router-link>
-      <router-link class="nav-links" to="/login">Login</router-link>
-      <router-link class="nav-links" to="/signup">Sign up</router-link>
+      <img id="logo" src="../public/logo2.png">
+      <div class="header-links">
+        <router-link class="nav-links" to="/home">Home</router-link>
+        <router-link class="nav-links" to="/products">Products</router-link>
+        <router-link class="nav-links" to="/addProduct">Add product</router-link>
+        <!-- <router-link class="nav-links" to="/">About us</router-link>
+        <router-link class="nav-links" to="/">Stores</router-link> -->
+        <router-link class="nav-links" to="/buyers">Buyer</router-link>
+        <router-link class="nav-links" to="/orders">Order</router-link>
+        <router-link class="nav-links" to="/buyers/profile">profile</router-link>
+        <router-link class="nav-links" to="/login">Login</router-link>
+        <router-link class="nav-links" to="/signup">Sign up</router-link>
+      </div>
+
       <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
     <div id="nav-mobile-view" class="toggled">
-      <div class="menu-icon"><img src="../public/menu-bar.png" @click="toggleMenu()"></div>
       <router-link class="nav-links-mobile-view top-link" to="/home">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
       <router-link class="nav-links-mobile-view" to="/addProduct">Add product</router-link>
@@ -27,7 +30,7 @@
       <router-link class="nav-links-mobile-view" to="/buyers/profile">profile</router-link>
       <router-link class="nav-links-mobile-view" to="/login">Login</router-link>
       <router-link class="nav-links-mobile-view" to="/signup">Sign up</router-link>
-      <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
+      <!-- <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link> -->
     </div>
 
     <main>
@@ -190,12 +193,12 @@ export default {
   methods: {
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
-      if (menu.style.display === 'none') {
+      if (menu.style.display === 'flex') {
           menu.classList.add('toggled');
-          menu.style.display = 'flex';
+          menu.style.display = 'none';
         } else {
           menu.classList.remove('toggled');
-          menu.style.display = 'none';
+          menu.style.display = 'flex';
         }
     }
   }

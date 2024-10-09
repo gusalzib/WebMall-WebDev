@@ -80,29 +80,45 @@ main{
     color: #2c3e50;
 
 }
+
+#logo{
+    width: 80px;
+    height: 80px;
+    float: left;
+    margin-right: 15%;
+}
 /*==========================NAVIGATION BAR===================================*/
-#nav {
+.nav {
+    display: flex;
+    flex-direction: row;
     width: 100%;
     position: fixed;
-    background-color: var(--columbia-blue-lighter);
+    background-color: transparent;
     padding: 20px;
     z-index: 1000;
     top: 0;
-    left: 0;    top: 0;
-    left: 0;
+    left: 0; 
+    height: 80px;
+    align-items: center;
+    justify-content: space-between;
 }
 
+.header-links{
+    display: flex;
+    gap: 15px;
+    margin: 0;
+}
 
 #cart-icon {
     width: 70px;
     height: 50px;
-    position: fixed;
-    top: 5px;
-    right: 10px;
+    margin: 0;
+    top: 25%;
 
 }
 
-.nav-links, .nav-links-mobile-view {
+
+.nav .nav-links {
     border: 1px var(--slate-gray) solid;
     text-decoration: none;
     color: black;
@@ -110,12 +126,21 @@ main{
     padding: 10px 20px;
     background-color: var(--pink-lavendar);
     border-radius: 8px;
-    margin: 0 5px;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
-
-
+    margin: 0 5px;
 }
-
+.nav-links-mobile-view{
+    display: none;
+        border: 1px var(--slate-gray) solid;
+            text-decoration: none;
+            color: black;
+            font-weight: 700;
+            padding: 10px 20px;
+            background-color: var(--pink-lavendar);
+            border-radius: 8px;
+            margin: 0 5px;
+            box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
+}
 
 
 .nav-links:hover, .nav-links-mobile-view:hover {
@@ -124,30 +149,51 @@ main{
     color: black;
 }
 
-.menu-icon{
+.menu-icon img{
     display: none;
 }
 
 
 @media only screen and (max-width: 800px){
+    .nav{
+        justify-content: center;
+        position: relative;
+    }
+    #logo{
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    #cart-icon{
+        position: absolute;
+        right: 20px;
+        
+    }
+
     .nav-links{
         display: none;
     }
     .menu-icon{
         display: block;
+        position: absolute;
+        left: 20px;
+        z-index: 1001;
+        
     }
     .menu-icon img{
-        float: left;
+        display: block;
         width: 30px;
         height: 30px;
-        display: block;
-        z-index: 100;
+        
     }
     .nav-links-mobile-view {
-        opacity: 1 !important;
+        display: block;
+        opacity: 1;
+        text-align: center;
+        padding: 10px 0;
     }
     .top-link{
-        margin-top: 9%;
+        margin-top: 5%;
     }
     #nav-mobile-view{
         width: 100%;
@@ -155,12 +201,10 @@ main{
         flex-direction: column;
         position: fixed;
         margin-bottom: 5%;
-        top: 0;
-        left: 0;
+        top: 80px;
         z-index: 1000;
-       
-        
     }
+
 
 }
 
@@ -768,13 +812,15 @@ compressed nor stretched to fit the scree width.*/
 
 .banner-container{
     width: 100%;
-    height: 90vh;
+    height: 100vh;
     margin: 40px auto;
 }
 
 .banner-image{
+    margin-top: 3%;
     width: 100%;
     height: 100%;
+    
 }
 
 /*==========================ADD PRODUCT PAGE===================================*/
@@ -806,7 +852,39 @@ compressed nor stretched to fit the scree width.*/
     width: 50%;
     margin: 10px auto;
 }
+/*==========================SINGLE PRODUCT PAGE======================*/
+.singleProduct-container{
+    width: 50%;
+    background-color: var(--columbia-blue-darker);
+    margin: 10% auto;
+    border: 1px var(--slate-gray) solid;
+    height: 60%;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
 
+}
+
+.singleProduct-container #product-image{
+    height: 60%;
+}
+
+#singleProduct-card #product-discount{
+    text-decoration: none;
+    color: #1e7117;
+}
+#singleProduct-card p{
+    text-align: left;
+    font-size: 1.2em;
+}
+
+@media only screen and (max-width: 900px){
+    .singleProduct-container {
+        width: 60%;
+        margin: 10% auto;
+
+    }
+}
 /*==========================FOOTER===================================*/
 .my-5{
     margin-bottom: 0;

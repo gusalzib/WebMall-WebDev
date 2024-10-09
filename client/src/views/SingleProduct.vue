@@ -1,0 +1,96 @@
+<template>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <div>
+    <b-container fluid>
+        <div class="singleProduct-container">
+            <div id="singleProduct-card">
+                <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
+                <!-- {{ product }} -->
+                <h3 id="product-name">{{ product.name }}</h3>
+                <p id="product-discount"><strong>New price: </strong> {{ calcDiscountedPrice(product) }} SEK</p>
+                <p id="product-price"><strong>Original price: </strong><s> {{ product.price }}</s></p>
+                <p id="product-size"><strong>Size:</strong> {{ product.size }}</p>
+                <p id="product-color"><strong>Color/s:</strong> {{ product.color }}</p>
+                <p id="product-category"><strong>Category:</strong> {{ product.category }}</p>
+                <p id="product-description"><strong>Description:</strong> {{ product.description }}</p>
+                <button class="submit-button" v-on:click="addToCart(product._id)">Add to cart</button>
+                <div id="confirmation_message">{{ confirmation_message }}</div>
+            </div>
+        </div>
+
+    </b-container>
+
+    
+  </div>
+</template>
+
+<script>
+// @ is an alias to /src
+import { Api } from '@/Api'
+
+export default {
+  name: 'singleProduct',
+  data() {
+    return {
+        message: 'none',
+        product: {
+            name: "",
+            price: 0,
+            discount: 0,
+            category: "",
+            color: "",
+            size: "",
+            quantity: 0,
+            description: "", 
+            image: ""
+        } ,
+        cartId: '',
+        confirmation_message: ''
+    }
+    },
+    mounted() {
+            this.getProduct();
+    },
+    methods: {
+        getProduct() {
+            const productID = this.$route.params.productID;
+            Api.get(`/singleProduct/${productID}`)
+                .then(response => {
+                    
+                    this.product = response.data;
+
+                })
+                .catch(error => {
+                    this.message = error;
+        })
+      },
+      calcDiscountedPrice(product) {
+        var discountedPrice = product.price - ((product.discount / 100) * product.price);
+        return discountedPrice.toFixed(2);
+        },
+        async addToCart(productId) {
+            await Api.get("/carts/getCart",{withCredentials:true}).then(response => {
+                        
+                        this.cart = response.data.cart;
+                        console.log(this.cart)
+                        this.cartId = this.cart._id;
+                        console.log(this.cartId)
+                    })
+                    .catch(error => {
+                        this.confirmation_message = error.message;
+            })
+            Api.put(`/carts/${this.cartId}/${productId}`).then(response => {
+                if (response.status === 200) {
+                    this.confirmation_message = "Product added to cart.";
+                } else {
+                    this.confirmation_message = "Could not add product to cart.";
+                }
+            }).catch(error => {
+                        this.confirmation_message = error.message;
+            })
+    }
+  }
+}
+</script>
+
+<style src="../css/style.css"></style>
