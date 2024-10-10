@@ -72,18 +72,24 @@
       <div class="cards-container">
         <li v-for="product in products" :key="product._id">
           <div id="product-card">
-            <router-link :to="`/singleProduct/${product._id}`"
-              ><img
-                id="product-image"
-                :src="`../public/product_images/${product.image}`"
-                alt="Product image"
-            /></router-link>
+            <div class="discount-tag" v-if="product.discount > 0">
+              <p>Save {{ product.discount }}%</p>
+            </div>
+            <router-link :to="`/singleProduct/${product._id}`">
+              <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/></router-link>
+              
             <!-- {{ product }} -->
             <h3 id="product-name">{{ product.name }}</h3>
-            <p id="product-price">{{ calcDiscountedPrice(product) }} SEK</p>
-            <p id="product-discount">{{ product.price }} SEK</p>
-            <!-- <p> {{ product.color }} </p>
-                <p> {{ product.size }} </p> -->
+            <div v-if="product.discount > 0">
+                <p id="product-price" >{{ calcDiscountedPrice(product) }} SEK</p>
+                <p id="product-discount">{{ product.price }} SEK</p>
+            </div>
+            <div v-else-if="product.discount === 0">
+              <p id="product-price">{{ product.price }} SEK</p>
+            </div>
+            
+            
+
           </div>
         </li>
       </div>

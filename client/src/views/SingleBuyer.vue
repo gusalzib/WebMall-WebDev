@@ -10,7 +10,7 @@
                     <h3>Control Panel</h3>
                     <a id="sidebar-links" @click.native="setActive('my_profile')">My profile</a>
                     <a id="sidebar-links" @click.native="setActive('edit_profile')">Edit profile</a>
-                    <a id="sidebar-links" @click.native="setActive('order_history')">Order history</a>
+                    <a id="sidebar-links" @click.native="setActive('order_history')" @click="orderHistory()">Order history</a>
                     <a id="sidebar-links" @click.native="setActive('payment_method')">Payment method</a>
                 </div>
             </div>
@@ -50,10 +50,13 @@
                     <h3>Order History</h3>
                     <li v-for="order in orders" :key = "order._id">
                         <hr>
+                        <p>Order ID: {{ order._id }}</p>
+                        <p>Store ID: {{ order.store_id }}</p>
                         <p>Order date: {{ order.order_date }}</p>
                         <p>Order number: {{ order.order_number }}</p>
                         <p>Payment ID: {{ order.payment_id }}</p>
                         <p>Status: {{ order.status }}</p>
+                        <p>Total sum: <em> {{ order.total_sum }} SEK</em></p>
                         <button class="delete-button" v-on:click="deleteOrder(order._id)">Delete</button>
                     </li>
 
@@ -104,13 +107,14 @@ export default {
           },
           orders: [],
           error_message: '',
-          deletedOrder: ''
+          deletedOrder: '',
+          stores: [],
         
     }
     },
     mounted() {
         this.getBuyer();
-        this.orderHistory();
+        // this.orderHistory(); //doesn't need to load orders with the page. It loads onClick
   },
     methods: {
         getBuyer() {
@@ -149,6 +153,32 @@ export default {
             }
             
         }, 
+        getStoreInfo() {
+                        try {
+                //const buyerId = this.$route.params.buyer_id;
+                //console.log(buyerId);
+                Api.get(`/buyers/orders`).then(response => {
+
+                    if (response.status === 200) {
+
+                        this.orders = response.data;
+                         
+                    } else {
+                        document.getElementById("error_message").innerHTML = "No orders yet";
+                        document.getElementById("error_message").style.display = "block";
+                        
+                    }
+                })
+                .catch(error => {
+                        document.getElementById("error_message").innerHTML = "No orders yet";
+                        document.getElementById("error_message").style.display = "block";
+                    
+                });
+                
+            } catch (error) {
+                this.error_message = error.message;
+            }
+        },
         orderHistory() {
             try {
                 //const buyerId = this.$route.params.buyer_id;

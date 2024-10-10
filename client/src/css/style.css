@@ -198,6 +198,7 @@ main{
         opacity: 1;
         text-align: center;
         padding: 10px 0;
+        
     }
     .top-link{
         margin-top: 5%;
@@ -206,7 +207,7 @@ main{
         width: 100%;
         display: flex;
         flex-direction: column;
-        position: fixed;
+        position: absolute;
         margin-bottom: 5%;
         top: 80px;
         z-index: 1000;
@@ -273,7 +274,29 @@ li {
     font-size: 1.3rem;
     text-decoration: line-through;
 }
-
+.discount-tag{
+    position: absolute;
+    background-color: var(--slate-gray);
+    color: rgb(255, 0, 0);
+    width: 80px;
+    height: 30px;
+    border-radius: 10px 4px;
+    opacity: 0.8;
+      text-shadow:
+      0 0 7px #fff,
+      0 0 10px #fff,
+      0 0 21px #fff,
+      0 0 42px #0fa,
+      0 0 82px #0fa,
+      0 0 92px #0fa,
+      0 0 102px #0fa,
+      0 0 151px #0fa;
+      font-weight: 600;
+      z-index: 100;
+}
+.discount-tag p{
+    opacity: 1;
+}
 
 /*this adjusts the grid layout according to screen size so that the cards are neither 
 compressed nor stretched to fit the scree width.*/
@@ -350,9 +373,8 @@ compressed nor stretched to fit the scree width.*/
     background-color: var(--columbia-blue-lighter);
 }
 
-@media only screen and (max-width: 1000px){
+@media only screen and (max-width: 1400px){
     .product-filter{
-        
         display: flex;
         flex-direction: column;
         height: 300px;
@@ -534,7 +556,7 @@ compressed nor stretched to fit the scree width.*/
     width: 50%;
 }
 
-@media only screen and (max-width: 800px) {
+@media only screen and (max-width: 1400px) {
     .buyer-container {
         width: 100%;
         margin: 5% 0;

@@ -53,7 +53,7 @@ export default {
                       this.triggerConfetti();
                     }, 1000);
                     setTimeout(()=>{  
-                       window.location.replace( "/home");
+                       window.location.replace( "/");
                      }, 3000);     
               } else {
                 this.confirmation_message = "Login failed. Please try again!";

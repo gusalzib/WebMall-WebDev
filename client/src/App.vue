@@ -19,7 +19,7 @@
 
       <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
-    <div id="nav-mobile-view" class="toggled">
+    <div id="nav-mobile-view" class="toggled" >
       <router-link class="nav-links-mobile-view top-link" to="/">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
       <router-link class="nav-links-mobile-view" to="/addProduct">Add product</router-link>
@@ -189,19 +189,29 @@
   </div>
 </template>
 <script>
+import { onBeforeMount, onUnmounted } from 'vue';
+
 export default {
+  data() {
+    return {
+      
+    }
+  },
   methods: {
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
       if (menu.style.display === 'flex') {
           menu.classList.add('toggled');
-          menu.style.display = 'none';
+        menu.style.display = 'none';
+        
         } else {
           menu.classList.remove('toggled');
-          menu.style.display = 'flex';
+        menu.style.display = 'flex';
+        
         }
     }
-  }
+  },
+  
 }
 
 </script>
