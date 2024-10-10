@@ -12,41 +12,65 @@
             <img :src="`../public/product_images/${product.image}`" alt="Product Image" />
         </div>
         <div class="cart-text-card">
-            <p id="product-name"> {{ product.name }} </p>
-            <p id="product-price"> {{ product.price }} SEK</p>
-            <p id="product-discount">{{ product.discount }} SEK </p>
-            <!-- <p id="product-description"> {{ product.description }}</p> -->
+            <b id="product-name"> {{ product.name }} </b>
+            <div id="size-div">
+            <p id="cart-product-text-size"> Size: </p>
+            <p id="product- size"> {{ product.size }}</p>
+            </div>
+            <div id="color-div">
+            <p id="cart-product-text-color"> Color:  </p>
+            <p id="Product-color">{{ product.color }} </p>
+            </div>
+            <div id=price-div>
+            <p id="cart-product-text-price"> Old price: </p>
+            <p id="cart-product-price"> {{ product.price }} SEK</p>
+            </div>
+            <div id=discount-div>
+            <p id="cart-product-text-discount"> New price: </p>
+            <p id="cart-product-discount">{{ product.discount }} SEK </p>
+            </div>
+            
         </div>
         <div class="cart-counter"> 
-            <div class="cart-upper-part">
+            <div class="number-of-items">Number of items:<br>
+            </div>
+            <div class="cart-counter-buttons">
                 <button class="minus-button" @click="removeOneProductFromCart(product._id)" >-</button>
                 <div class="counter-square">{{ getProductQuantity(product._id ) }}</div>
                 <button class="plus-button" @click="putProductInCart(product._id)">+</button>
             </div>
             <div class="cart-lower-part">
-                <p class="number-of-items">items:<br>{{ getProductQuantity(product._id ) }}</p>
-                <p class="total_sum">Total: {{ (getProductQuantity(product._id ) * product.price)  }}  </p>
+                <p class="total_sum">Items total:<br> </p>
+                <p class="sum-calculation">{{ (getProductQuantity(product._id ) * product.price)  }} SEK </p>
             </div>
           
         </div>
     </div>
-    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
-    <div class="summary-box"> summary box 
-        <div class="inside-summary-box">
-            <div class="left-side">
-                <p id="top"> Summary of your cart:</p>
-                <p id="bottom"> number of products in cart: {{ numberOfProducts }}<br> total sum of products in cart: {{ cart_total_sum }} SEK
-                </p>
+    
+    
+    <div class="cart-summary-box">
+        <div class="left-side">
+             <p id="top-text"> Summary of your cart:</p>
+            <div class="cart-product-line-top">
+                <p id="cart-product-line-text"> Number of products in cart: </p>
+                <p id="cart-product-line-number"> {{ numberOfProducts }} items</p>
             </div>
-            <!-- <div class="middle">Im in the middle</div> -->
-            <div class="right-side">
-                <p id="top-text"> do you want to place an order <br>
-                    of the content in your cart?</p>
-                <button class="order-button"> place an order</button>
-            </div>
+            <div class="cart-product-line-bottom">
+                <p id="cart-sum-line-text">Total sum of products in cart:</p>
+                <p id="cart-sum-line-number"> {{ cart_total_sum }} SEK</p>
+            </div>   
         </div>
+        
+        <div class="right-side">
+            <p id="top-text-right-side"> Do you want to place an order <br>
+                of the content in your cart?</p>
+            <button class="order-button"> place an order</button>
+        </div>
+    
+        
+    
+    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
     </div>
-
 </div>
 <div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
 
