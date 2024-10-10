@@ -12,7 +12,7 @@
         <router-link class="nav-links" to="/">Stores</router-link> -->
         <router-link class="nav-links" to="/buyers">Buyer</router-link>
         <router-link class="nav-links" to="/orders">Order</router-link>
-        <router-link class="nav-links" to="/buyers/profile">profile</router-link>
+        <router-link class="nav-links" to="/buyers/profile">Profile</router-link>
         <router-link class="nav-links" to="/login">Login</router-link>
         <router-link class="nav-links" to="/signup">Sign up</router-link>
       </div>
