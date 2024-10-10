@@ -9,6 +9,7 @@
     --columbia-blue-darker: #ccd7e4;
     --thistle: #d5c9df;
     --pink-lavendar: #dcb8cb;
+    --light-pink: #D5C7BE;
 }
 
 body, html{
@@ -85,7 +86,8 @@ main{
     width: 80px;
     height: 80px;
     float: left;
-    margin-right: 15%;
+    left: 20px;
+    top: 0;
 }
 /*==========================NAVIGATION BAR===================================*/
 .nav {
@@ -93,27 +95,29 @@ main{
     flex-direction: row;
     width: 100%;
     position: fixed;
-    background-color: transparent;
     padding: 20px;
     z-index: 1000;
     top: 0;
     left: 0; 
-    height: 80px;
+    height: 100px;
     align-items: center;
-    justify-content: space-between;
+    background-color: transparent;
+    
 }
 
 .header-links{
     display: flex;
     gap: 15px;
     margin: 0;
+    margin-left: 20%;
+    margin-right: 20%;
 }
 
 #cart-icon {
     width: 70px;
     height: 50px;
     margin: 0;
-    top: 25%;
+    /* top: 25%; */
 
 }
 
@@ -154,7 +158,7 @@ main{
 }
 
 
-@media only screen and (max-width: 800px){
+@media only screen and (max-width: 1800px){
     .nav{
         justify-content: center;
         position: relative;
@@ -318,6 +322,7 @@ compressed nor stretched to fit the scree width.*/
 .search-container {
     display: inline-block;
     margin: 3% auto;
+    margin-top: 10%;
 }
 
 .search-container input[type="text"] {
@@ -813,14 +818,16 @@ compressed nor stretched to fit the scree width.*/
 .banner-container{
     width: 100%;
     height: 100vh;
-    margin: 40px auto;
+    margin:  auto;
+    
+    
 }
 
 .banner-image{
-    margin-top: 3%;
+    
     width: 100%;
     height: 100%;
-    
+    object-fit: cover;
 }
 
 /*==========================ADD PRODUCT PAGE===================================*/

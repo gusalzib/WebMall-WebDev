@@ -137,9 +137,12 @@ app.get("/sendCookie", function(req, res) {
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
 we pass these variables as prarmeters of the endpoints here. */
 const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
-        getSpecificProduct, updateSpecificProduct, patchSpecificProduct } = require("./controllers/productController.js");
+        getSpecificProduct, updateSpecificProduct, patchSpecificProduct, filteredProducts } = require("./controllers/productController.js");
+app.get("/api/products/filter/:category/:price/:name", filteredProducts);
 app.post('/api/addProduct', upload.single('image'), createProduct);
 app.get("/api/singleProduct/:productID", getSpecificProduct); 
+
+
 // app.post("/api/products", createProduct);
 app.delete("/api/products/:productID", deleteSpecificProduct);
 app.delete("/api/products", deleteAllProducts);

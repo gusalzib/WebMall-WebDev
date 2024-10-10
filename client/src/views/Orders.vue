@@ -3,7 +3,7 @@
   <div>
     <b-container fluid>
       <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
-      <p class="error_message">This is an error message:  {{ message }}</p>
+      <p id="error_message">This is an error message:  {{ message }}</p>
 
         
       <div class="cards-container">
@@ -55,7 +55,8 @@ export default {
                     this.orders = response.data;
 
                 })
-                .catch(error => {
+              .catch(error => {
+                document.getElementById('error_message').innerHTML = error.message;
                     this.message = error;
         })
       }
