@@ -12,7 +12,7 @@ const confetti = require('canvas-confetti');
 const cookieSession = require('cookie-session')
 const connect_mongo = require('connect-mongo');
 const upload = require('./uploads.js')
-
+const fuse = require('fuse.js')
 
 /*0
 npm install cookie-parser
@@ -24,6 +24,7 @@ npm install cookie-session
 npm install connect-mongo //save the session in the db
 npm install multer //image uploads
 npm install --save axios
+npm install fuse.js //used for the search functionality
 */
 
 // Variables
@@ -137,13 +138,13 @@ app.get("/sendCookie", function(req, res) {
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
 we pass these variables as prarmeters of the endpoints here. */
 const { createProduct, deleteSpecificProduct, deleteAllProducts, getAllProducts,
-        getSpecificProduct, updateSpecificProduct, patchSpecificProduct, filteredProducts } = require("./controllers/productController.js");
+        getSpecificProduct, updateSpecificProduct, patchSpecificProduct, filteredProducts, searchProducts,getDiscountedProducts } = require("./controllers/productController.js");
 app.get("/api/products/filter/:category/:price/:name", filteredProducts);
 app.post('/api/addProduct', upload.single('image'), createProduct);
 app.get("/api/singleProduct/:productID", getSpecificProduct); 
+app.get("/api/products/searchProducts/:searchString", searchProducts);
+app.get("/api/products/sales", getDiscountedProducts)
 
-
-// app.post("/api/products", createProduct);
 app.delete("/api/products/:productID", deleteSpecificProduct);
 app.delete("/api/products", deleteAllProducts);
 app.get("/api/products", getAllProducts);

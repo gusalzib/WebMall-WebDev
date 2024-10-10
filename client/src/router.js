@@ -13,7 +13,7 @@ import Orders from './views/Orders.vue';
 import SingleProduct from './views/SingleProduct.vue';
 
 const routes = [
-  { path: '/home', name: 'home', component: Home },
+  { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
   { path: '/products', name: 'products', component: Products },
   { path: '/buyers', name: 'buyers', component: Buyers },
   { path: '/buyers/profile', name: 'buyer', component: SingleBuyer},

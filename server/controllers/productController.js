@@ -1,6 +1,7 @@
 /* ===============================PRODUCT ENDPOINT========================================== */
 var Product = require("../models/Product.js");
 var path = require("path");
+const Fuse  = require("fuse.js");
 
 exports.createProduct = async (req, res) => {
   try {
@@ -153,6 +154,51 @@ exports.filteredProducts = async (req, res) => {
     res.status(400).json({ Message: "Could not filter product. Please try again!" });
   }
 };
+
+exports.searchProducts = async (req, res) => {
+    var searchString = req.params.searchString;
+    var searchedProducts = await Product.find();
+    var products = []
+    
+    try {
+        const options = {
+            includeScore: true,
+            keys: ['name', 'category'],
+            minMatchCharLength: 3,
+            shouldSort: true,
+            isCaseSensitive: false,
+            threshold: 0.2
+        }
+        const newFuse = new Fuse(searchedProducts, options);
+        searchedProducts = newFuse.search(searchString);
+
+        /* We get an array back from the Fuse search. I needed to loop through that array
+         to extract the products agin */
+        for (let i = 0; i < searchedProducts.length; i++) {
+            products[i] = searchedProducts[i].item;
+        }
+        
+        res.status(200).json(products)
+    } catch (error) {
+        console.log(error.message)
+        res.status(400).json({"Message": "No results!"})
+    }
+}
+
+exports.getDiscountedProducts = async (req, res) => {
+  try {
+
+    const product = await Product.find({"discount": {$gt: 0}});
+    if (!product) {
+      res.status(404).json({ Message: "No products found!" });
+      return;
+    }
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(400).json({ Message: "No products found!" });
+    return;
+  }    
+}
 
 exports.getSpecificProduct = async (req, res) => {
   try {

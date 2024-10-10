@@ -15,8 +15,8 @@
 
       <div class="search-container">
         <form @submit.prevent="searchProducts()">
-          <input type="text" placeholder="Search.." name="search" />
-          <button type="submit"><i class="fa fa-search"></i></button>
+          <input type="text" placeholder="Search.." name="search" v-model="searchString" />
+          <button @click="searchProducts()"><i class="fa fa-search"></i></button>
         </form>
       </div>
 
@@ -105,7 +105,8 @@ export default {
       query: '',
       category: '',
       price: '',
-      name: ''
+      name: '',
+      searchString: ''
     }
   },
   mounted() {
@@ -142,6 +143,16 @@ export default {
       this.query = ''; //reset the query every time the button is clicked
     },
     searchProducts() {
+      if (!this.searchString) {
+        this.getProducts();
+      } else {
+        Api.get(`/products/searchProducts/${this.searchString}`).then(response => {
+          this.products = response.data;
+
+        }).catch(error => {
+            document.getElementById('error_message').innerHTML = error.message        
+        })
+      }
       
     }
   }

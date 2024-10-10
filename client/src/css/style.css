@@ -26,16 +26,19 @@ body, html{
     border-radius: 10px;
     padding: 5px;
     margin: 10px auto;
-    
+    text-decoration: none;
     background-color: var(--pink-lavendar);
     border: 1px var(--slate-gray) solid;
     box-shadow: var(--heavy-shadow);
-    width: 50%
+    width: 50%;
+    font-weight: 600;
 
 }
 
 .submit-button:hover {
     background-color: var(--thistle);
+    text-decoration: none;
+    color: black;
 }
 .delete-button{
     background-color: red;
@@ -341,6 +344,10 @@ compressed nor stretched to fit the scree width.*/
     font-size: 17px;
     border: none;
     cursor: pointer;
+}
+
+.search-contianer button:hover{
+    background-color: var(--columbia-blue-lighter);
 }
 
 @media only screen and (max-width: 1000px){
@@ -902,6 +909,10 @@ compressed nor stretched to fit the scree width.*/
     flex-direction: column;
 }
 
+.cards-container-home{
+    margin-top: 30px;
+}
+
 .banner-container{
     width: 100%;
     height: 100vh;
@@ -915,6 +926,11 @@ compressed nor stretched to fit the scree width.*/
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+#top_deals{
+    font-size: 3.0em;
+    margin: auto;
+    margin-top: 50px;
 }
 
 /*==========================ADD PRODUCT PAGE===================================*/

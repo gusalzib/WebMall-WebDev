@@ -3,6 +3,28 @@
     <div class="banner-container">
       <img class="banner-image" src="/banner (3).jpeg" alt="banner image">
     </div>
+    <p id="error_message">This is an error message: {{ message }}</p>
+    <h2 id="top_deals">Our Top deals</h2>
+    <div class="cards-container cards-container-home">
+      
+        <li v-for="product in products" :key="product._id">
+          <div id="product-card">
+            <router-link :to="`/singleProduct/${product._id}`"
+              ><img
+                id="product-image"
+                :src="`../public/product_images/${product.image}`"
+                alt="Product image"
+            /></router-link>
+            <!-- {{ product }} -->
+            <h3 id="product-name">{{ product.name }}</h3>
+            <p id="product-price">{{ calcDiscountedPrice(product) }} SEK</p>
+            <p id="product-discount">{{ product.price }} SEK</p>
+            <!-- <p> {{ product.color }} </p>
+                <p> {{ product.size }} </p> -->
+          </div>
+        </li>
+      </div>
+      <router-link class="submit-button" to="/products">Continue shopping...</router-link>
   </div>
 </template>
 
@@ -14,8 +36,12 @@ export default {
   name: 'home',
   data() {
     return {
-      message: 'none'
+      message: 'none',
+      products: [],
     }
+  },
+  mounted() {
+    this.getProducts()
   },
   methods: {
     getMessage() {
@@ -26,7 +52,22 @@ export default {
         .catch(error => {
           this.message = error
         })
-    }
+    },
+    getProducts() {
+      Api.get('/products/sales')
+        .then((response) => {
+          this.products = response.data
+          console.log(this.products)
+        })
+        .catch((error) => {
+          document.getElementById('error_message').innerHTML = error.message
+        })
+    },
+    calcDiscountedPrice(product) {
+      var discountedPrice =
+        product.price - (product.discount / 100) * product.price
+      return discountedPrice.toFixed(2)
+    },
   }
 }
 </script>

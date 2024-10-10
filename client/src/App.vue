@@ -5,7 +5,7 @@
       <div class="menu-icon"><img src="../public/menu-bar.png" @click="toggleMenu()"></div>
       <img id="logo" src="../public/logo2.png">
       <div class="header-links">
-        <router-link class="nav-links" to="/home">Home</router-link>
+        <router-link class="nav-links" to="/">Home</router-link>
         <router-link class="nav-links" to="/products">Products</router-link>
         <router-link class="nav-links" to="/addProduct">Add product</router-link>
         <!-- <router-link class="nav-links" to="/">About us</router-link>
@@ -20,7 +20,7 @@
       <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
     <div id="nav-mobile-view" class="toggled">
-      <router-link class="nav-links-mobile-view top-link" to="/home">Home</router-link>
+      <router-link class="nav-links-mobile-view top-link" to="/">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
       <router-link class="nav-links-mobile-view" to="/addProduct">Add product</router-link>
       <!-- <router-link class="nav-links-mobile-view" to="/">About us</router-link>
