@@ -91,7 +91,6 @@
             cartProducts: [],
             productID: [],
             products: [],
-            quantityList: [],
             productAndQuantity: [],
             cart_id: null,
             cart_total_sum : 0,
@@ -109,6 +108,11 @@
     methods: {
         
         getCartById() {
+            this.cartProducts = [];
+            this.productID = [];
+            this.products = [];
+            this.productAndQuantity = [];
+
                 Api.get("/carts/getCart",{withCredentials:true})
                     .then(response => {
                         
@@ -120,7 +124,6 @@
                         for (let i = 0; i <= this.cartProducts.length-1; i++){
                             this.productID[i] = this.cartProducts[i].product_id;
                             this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
-                            this.quantityList[i]=this.cartProducts[i].product_quantity;
                             
                             const newProduct = {
                                 cartProduct_id : this.cartProducts[i].product_id,
@@ -154,9 +157,16 @@
         putProductInCart(product_id){
             Api.put(`/carts/${this.cart_id}/${product_id}`)
                 .then(response => {
+
+                    const product = this.productAndQuantity.find(product => product.cartProduct_id === product_id);
+                    if (product){
+                        product.product_quantity += 1;
+
+                        const productInProducts = this.products.find(product => product._id === product_id); 
+                        this.cart_total_sum += productInProducts.price;
+                        this.numberOfProducts += 1;
+                    }
                 
-                    this.getCartById();
-                    location.reload()
                 })
                 .catch(error => {
                     this.message = error.message;
@@ -165,8 +175,24 @@
         removeOneProductFromCart(product_id){
             Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
                 .then(response => {
-                    this.getCartById().reload();
-                    //location.reload();
+
+                    const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update product_quantity
+                    if(product && product.product_quantity > 0){
+                        product.product_quantity -= 1;
+
+                        const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
+                        if (productInProducts){
+                            this.cart_total_sum -= productInProducts.price;
+                        }
+                        
+                        if(product.product_quantity === 0){
+                            this.productAndQuantity = this.productAndQuantity.filter(product => product.cartProduct_id !== product_id); //remove product if 0
+                        }
+                    }
+            
+                    this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
+                        return total + product.product_quantity;}, 0);                  //recalulate all quantitys
+    
                 
                 })
                 .catch(error => {
@@ -174,11 +200,17 @@
                 })
         },
         removeAllProductsFromCart(){
+            console.log("in cart.vue cart =", this.cart_id);
             Api.put(`/carts/emptyCart/${this.cart_id}`)
                 .then(response => {
-                    this.message = response.data
+                    this.cartProducts = [];
+                    this.productID = [];
+                    this.products = [];
+                    this.productAndQuantity = [];
+
+                    this.message = "All products removed from the cart";
                 })
-            this.getCartById()
+            
         }
 
       }

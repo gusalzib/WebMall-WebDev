@@ -186,8 +186,9 @@ app.delete("/api/buyers", deleteAllBuyers);
 const { createCart, deleteCartById, deleteAllCarts, getAllCarts, putProductInCart, getCartById, removeProduct, emptyCart } = require('./controllers/cartController.js');
 
 app.get("/api/carts/getCart", getCartById);
-app.put("/api/carts/:cart_id/:product_id", putProductInCart);
 app.put("/api/carts/emptyCart/:cart_id",emptyCart);
+app.put("/api/carts/:cart_id/:product_id", putProductInCart);
+
 app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
 
 
