@@ -109,6 +109,7 @@ export default {
           error_message: '',
           deletedOrder: '',
           stores: [],
+          order_id: ''
         
     }
     },
@@ -152,32 +153,6 @@ export default {
                 this.error_message = error.message;
             }
             
-        }, 
-        getStoreInfo() {
-                        try {
-                //const buyerId = this.$route.params.buyer_id;
-                //console.log(buyerId);
-                Api.get(`/buyers/orders`).then(response => {
-
-                    if (response.status === 200) {
-
-                        this.orders = response.data;
-                         
-                    } else {
-                        document.getElementById("error_message").innerHTML = "No orders yet";
-                        document.getElementById("error_message").style.display = "block";
-                        
-                    }
-                })
-                .catch(error => {
-                        document.getElementById("error_message").innerHTML = "No orders yet";
-                        document.getElementById("error_message").style.display = "block";
-                    
-                });
-                
-            } catch (error) {
-                this.error_message = error.message;
-            }
         },
         orderHistory() {
             try {
@@ -188,6 +163,7 @@ export default {
                     if (response.status === 200) {
 
                         this.orders = response.data;
+                        this.order_id = this.orders._id
                          
                     } else {
                         document.getElementById("error_message").innerHTML = "No orders yet";
@@ -213,6 +189,31 @@ export default {
             }).catch(error => {
                 this.error_message = error.message;
             })
+        }, 
+        getStoreInfo() {
+            
+            try {
+                Api.get(`/api/orders/${order_id}/stores`).then(response => {
+
+                    if (response.status === 200) {
+
+                        this.stores = response.data;
+                         
+                    } else {
+                        document.getElementById("error_message").innerHTML = "No stores found";
+                        document.getElementById("error_message").style.display = "block";
+                        
+                    }
+                })
+                .catch(error => {
+                        document.getElementById("error_message").innerHTML = "No stores found";
+                        document.getElementById("error_message").style.display = "block";
+                    
+                });
+                
+            } catch (error) {
+                this.error_message = error.message;
+            }
         }
   }
 }

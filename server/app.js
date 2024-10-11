@@ -157,9 +157,10 @@ app.patch("/api/products/:productID", patchSpecificProduct);
 
 /* ===============================Orders ENDPOINTS========================================== */
 const { createOrder, deleteSpecificOrder, deleteAllOrders, getAllOrders,
-        getSpecificOrder, updateSpecificOrder, patchSpecificOrder, getOrdersOfSpecificBuyer } = require("./controllers/orderController.js");
+        getSpecificOrder, updateSpecificOrder, patchSpecificOrder, getOrdersOfSpecificBuyer, getOrdersStores } = require("./controllers/orderController.js");
 
 app.post("/api/orders", createOrder);
+app.post("/api/orders/:buyer_id", createOrder);
 app.get("/api/orders", getAllOrders);//this endpoint was not working. I disabled the Accept header and now it works. 
 app.get("/api/orders/:order_id", getSpecificOrder);
 app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
@@ -167,6 +168,8 @@ app.delete("/api/orders/:order_id", deleteSpecificOrder);
 app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
+
+app.get("/api/orders/:order_id/stores", getOrdersStores);
 
 /* ===============================BUYER ENDPOINTS========================================== */
 const { createbuyer, deleteSpecificBuyer, deleteAllBuyers, getAllBuyers, getSpecificBuyer, updateSpecificBuyer, patchSpecificBuyer, getBuyerProfile } = require('./controllers/buyerController.js');

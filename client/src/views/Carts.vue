@@ -3,7 +3,7 @@
 <div class="Cart"></div>
     <!-- <p class="cart-text">This is my text.</p> -->
     <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
-      <p class="error_message">  {{ message }}</p>
+      <p id="error_message">  {{ message }}</p>
 
 
 <div class="cart-card-container" v-if="cartProducts.length >  0">
@@ -64,7 +64,7 @@
         <div class="right-side">
             <p id="top-text-right-side"> Do you want to place an order <br>
                 of the content in your cart?</p>
-            <button class="order-button"> place an order</button>
+            <button class="order-button" @click="placeAnOrder()"> place an order</button>
         </div>
     
         
@@ -211,6 +211,18 @@
                     this.message = "All products removed from the cart";
                 })
             
+        },
+        placeAnOrder() {
+            var buyerId = this.cart.buyer_id;
+            //console.log(buyerId)
+            Api.post(`/orders/${buyerId}`).then(response => {
+                if (response.status === 200) {
+                    window.location.replace('/')
+                } else {
+                    document.getElementById('error_message').style.display = "block"
+                    document.getElementById('error_message').innerHTML = error.message
+                }
+            })
         }
 
       }

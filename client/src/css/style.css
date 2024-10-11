@@ -272,12 +272,12 @@ li {
 }
 
 #product-price {
-    color: red;
+    color: rgb(5, 182, 37);
     font-size: 1.4rem;
 }
 
 #product-discount {
-    color: #33AD15;
+    color: #fe0404;
     font-size: 1.3rem;
     text-decoration: line-through;
 }
@@ -452,6 +452,8 @@ compressed nor stretched to fit the scree width.*/
 #single-buyer-link{
     text-decoration: none;
 }
+
+
 /*Single buyer page style*/
 .single-buyer-container {
     display: flex;
@@ -460,12 +462,12 @@ compressed nor stretched to fit the scree width.*/
     width: 100%;
     height: 100%;
     margin: 5% auto;
+    margin-top: 15%;
     border: 3px var(--slate-gray) solid;
     background-color: var(--columbia-blue-darker);
     border-radius: 10px;
     box-shadow: var(--heavy-shadow);
     padding: 30px;
-
 
 }
 

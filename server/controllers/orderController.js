@@ -6,23 +6,25 @@ var Buyer = require("../models/Buyer.js");
 var Store = require("../models/Store.js");
 var Cart = require("../models/Cart.js");
 
-var storeId = '66eee5a8089c9540b45d570d';
+var storeId = "670834dc9e86638810b79f10";
 var order_counter = 1;
 // var order_number = Store.store_name + order_counter;
 var tempOrderNumber = 'myStore353';
 
 
 exports.createOrder = async (req, res) => {
-    var cartId = req.body.cart_id;
-    var buyerId = req.body.buyer_id;
-    console.log("This is cart id " + cartId)
-    console.log("This is buyer id "+buyerId)
-    var cart = await Cart.findById(cartId);
-    var buyer = await Buyer.findById(buyerId);
+    console.log(req.session)
+    var buyerId = req.session.buyer_id; 
+    console.log("This is buyer id " + buyerId); 
 
-   
+    var buyer = await Buyer.findById(buyerId);
+    var cart = await Cart.findOne({buyer_id: buyerId});
     
-    var storeId = req.body.store_id;
+    var cartId = cart._id;
+   
+        console.log("This is cart id " + cartId);
+
+    //var storeId = req.body.store_id;
         // console.log(cart);
         // console.log(buyer);
     try {
@@ -34,10 +36,12 @@ exports.createOrder = async (req, res) => {
         const orderZipcode = buyer.zipcode;
         const orderNumber = tempOrderNumber;
         const total_sum = cart.total_sum;
-        const orderStatus = req.body.status;
+        // const orderStatus = req.body.status;
+        const orderStatus = 'pending';
         const orderStoreId = storeId;
-        const orderDate = new Date(req.body.order_date);
-        const orderPaymentId = req.body.payment_id;
+        const orderDate = new Date();
+        // const orderPaymentId = req.body.payment_id;
+        const orderPaymentId = '2i2394ijsdhfsdfdjfusfhgs0d9'//hard coding this for now until implementing the payment service
 
         // console.log("variables");        
         // console.log(orderBuyerID);
@@ -63,8 +67,8 @@ exports.createOrder = async (req, res) => {
         newOrder.payment_id = orderPaymentId;
 
         await newOrder.save();
-        // console.log(newOrder._id);
-        // console.log(productsArray);
+        console.log(newOrder._id);
+        console.log(productsArray);
             console.log(cart.products)
          if (!(cart.products.length === 0)) {
             var productsArray = cart.products;
@@ -86,7 +90,7 @@ exports.createOrder = async (req, res) => {
         res.status(200).json(newOrder);
     } catch (error) {
         console.log(error)
-        res.status(500).send({ "Error message": "Failed to place an order please try again or contact support." });
+        res.status(400).send({ "Error message": "Failed to place an order please try again or contact support." });
     }
 
 };
@@ -282,4 +286,20 @@ function validateOrder(res, buyer_id, cart_id, store_id, order_date, order_numbe
             res.status(400).send("Please enter a valid order status.");
             return;
     } 
+}
+
+exports.getOrdersStores = async (req, res) => {
+    try {
+        var orderId = req.params.order_id;
+        var order = await Order.findById(orderId);
+
+        var storeId = order.store_id;
+        var store = await Store.findById(storeId);
+
+
+
+        res.status(200).json()
+    } catch (error) {
+        res.status(400).json({"Message": "No stores found"})
+    }
 }
