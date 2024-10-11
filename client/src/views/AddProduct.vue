@@ -4,7 +4,7 @@
     <b-container fluid>
       <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
         <div class="addProduct-container">
-                <p id="error_message">{{ message }}</p>
+                
                 <form id="addProduct" enctype='multipart/form-data'>
                     <h3>Add new product</h3>
                     
@@ -36,6 +36,8 @@
                         <input  type="file" v-on:change="onFileSelected" id="image" required/>
                         <button id="update-button" class="submit-button addProduct-button" v-on:click="createProduct()" type="button">Add</button>
                 </form>
+                  <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+                  <div id="error_message" class="error_message">{{ error_message }}</div>
         </div>
 
     </b-container>
@@ -66,7 +68,9 @@ export default {
             image: ''
 
         },
-        selectedFile: null,
+      selectedFile: null,
+      confirmation_message: '',
+        error_message: ''
     }
     },
     mounted() {
@@ -94,17 +98,22 @@ export default {
                     'Content-Type': 'multipart/form-data'
                 }
             });
-            if (res.status === 200) {
+              if (res.status === 200) {
+                    document.getElementById("error_message").style.display = "none";
                     document.getElementById("addProduct").reset();
-                    document.getElementById("error_message").innerHTML = "Product added successfully!";
-                    document.getElementById("error_message").style.display = "block";
+                    document.getElementById("confirmation_message").innerHTML = "Product added successfully!";
+                    document.getElementById("confirmation_message").style.display = "block";
             } else {
                     document.getElementById("error_message").innerHTML = "Product could not be added, please try again!";
                     document.getElementById("error_message").style.display = "block";  
             }
             } catch (error) {
-                    document.getElementById("error_message").innerHTML = error.message;
-                    document.getElementById("error_message").style.display = "block";
+              if (error.response?.status === 400) {
+                console.log(error.response?.data.message)
+                    document.getElementById("error_message").innerHTML = error.response?.data.message;
+                    document.getElementById("error_message").style.display = "block";  
+              }
+                    
             }
 
                 

@@ -42,7 +42,8 @@ exports.createProduct = async (req, res) => {
 
     if (!productValidation.success) {
       console.log("validation:" + productValidation.message);
-      res.status(400).json({ Message: productValidation.message });
+        res.status(400).json({ message: productValidation.message });
+        
       return;
     }
 
@@ -63,9 +64,9 @@ exports.createProduct = async (req, res) => {
   } catch (error) {
     console.log(error);
     res
-      .status(500)
+      .status(400)
       .json({
-        Message:
+        message:
           "Failed to create product please try again or contact support.",
       });
     return;
@@ -241,18 +242,16 @@ function validateProduct(
     !description
   ) {
     return { success: false, message: "Missing product information." };
-  } else if (
-    typeof discount != "number" ||
-    typeof price != "number" ||
-    typeof quantity != "number"
-  ) {
+  } else if (typeof discount != "number" ||typeof price != "number" ||typeof quantity != "number") {
     return {
       success: false,
       message: "Quantity, price and discount must be a number value.",
     };
   } else if (price < 0 || discount < 0 || quantity < 0) {
     return { success: false, message: "Cannot enter a negative value" };
-  } else if (name.length > 100) {
+  } else if (quantity === 0) {
+      return { success: false, message: "Quantity must be bigger than zero" };
+  }else if (name.length > 100) {
     return { success: false, message: "Product name is too long." };
   } else if (description.length > 700) {
     return { success: false, message: "Product description is too long." };
