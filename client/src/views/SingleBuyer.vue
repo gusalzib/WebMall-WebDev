@@ -73,7 +73,9 @@
                     <p >Zipcode:  {{ buyer.zipcode }}</p>
                     <p >City:  {{ buyer.city }}</p>
                 </div>
-                <div id="error_message" v-if="error_message">Message: {{ error_message }}</div>
+                <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+                  <div id="error_message" class="error_message">{{ error_message }}</div>
+                  <div id="error_message" class="error_message">{{ order_error_message }}</div>
             </div>
       </div>
 
@@ -107,6 +109,8 @@ export default {
           },
           orders: [],
           error_message: '',
+          confirmation_message: '',
+          order_error_message: '',
           deletedOrder: '',
           stores: [],
           order_id: ''
@@ -119,13 +123,15 @@ export default {
   },
     methods: {
         getBuyer() {
+            document.getElementById("error_message").style.display = "none";
             //var buyerId = this.$route.params.buyer_id;
             Api.get('/profile')
                 .then(response => {
                     this.buyer = response.data;
                 })
                 .catch(error => {
-                    this.error_message = error.message;
+                    document.getElementById("error_message").style.display = "block";
+                    document.getElementById("error_message").innerHTML = "Buyer profile not found";
         })
         }, 
         setActive(section) {
@@ -138,19 +144,25 @@ export default {
             
     },
         async updateBuyer() {
-            // axios.put(url[, data[, config]])
+            document.getElementById("error_message").style.display = "none";
             try {
                 //const buyerId = this.$route.params.buyer_id;
                 // console.log('Buyer Id ' + buyerId);
                 var response = await Api.put(`/buyers/editProfile`, this.buyer);
-                console.log(response.status)
-                if (!response.status === 200) {
-                    document.getElementById("error_message").innerHTML = "Buyer not found!";
-                    document.getElementById("error_message").style.display = "block";
+                
+                if (response.status === 200) {
+                    document.getElementById("error_message").style.display = "none";
+                    document.getElementById("confirmation_message").innerHTML = "Updated successfully";
+                    document.getElementById("confirmation_message").style.display = "block";
                 }
-                console.log('updated' + response.data);
+                // console.log('updated' + response.data);
             } catch (error) {
-                this.error_message = error.message;
+                const result = error.response?.status;
+                const result_message = error.response?.data.message
+                if (result === 400) {
+                    document.getElementById("error_message").style.display = "block";
+                    document.getElementById("error_message").innerHTML = result_message;
+                }
             }
             
         },
@@ -166,14 +178,18 @@ export default {
                         this.order_id = this.orders._id
                          
                     } else {
-                        document.getElementById("error_message").innerHTML = "No orders yet";
-                        document.getElementById("error_message").style.display = "block";
+                        document.getElementById("order_error_message").innerHTML = "No orders yet";
+                        document.getElementById("order_error_message").style.display = "block";
                         
                     }
                 })
                 .catch(error => {
-                        document.getElementById("error_message").innerHTML = "No orders yet";
-                        document.getElementById("error_message").style.display = "block";
+                const result = error.response?.status;
+                const result_message = error.response?.data.message
+                if (result === 404) {
+                    document.getElementById("error_message").style.display = "block";
+                    document.getElementById("error_message").innerHTML = result_message;
+                }
                     
                 });
                 

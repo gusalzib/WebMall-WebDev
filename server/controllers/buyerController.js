@@ -192,7 +192,7 @@ exports.getAllBuyers = async (req, res) => {
         console.log(buyers);// print the objects in the console to debug
         res.status(200).json(buyers);
     } catch (error) {
-        res.status(500).json({ "Error message": "Could not fetch buyers", error });
+        res.status(400).json({ "Error message": "Could not fetch buyers", error });
     }
 };
 
@@ -209,7 +209,7 @@ exports.getSpecificBuyer = async (req, res) => {
         res.status(200).json(buyer);
 
     } catch (error) {
-        res.status(500).json({ "Error message": "Could not fetch buyers" });
+        res.status(400).json({ "Error message": "Could not fetch buyers" });
     }
 };
 
@@ -237,7 +237,7 @@ exports.updateSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.session.buyer_id;
         if (!buyerId) {
-            res.status(400).json({ "Message": "buyer id is required!" })
+            res.status(400).json({ message: "buyer id is required!" })
         }
         const buyer = await Buyer.findByIdAndUpdate(buyerId,
             {
@@ -254,7 +254,7 @@ exports.updateSpecificBuyer = async (req, res) => {
         );
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(400).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ message: "Buyer not found!" });
     }
 };
 
@@ -262,7 +262,7 @@ exports.patchSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;
         if (!buyerId) {
-            res.status(404).json({ "Message": "buyer id does not exist!" })
+            res.status(404).json({ message: "buyer id does not exist!" });
         }
         const buyer = await Buyer.findByIdAndUpdate(buyerId,
             {
@@ -275,7 +275,7 @@ exports.patchSpecificBuyer = async (req, res) => {
         );
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(500).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ message: "Buyer not found!" });
     }
 };
 

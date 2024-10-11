@@ -116,13 +116,13 @@ exports.getOrdersOfSpecificBuyer = async (req, res) => {
         const orders = await Order.find({ "buyer_id": buyerId });
         console.log('Order list' +orders);// print the objects in the console to debug
         if (orders.length === 0) {
-            res.status(404).send({ "Message": "Could not fetch orders" });
+            res.status(404).send({ message: "Order history is empty. Make you first order to see it here!" });
             return;
         }
         res.status(200).json(orders);
     } catch (error) {
         console.error(error);
-        res.status(500).json({ "Error message": "Could not fetch orders", error });
+        res.status(500).json({ message: "Could not fetch orders", error });
     }
 };
 
@@ -130,12 +130,12 @@ exports.getSpecificOrder = async (req, res) => {
     try {
         const orderId = req.params.order_id;
         if (!orderId) {
-            res.status(400).json({"Message": "order id does not exist!"})
+            res.status(400).json({ message: "order id does not exist!" });
         }
 
         const order = await Order.findById(orderId);
         if (!order) {
-            res.status(404).json({ "Message": "Order does not exist!" });
+            res.status(404).json({ message: "Order does not exist!" });
             return;
         }
 
@@ -143,7 +143,7 @@ exports.getSpecificOrder = async (req, res) => {
         res.status(200).json(order);
 
     } catch (error) {
-        res.status(500).json({ "Error message": "Could not fetch orders" });
+        res.status(500).json({ message: "Could not fetch orders" });
     }
 };
  
@@ -153,11 +153,11 @@ exports.deleteAllOrders = async (req, res) => {
 
         res.status(200).json(order);
         if (!order) {
-            res.status(404).json({ "Message": "Order does not exist!" });
+            res.status(404).json({ message: "Order does not exist!" });
             return;
         }
     } catch (error) {
-        res.status(400).json({ "Message": "Order not found!" })
+        res.status(400).json({ message: "Order not found!" });
     }
 };
 
@@ -166,17 +166,17 @@ exports.deleteSpecificOrder = async (req, res) => {
     try {
         const orderId = req.params.order_id;
         if (!orderId) {
-            res.status(400).send("Order was not found.");
+            res.status(400).json({ message: "Order was not found." });
             return;
         }
         const order = await Order.findByIdAndDelete(orderId);
         if (!order) {
-            res.status(404).json({ "Message": "Order does not exist!" });
+            res.status(404).json({ message: "Order does not exist!" });
             return;
         }
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({ "Message": "Order not found!" })
+        res.status(500).json({ message: "Order not found!" });
     }
 };
 
@@ -220,7 +220,7 @@ exports.updateSpecificOrder = async (req, res) => {
 
         res.status(200).json(order);
     } catch (error) {
-        res.status(400).json({ "Message": "Order not found! " + error.stack })
+        res.status(400).json({ message: "Order not found! " + error.stack });
     }
 };
 
@@ -261,7 +261,7 @@ exports.patchSpecificOrder = async (req, res) => {
         );
         res.status(200).json(order);
     } catch (error) {
-        res.status(400).json({"Message": "Order not found!"})
+        res.status(400).json({ message: "Order not found!" });
     }
 };
 
