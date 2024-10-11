@@ -2,38 +2,40 @@
 
   <div class="signup-container">
     <form id="signup-form" class="signup-form"  method="POST">
-        <label>First name: </label>
-        <input v-model="buyer.fname" type="text" id="fname"/>
+      *Required
+        <label>First name:* </label>
+        <input v-model="buyer.fname" type="text" id="fname" required/>
         </br> 
-        <label>Last name: </label>
-        <input v-model="buyer.lname" type="text" id="lname"/>
+        <label>Last name:* </label>
+        <input v-model="buyer.lname" type="text" id="lname" required/>
         </br>
-        <label>Middle name: </label>
-        <input v-model="buyer.minit" type="text" id="minit"/>
+        <label>Middle name:* </label>
+        <input v-model="buyer.minit" type="text" id="minit" required/>
         </br>
-        <label>Phone number: </label>
-        <input v-model="buyer.phone_number" type="text" id="phone_number"/>
+        <label>Phone number:* </label>
+        <input v-model="buyer.phone_number" type="text" id="phone_number" required/>
         </br>
-        <label>Email: </label>
-        <input v-model="buyer.email" type="email" id="email"/>
+        <label>Email:* </label>
+        <input v-model="buyer.email" type="email" id="email" required/>
         </br>
-        <label>Street: </label>
-        <input v-model="buyer.street" type="text" id="street"/>
+        <label>Street:* </label>
+        <input v-model="buyer.street" type="text" id="street" required/>
         </br>
-        <label>Zipcode: </label>
-        <input v-model="buyer.zipcode" type="text" id="zipcode"/>
+        <label>Zipcode:* </label>
+        <input v-model="buyer.zipcode" type="text" id="zipcode" required/>
         </br>
-        <label>City: </label>
-        <input v-model="buyer.city" type="text" id="city"/>
+        <label>City:* </label>
+        <input v-model="buyer.city" type="text" id="city" required/>
         </br>
-        <label>Password:</label>
-        <input v-model="buyer.password" type="password" id="password"/>
+        <label>Password:*</label>
+        <input v-model="buyer.password" type="password" id="password" required/>
         <button id="update-button" class="submit-button signup-submit-button" v-on:click="signup()" type="button">Sign up</button>
     </form>
     <div class="signup-info-message">Already have an account? </br> <router-link class="login-link" to="/login">Login here.</router-link></div>
   </div>
   <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
-</template>
+  <div id="error_message" class="error_message">{{ error_message }}</div>
+  </template>
 
 <script>
 // @ is an alias to /src
@@ -56,7 +58,8 @@ export default {
               city: '',
               password: ''
         },
-        confirmation_message:""
+      confirmation_message: "",
+        error_message: ''
     }
   },
   methods: {
@@ -64,12 +67,14 @@ export default {
           try {
               var response = await Api.post('/signup', this.buyer);
               if (response.status === 200) {
-                  // response.redirect('/signupConfirmation')
+                  
                     document.getElementById("signup-form").reset();
+                    document.getElementById("error_message").style.display = "none";
+                    this.confirmation_message = "Signup successfull!";
                     document.getElementById("confirmation_message").style.display = "block";
 
-                    this.confirmation_message = "Signup successfull!";
-                    this.confirmation_message = "Signup successfull!";
+                    
+               
                     setTimeout(()=>{
                       this.triggerConfetti();
                     }, 1000);
@@ -81,6 +86,32 @@ export default {
                 
               }
           } catch (error) {
+             
+              if (error.response?.status === 400 && error.response?.data.message === "Email already exists.") {
+              
+              this.error_message = "Email already exists. Please login or try another email";
+              document.getElementById("error_message").style.display = "block";
+
+            } else if (error.response?.status === 422) {
+              
+                this.error_message = "Missing information. Please fill in the *required fields!";
+                document.getElementById("error_message").style.display = "block";
+
+              } else if (error.response?.status === 400 && error.response?.data.message === "failed") {
+
+                this.error_message = "Registration failed. Please try again later!";
+                document.getElementById("error_message").style.display = "block";
+
+              } else if ((error.response?.status === 400 && error.response?.data.message === "invalid email")) {
+
+                this.error_message = "Registration failed. Invalid email format!";
+                document.getElementById("error_message").style.display = "block";
+
+              } else if (error.response?.status === 400 && error.response?.data.message === "invalid password") {
+
+                this.error_message = "Registration failed. Invalid password!";
+                document.getElementById("error_message").style.display = "block";
+              }
               this.message = error.message;
         }
       }, 

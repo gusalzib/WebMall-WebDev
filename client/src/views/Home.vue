@@ -9,6 +9,9 @@
       
         <li v-for="product in products" :key="product._id">
           <div id="product-card">
+            <div class="discount-tag" v-if="product.discount > 0">
+              <p>Save {{ product.discount }}%</p>
+            </div>
             <router-link :to="`/singleProduct/${product._id}`"
               ><img
                 id="product-image"

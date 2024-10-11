@@ -212,7 +212,7 @@ main{
     }
     #nav-mobile-view{
         width: 100%;
-        display: flex;
+        display: none;
         flex-direction: column;
         position: absolute;
         margin-bottom: 5%;
@@ -675,6 +675,7 @@ compressed nor stretched to fit the scree width.*/
 .cart-text-card {
     position: relative;
     /* padding-top: 70px; */
+    
 
 }
 #product-name{
@@ -707,7 +708,7 @@ compressed nor stretched to fit the scree width.*/
     padding: 10px;
     border-radius: 10px;
     background-color: #ffffff;
-    ;
+    box-shadow: var(--heavy-shadow);
 
 }
 
@@ -834,6 +835,7 @@ compressed nor stretched to fit the scree width.*/
     border-radius: 10px;
     background-color: #ffffff;
     position: relative;
+    box-shadow: var(--heavy-shadow);
 }
 /* ----------------cart-summary-box------------------- */
 .left_side{
@@ -888,7 +890,7 @@ compressed nor stretched to fit the scree width.*/
     transform: translateY(-50%);
     width: 40px;
     height: 55px;
-   
+    
 }
 .garbage-bin:hover{
     transform: scale(1.1) translateY(-50%);

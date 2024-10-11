@@ -12,11 +12,15 @@ const confetti = require('canvas-confetti');
 exports.createbuyer = async (req, res) => {
     try {
         /* Before creating buyer we need to check whether the buyer already exists */
-        const { email } = req.body.email;
+        const { email } = req.body;
 
         const buyer = await Buyer.findOne({ email });
         if (buyer) {
-            return res.redirect('/login');
+            res.status(400).json({ message: "Email already exists." });
+            return;
+        } else if(!emailValidator.isEmail(email)){
+            res.status(400).json({ message: "invalid email" });
+            return;
         }
 
 
@@ -35,7 +39,7 @@ exports.createbuyer = async (req, res) => {
         
         if (!buyerFname || !buyerMinit || !buyerLname || !buyerPhoneNumber || !buyerEmail || !buyerStreet
             || !buyerZipcode || !buyerCity || !buyerPassword) {
-                res.status(400).send("Missing buyer information.");
+                res.status(422).send("Missing buyer information.");//422 Unprocessable content
                 return;
         }    
 
@@ -53,7 +57,7 @@ exports.createbuyer = async (req, res) => {
         console.log(newBuyer._id)
         var buyerId = newBuyer._id;
         if (!buyerId) {
-            res.status(400).json({ "Message": "Could not find buyer ID" });
+            res.status(400).json({ "Message": "failed" });
             return; 
         }
         
@@ -84,14 +88,10 @@ exports.createbuyer = async (req, res) => {
 
         if (error.name === 'ValidatorError') {
             //catches the invalid email error
-            res.status(400).json({ error: error.errors });
+            res.status(400).json({ "message": "invalid email" });
             return;
-        } else if (error._message === 'buyers validation failed') {
-            // catches the invalid password error
-            res.status(400).json({ error: error.errors });
-            return;
-        }
-        res.status(500).json({ "Message": "Buyer could not be registered" });
+        } 
+        res.status(400).json({ "Message": "Buyer could not be registered" });
     }
 
 };
