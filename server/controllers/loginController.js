@@ -21,6 +21,11 @@ exports.validateUser = async (req, res) => {
             return res.status(401).json("Incorrect password!");
            }
 
+        if (buyer.fname === 'admin' && buyer.password === 'admin' && buyer.email === 'admin@gmail.com') {
+            req.session.isAdmin = true;
+        } else {
+            req.session.isAdmin = false;
+        }
         req.session.isAuthenticated = true;
         req.session.buyer_id = buyer._id;
         req.session.save(err => {

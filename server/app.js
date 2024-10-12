@@ -113,9 +113,32 @@ const isAuthenticated = (req, res, next) => {
         res.redirect('/');
     }
 }
-app.get('/user', (req, res) => {
-    req.session.user = true;
-    console.log(req.session)
+app.get('/api/login-check', (req, res) => {
+    
+    if (req.session.isAuthenticated) {
+
+       if (req.session.isAdmin) {
+            res.status(200).json({ loggedIn: true, isAdmin: true, session: req.session.isAuthenticated });
+       } else {
+            res.status(200).json({ loggedIn: true, isAdmin: false, session: req.session.isAuthenticated });
+       }
+      
+    } else {
+      res.status(401).json({ loggedIn: false });
+    }
+    
+})
+
+app.get('/api/logout', (req, res) => {
+    if (req.session.isAuthenticated) {
+        req.session.isAuthenticated = false;
+        req.session.isAdmin = false
+        req.session.destroy();
+        console.log('Destorying session :}', req.session)
+      res.status(200).json({ loggedIn: false});
+    } else {
+      res.status(400).json({ message: 'logout failed, please try again' });
+    }
 })
 
 const { validateUser } = require("./controllers/loginController.js");

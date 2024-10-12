@@ -67,7 +67,7 @@
                                 <p>Color: {{ product.color }}</p>
                                 <p>Size: {{ product.size }}</p>
                                 <p>Category: {{ product.category }}</p>
-                                <p>Valid discount: {{ product.discount }}</p>
+                                <p>Valid discount: {{ product.discount }}%</p>
                                 <p>Purchased quantity: {{ product.product_quantity }}</p>
                             </ul>
                             <hr>
