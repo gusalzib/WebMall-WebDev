@@ -48,6 +48,8 @@
 
                 <div v-else-if="activeSection === 'order_history'">
                     <h3>Order History</h3>
+                    <div id="order_error_message" class="order_error_message">{{ order_error_message }}</div>
+
                     <li v-for="order in orders" :key = "order._id">
                         <hr>
                         <p>Order ID: {{ order._id }}</p>
@@ -56,6 +58,21 @@
                         <p>Order number: {{ order.order_number }}</p>
                         <p>Payment ID: {{ order.payment_id }}</p>
                         <p>Status: {{ order.status }}</p>
+                        <p><strong>Purchased items:</strong></p>
+                    
+                        <div v-for="product in products.filter(p => p.order_id === order._id)" :key="product.name">
+                            <ul>
+                                <p>Product: {{ product.name }}</p>
+                                <p>Price: {{ product.price }} SEK</p>
+                                <p>Color: {{ product.color }}</p>
+                                <p>Size: {{ product.size }}</p>
+                                <p>Category: {{ product.category }}</p>
+                                <p>Valid discount: {{ product.discount }}</p>
+                                <p>Purchased quantity: {{ product.product_quantity }}</p>
+                            </ul>
+                            <hr>
+                        </div>
+                        
                         <p>Total sum: <em> {{ order.total_sum }} SEK</em></p>
                         <button class="delete-button" v-on:click="deleteOrder(order._id)">Delete</button>
                     </li>
@@ -75,7 +92,6 @@
                 </div>
                 <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
                   <div id="error_message" class="error_message">{{ error_message }}</div>
-                  <div id="error_message" class="error_message">{{ order_error_message }}</div>
             </div>
       </div>
 
@@ -89,7 +105,7 @@
 
 // @ is an alias to /src
 import { Api } from '@/Api';
-import axios from 'axios';
+
 
 export default {
   name: 'buyer',
@@ -108,6 +124,8 @@ export default {
               city: '',
           },
           orders: [],
+          products: [],
+          tempProducts: [],
           error_message: '',
           confirmation_message: '',
           order_error_message: '',
@@ -144,7 +162,8 @@ export default {
             
     },
         async updateBuyer() {
-            document.getElementById("error_message").style.display = "none";
+            
+            
             try {
                 //const buyerId = this.$route.params.buyer_id;
                 // console.log('Buyer Id ' + buyerId);
@@ -166,16 +185,56 @@ export default {
             }
             
         },
-        orderHistory() {
+        async extractProducts() {
+            this.products = []
+            for (let i = 0; i < this.orders.length; i++){
+                const order = this.orders[i]
+
+                for (let j = 0; j < order.products.length; j++){
+
+                    const tempProduct = order.products[j];
+
+                    try {
+                        const response = await Api.get(`/products/${tempProduct.product_id}`)
+                        /* I am getting the product information from the products db, however, the 
+                            quantity of the purchased products stays inside the tempProducts array. That 
+                            is why I needed to merge the arrays to create a new one that contains all the
+                            information I need. :-] */
+                        if (response.status === 200) {
+                            const productObject = {
+                                order_id: order._id,
+                                name: response.data.name,
+                                price: response.data.price,
+                                color: response.data.color,
+                                size: response.data.size,
+                                category: response.data.category,
+                                discount: response.data.discount,
+                                description: response.data.description,
+                                product_quantity: tempProduct.product_quantity
+                            }
+                            this.products.push(productObject);
+                            console.log(this.products)
+                        }
+                    } catch (error) {
+                        console.log(error.message)
+                    }
+                }
+            }
+        },
+        async orderHistory() {
+        
             try {
                 //const buyerId = this.$route.params.buyer_id;
                 //console.log(buyerId);
-                Api.get(`/buyers/orders`).then(response => {
+                Api.get(`/buyers/orders`).then(async response => {
 
-                    if (response.status === 200) {
-
+                    if (response.status === 200 || response.status === 304) {
+                        
                         this.orders = response.data;
                         this.order_id = this.orders._id
+                        
+                        await this.extractProducts();
+
                          
                     } else {
                         document.getElementById("order_error_message").innerHTML = "No orders yet";
@@ -187,14 +246,15 @@ export default {
                 const result = error.response?.status;
                 const result_message = error.response?.data.message
                 if (result === 404) {
-                    document.getElementById("error_message").style.display = "block";
-                    document.getElementById("error_message").innerHTML = result_message;
+                    document.getElementById("order_error_message").style.display = "block";
+                    document.getElementById("order_error_message").innerHTML = result_message;
                 }
                     
                 });
                 
             } catch (error) {
-                this.error_message = error.message;
+                document.getElementById("order_error_message").style.display = "block";
+                document.getElementById("order_error_message").innerHTML = result_message;
             }
         },
         deleteOrder(orderId) {

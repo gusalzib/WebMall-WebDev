@@ -112,9 +112,9 @@ exports.getAllOrders = async (req, res) => {
 exports.getOrdersOfSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.session.buyer_id;
-        console.log('Session buyer id '+buyerId)
+        // console.log('Session buyer id '+buyerId)
         const orders = await Order.find({ "buyer_id": buyerId });
-        console.log('Order list' +orders);// print the objects in the console to debug
+        // console.log('Order list' +orders);
         if (orders.length === 0) {
             res.status(404).send({ message: "Order history is empty. Make you first order to see it here!" });
             return;
@@ -122,7 +122,7 @@ exports.getOrdersOfSpecificBuyer = async (req, res) => {
         res.status(200).json(orders);
     } catch (error) {
         console.error(error);
-        res.status(500).json({ message: "Could not fetch orders", error });
+        res.status(400).json({ message: "Could not fetch orders", error });
     }
 };
 
