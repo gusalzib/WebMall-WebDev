@@ -8,6 +8,7 @@
         <router-link class="nav-links" to="/">Home</router-link>
         <router-link class="nav-links" to="/products">Products</router-link>
         <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+        <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
         <!-- <router-link class="nav-links" to="/">About us</router-link>
         <router-link class="nav-links" to="/">Stores</router-link> -->
         <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
@@ -24,6 +25,7 @@
       <router-link class="nav-links-mobile-view top-link" to="/">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
       <router-link class="nav-links-mobile-view" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+      <router-link class="nav-links-mobile-view" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
       <!-- <router-link class="nav-links-mobile-view" to="/">About us</router-link>
       <router-link class="nav-links-mobile-view" to="/">Stores</router-link> -->
       <router-link class="nav-links-mobile-view" to="/buyers" v-if="this.isAdmin">Buyers</router-link>

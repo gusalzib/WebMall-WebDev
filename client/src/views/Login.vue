@@ -1,6 +1,7 @@
 <template>
 
   <div class="login-container">
+    <img id="avatar-img" src="/avatar.jpeg" alt="Login avatar">
     <form id="login-form" class="login-form"  method="POST">
         <label>Email: </label>
         <input v-model="buyer.email" type="email" id="email"/>

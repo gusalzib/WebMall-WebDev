@@ -175,7 +175,7 @@ main{
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        margin: auto 5%;
+        margin: 10px 5%;
     }
     #cart-icon{
         position: fixed;
@@ -646,7 +646,7 @@ compressed nor stretched to fit the scree width.*/
     border: 2px var(--slate-gray) solid;
     margin: 15% auto;
     margin-bottom: 20px;
-    width: 60%;
+    width: 40%;
     display: flex;
     flex-direction: column;
     padding: 25px;
@@ -659,7 +659,12 @@ compressed nor stretched to fit the scree width.*/
     text-align: left;
     font-weight: 600;
 }
-
+#avatar-img{
+    border-radius: 15px;
+    width: 50%;
+    height: 300px;
+    margin: auto;
+}
 .login-form {
     width: 100%;
     display: flex;
@@ -676,6 +681,9 @@ compressed nor stretched to fit the scree width.*/
     .login-container {
         width: 90%;
         margin-top: 30%;
+    }
+    #avatar-img{
+        width: 90%;
     }
 
 }

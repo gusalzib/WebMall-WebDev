@@ -269,6 +269,7 @@ exports.updateSpecificProduct = async (req, res) => {
       res.status(404).json({ Message: "product does not exist!" });
       return;
     }
+// console.log(req.body);
 
     var name = req.body.name;
     var price = req.body.price;
@@ -278,7 +279,7 @@ exports.updateSpecificProduct = async (req, res) => {
     var size = req.body.size;
     var quantity = req.body.quantity;
     var description = req.body.description;
-    var image = req.body.image;
+    var image = req.file ? path.basename(req.file.path) : null;
 
     validateProduct(
       name,

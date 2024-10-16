@@ -11,6 +11,8 @@ import Login from './views/Login.vue';
 import AddProduct from './views/AddProduct.vue';
 import Orders from './views/Orders.vue';
 import SingleProduct from './views/SingleProduct.vue';
+import InventoryManager from './views/InventoryManager.vue';
+import EditProduct from './views/EditProduct.vue';
 
 const routes = [
   { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
@@ -24,7 +26,9 @@ const routes = [
   { path: '/login', name: 'login', component: Login },
   { path: '/addProduct', name: 'addProduct', component: AddProduct },
   { path: '/orders', name: 'orders', component: Orders },
-  {path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct}
+  { path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct },
+  { path: '/inventoryManager', name: 'inventoryManager', component: InventoryManager },
+  {path: '/editProduct/:productID', name: 'editProduct', component: EditProduct}
   
   
 ]
