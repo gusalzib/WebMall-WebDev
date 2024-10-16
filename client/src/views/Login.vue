@@ -7,6 +7,9 @@
         <br>
         <label>Password:</label>
         <input v-model="buyer.password" type="password" id="password"/>
+        <strong>Show Password</strong>
+        <input type="checkbox" v-on:click="toggle()">
+        
         <button id="update-button" class="submit-button signup-submit-button" v-on:click="login()" type="button">Login</button>
     </form>
     <div class="login-info-message">Don't have an account? <br> <router-link class="signup-link" to="/signup">Sign up here.</router-link></div>
@@ -74,7 +77,19 @@ export default {
               }
               this.message = error.message;
         }
-      }, 
+    }, 
+    toggle() {
+          
+            let temp = document.getElementById("password");
+             
+            if (temp.type === "password") {
+                temp.type = "text";
+            }
+            else {
+                temp.type = "password";
+            }
+        
+      },
       triggerConfetti() {
         const defaults = {
             spread: 360,

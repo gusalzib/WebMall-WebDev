@@ -29,6 +29,8 @@
         </br>
         <label>Password:*</label>
         <input v-model="buyer.password" type="password" id="password" required/>
+        <strong>Show Password</strong>
+        <input type="checkbox" v-on:click="toggle()">
         <button id="update-button" class="submit-button signup-submit-button" v-on:click="signup()" type="button">Sign up</button>
     </form>
     <div class="signup-info-message">Already have an account? </br> <router-link class="login-link" to="/login">Login here.</router-link></div>
@@ -142,6 +144,18 @@ export default {
         setTimeout(shoot, 0);
         setTimeout(shoot, 100);
         setTimeout(shoot, 200);
+      }, 
+    toggle() {
+          
+            let temp = document.getElementById("password");
+             
+            if (temp.type === "password") {
+                temp.type = "text";
+            }
+            else {
+                temp.type = "password";
+            }
+        
       }
     
   }
