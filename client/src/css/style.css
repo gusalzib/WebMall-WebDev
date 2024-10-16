@@ -965,7 +965,39 @@ compressed nor stretched to fit the scree width.*/
     
     
 }
-
+.banner-overlay{
+    position: absolute;
+    width: 50%;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    height: auto;
+    margin: 0 auto;
+    color: #112833;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+}
+#overlay-button{
+        display: block;
+        border: 1px var(--slate-gray) solid;
+            text-decoration: none;
+            color: black;
+            font-weight: 700;
+            padding: 10px 20px;
+            background-color: var(--pink-lavendar);
+            border-radius: 8px;
+            margin: 0 auto;
+            box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
+            width: 47%;
+}
+#overlay-button:hover {
+    background-color: var(--thistle);
+    text-decoration: none;
+    color: black;
+}
 .banner-image{
     
     width: 100%;
@@ -994,23 +1026,40 @@ compressed nor stretched to fit the scree width.*/
 .announcement{
     width: 30%;
     height: 280px;
-    margin: auto;
+    margin: auto 5px;
     border: 3px var(--pink-lavendar) solid;
     border-radius: 10px;
     box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.announcement:hover{
+    transform: scale(1.05);
 }
 
 @media only screen and (max-width: 875px){
     #announcements-container{
         display: flex;
         flex-direction: column !important;
-        height:1000px;
+        height: auto;
         align-items: center;
         flex-wrap: wrap;
         
     }
     .announcement{
         width: 60%;
+    }
+    .announcement:hover{
+        transform: scale(1.00);
+    }
+    #overlay-button{
+        width: 80%;
+        margin: 5px auto;
+    }
+    .banner-overlay{
+        flex-direction: column;
+        width: 90%;
+        
     }
 }
 @media only screen and (max-width: 500px){

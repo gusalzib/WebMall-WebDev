@@ -2,10 +2,20 @@
   <div class="home-container">
     <div class="banner-container">
       <img class="banner-image" src="/banner (3).jpeg" alt="banner image" />
+      <div class="banner-overlay">
+        <!-- <h3>Continue as a...</h3> -->
+        <!-- <router-link class="nav-links-mobile-view top-link" to="/">Buyer</router-link>or -->
+        <router-link id="overlay-button" to="/">Continue as Seller</router-link>
+        <router-link id="overlay-button" to="/">Explore Stores</router-link>
+      </div>
     </div>
     <p id="error_message">This is an error message: {{ message }}</p>
     <h2 id="top_deals">Why work with us?</h2>
     <div id="announcements-container">
+      <div class="announcement">
+        <img src="/ad (9).jpeg" alt="Announcment" />
+        <h5>Global Reach</h5>
+      </div>
       <div class="announcement">
         <img src="/ad (1).jpeg" alt="Announcment" />
         <h5>Best Quality Guarantee</h5>
@@ -18,6 +28,7 @@
         <img src="/ad (7).jpeg" alt="Announcment" />
         <h5>Convenient Refund Policy</h5>
       </div>
+
     </div>
 
     <h2 id="top_deals">Our Top deals</h2>
