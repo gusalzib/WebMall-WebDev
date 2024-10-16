@@ -1,33 +1,50 @@
 <template>
   <div class="home-container">
     <div class="banner-container">
-      <img class="banner-image" src="/banner (3).jpeg" alt="banner image">
+      <img class="banner-image" src="/banner (3).jpeg" alt="banner image" />
     </div>
     <p id="error_message">This is an error message: {{ message }}</p>
+    <h2 id="top_deals">Why work with us?</h2>
+    <div id="announcements-container">
+      <div class="announcement">
+        <img src="/ad (1).jpeg" alt="Announcment" />
+        <h5>Best Quality Guarantee</h5>
+      </div>
+      <div class="announcement">
+        <img src="/ad (5).jpeg" alt="Announcment" />
+        <h5>Reliable Shipping</h5>
+      </div>
+      <div class="announcement">
+        <img src="/ad (7).jpeg" alt="Announcment" />
+        <h5>Convenient Refund Policy</h5>
+      </div>
+    </div>
+
     <h2 id="top_deals">Our Top deals</h2>
     <div class="cards-container cards-container-home">
-      
-        <li v-for="product in products" :key="product._id">
-          <div id="product-card">
-            <div class="discount-tag" v-if="product.discount > 0">
-              <p>Save {{ product.discount }}%</p>
-            </div>
-            <router-link :to="`/singleProduct/${product._id}`"
-              ><img
-                id="product-image"
-                :src="`../public/product_images/${product.image}`"
-                alt="Product image"
-            /></router-link>
-            <!-- {{ product }} -->
-            <h3 id="product-name">{{ product.name }}</h3>
-            <p id="product-price">{{ calcDiscountedPrice(product) }} SEK</p>
-            <p id="product-discount">{{ product.price }} SEK</p>
-            <!-- <p> {{ product.color }} </p>
-                <p> {{ product.size }} </p> -->
+      <li v-for="product in products" :key="product._id">
+        <div id="product-card">
+          <div class="discount-tag" v-if="product.discount > 0">
+            <p>Save {{ product.discount }}%</p>
           </div>
-        </li>
-      </div>
-      <router-link class="submit-button" to="/products">Continue shopping...</router-link>
+          <router-link :to="`/singleProduct/${product._id}`"
+            ><img
+              id="product-image"
+              :src="`../public/product_images/${product.image}`"
+              alt="Product image"
+          /></router-link>
+          <!-- {{ product }} -->
+          <h3 id="product-name">{{ product.name }}</h3>
+          <p id="product-price">{{ calcDiscountedPrice(product) }} SEK</p>
+          <p id="product-discount">{{ product.price }} SEK</p>
+          <!-- <p> {{ product.color }} </p>
+                <p> {{ product.size }} </p> -->
+        </div>
+      </li>
+    </div>
+    <router-link class="submit-button" to="/products"
+      >Continue shopping...</router-link
+    >
   </div>
 </template>
 
@@ -40,7 +57,7 @@ export default {
   data() {
     return {
       message: 'none',
-      products: [],
+      products: []
     }
   },
   mounted() {
@@ -49,10 +66,10 @@ export default {
   methods: {
     getMessage() {
       Api.get('/')
-        .then(response => {
+        .then((response) => {
           this.message = response.data.message
         })
-        .catch(error => {
+        .catch((error) => {
           this.message = error
         })
     },
@@ -70,7 +87,7 @@ export default {
       var discountedPrice =
         product.price - (product.discount / 100) * product.price
       return discountedPrice.toFixed(2)
-    },
+    }
   }
 }
 </script>

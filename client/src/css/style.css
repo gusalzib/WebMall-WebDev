@@ -978,6 +978,46 @@ compressed nor stretched to fit the scree width.*/
     margin-top: 50px;
 }
 
+#announcements-container{
+    position: relative;
+    width: 90%;
+    height: 300px;
+    display: flex;
+    margin: 40px auto;
+    flex-direction: row;
+}
+#announcements-container img{
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+}
+.announcement{
+    width: 30%;
+    height: 280px;
+    margin: auto;
+    border: 3px var(--pink-lavendar) solid;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+@media only screen and (max-width: 875px){
+    #announcements-container{
+        display: flex;
+        flex-direction: column !important;
+        height:1000px;
+        align-items: center;
+        flex-wrap: wrap;
+        
+    }
+    .announcement{
+        width: 60%;
+    }
+}
+@media only screen and (max-width: 500px){
+    .announcement{
+        width: 90%;
+    }
+}
 /*==========================ADD PRODUCT PAGE===================================*/
 .addProduct-container {
     border: 2px var(--slate-gray) solid;
