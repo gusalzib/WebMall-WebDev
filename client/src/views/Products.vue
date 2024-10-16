@@ -81,7 +81,7 @@
             <!-- {{ product }} -->
             <h3 id="product-name">{{ product.name }}</h3>
             <div v-if="product.discount > 0">
-                <p id="product-price" >{{ calcDiscountedPrice(product) }} SEK</p>
+                <p id="product-price" ><s>{{ calcDiscountedPrice(product) }} SEK</s></p>
                 <p id="product-discount">{{ product.price }} SEK</p>
             </div>
             <div v-else-if="product.discount === 0">

@@ -2,7 +2,7 @@
   <div>
     <b-container fluid>
       <!-- <b-button class="btn_message" variant="primary" v-on:click="getBuyer()">Get buyer</b-button> -->
-      <p class="dsd">This is an error message:  {{ message }}</p>
+      <!-- <p class="dsd">This is an error message:  {{ message }}</p> -->
 
       <div class="buyer-container">
         <li v-for="buyer in buyers" :key = "buyer._id">

@@ -7,14 +7,15 @@
                 <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
                 <!-- {{ product }} -->
                 <h3 id="product-name">{{ product.name }}</h3>
-                <p id="product-discount"><strong>New price: </strong> {{ calcDiscountedPrice(product) }} SEK</p>
+                <p id="product-discount" v-if="product.discount > 0"><strong>New price: </strong> {{ calcDiscountedPrice(product) }} SEK</p>
                 <p id="product-price"><strong>Original price: </strong><s> {{ product.price }}</s></p>
                 <p id="product-size"><strong>Size:</strong> {{ product.size }}</p>
                 <p id="product-color"><strong>Color/s:</strong> {{ product.color }}</p>
                 <p id="product-category"><strong>Category:</strong> {{ product.category }}</p>
                 <p id="product-description"><strong>Description:</strong> {{ product.description }}</p>
                 <button class="submit-button" v-on:click="addToCart(product._id)">Add to cart</button>
-                <div id="confirmation_message">{{ confirmation_message }}</div>
+                <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+                <div id="error_message" class="error_message">{{ error_message }}</div>
             </div>
         </div>
 
@@ -45,11 +46,14 @@ export default {
             image: ""
         } ,
         cartId: '',
-        confirmation_message: ''
+        confirmation_message: '',
+        error_message: '',
+        isLoggedIn: false,
     }
     },
     mounted() {
-            this.getProduct();
+        this.getProduct();
+        this.checkLogin();
     },
     methods: {
         getProduct() {
@@ -64,11 +68,12 @@ export default {
                     this.message = error;
         })
       },
-      calcDiscountedPrice(product) {
-        var discountedPrice = product.price - ((product.discount / 100) * product.price);
-        return discountedPrice.toFixed(2);
+        calcDiscountedPrice(product) {
+            var discountedPrice = product.price - ((product.discount / 100) * product.price);
+            return discountedPrice.toFixed(2);
         },
         async addToCart(productId) {
+            
             await Api.get("/carts/getCart",{withCredentials:true}).then(response => {
                         
                         this.cart = response.data.cart;
@@ -78,15 +83,37 @@ export default {
                     })
                     .catch(error => {
                         this.confirmation_message = error.message;
-            })
-            Api.put(`/carts/${this.cartId}/${productId}`).then(response => {
+                    })
+            if (this.isLoggedIn) {
+                Api.put(`/carts/${this.cartId}/${productId}`).then(response => {
                 if (response.status === 200) {
-                    this.confirmation_message = "Product added to cart.";
+                    document.getElementById("error_message").style.display = "none";
+                    document.getElementById("confirmation_message").innerHTML = "Product added successfully";
+                    document.getElementById("confirmation_message").style.display = "block";
                 } else {
-                    this.confirmation_message = "Could not add product to cart.";
+
+                    document.getElementById("confirmation_message").style.display = "none";
+                    document.getElementById("error_message").innerHTML = 'Something went wrong. Could not add products to your cart';
+                    document.getElementById("error_message").style.display = "block";
                 }
             }).catch(error => {
                         this.confirmation_message = error.message;
+        })
+            } else if (!this.isLoggedIn) {
+                    document.getElementById("confirmation_message").style.display = "none";
+                    document.getElementById("error_message").innerHTML = 'Not logged in. Please login to add products to your cart';
+                    document.getElementById("error_message").style.display = "block";
+            }
+            
+        },
+        checkLogin() {
+
+            Api.get('/login-check').then(response => {
+                this.isLoggedIn = response.data.loggedIn
+                console.log(this.isLoggedIn)
+            }).catch(error => {
+                console.log('failed to authenticate')
+                this.error_message = 'Not logged in. Please login to be able to add products to you cart.'
             })
     }
   }

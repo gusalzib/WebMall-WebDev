@@ -114,19 +114,24 @@ const isAuthenticated = (req, res, next) => {
     }
 }
 app.get('/api/login-check', (req, res) => {
-    
-    if (req.session.isAuthenticated) {
+    try {
+        if (req.session.isAuthenticated) {
 
-       if (req.session.isAdmin) {
-            res.status(200).json({ loggedIn: true, isAdmin: true, session: req.session.isAuthenticated });
-       } else {
-            res.status(200).json({ loggedIn: true, isAdmin: false, session: req.session.isAuthenticated });
-       }
-      
-    } else {
-      res.status(401).json({ loggedIn: false });
+        if (req.session.isAdmin) {
+                res.status(200).json({ loggedIn: true, isAdmin: true, session: req.session.isAuthenticated });
+        } else {
+                res.status(200).json({ loggedIn: true, isAdmin: false, session: req.session.isAuthenticated });
+        }
+        
+        } else {
+        res.status(401).json({ loggedIn: false });
+        }
+    
+    } catch (error) {
+        res.status(400).json({loggedIn: false, message: 'Something went wrong. Authentication failed.'})
     }
     
+
 })
 
 app.get('/api/logout', (req, res) => {

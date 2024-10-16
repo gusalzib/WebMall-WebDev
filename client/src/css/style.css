@@ -209,9 +209,9 @@ main{
         padding: 10px 0;
         
     }
-    .top-link{
+    /* .top-link{
         margin-top: 5%;
-    }
+    } */
     #nav-mobile-view{
         width: 100%;
         display: none;
@@ -281,7 +281,7 @@ li {
 #product-discount {
     color: #fe0404;
     font-size: 1.3rem;
-    text-decoration: line-through;
+    
 }
 .discount-tag{
     position: absolute;
@@ -1024,10 +1024,7 @@ compressed nor stretched to fit the scree width.*/
     height: 60%;
 }
 
-#singleProduct-card #product-discount{
-    text-decoration: none;
-    color: #1e7117;
-}
+
 #singleProduct-card p{
     text-align: left;
     font-size: 1.2em;
