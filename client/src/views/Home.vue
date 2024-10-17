@@ -1,7 +1,7 @@
 <template>
   <div class="home-container">
     <div class="banner-container">
-      <img class="banner-image" src="/banner (3).jpeg" alt="banner image" />
+      <img class="banner-image"  src="/banner (3).jpeg" alt="banner image" />
       <div class="banner-overlay">
         <!-- <h3>Continue as a...</h3> -->
         <!-- <router-link class="nav-links-mobile-view top-link" to="/">Buyer</router-link>or -->
@@ -16,19 +16,19 @@
     <h2 id="top_deals">Why work with us?</h2>
     <div id="announcements-container">
       <div class="announcement">
-        <img src="/ad (9).jpeg" alt="Announcment" />
+        <img src="/Designer (3).png" alt="Announcment" />
         <h5>Global Reach</h5>
       </div>
       <div class="announcement">
-        <img src="/ad (1).jpeg" alt="Announcment" />
+        <img src="/Designer (1).png" alt="Announcment" />
         <h5>Best Quality Guarantee</h5>
       </div>
       <div class="announcement">
-        <img src="/ad (5).jpeg" alt="Announcment" />
+        <img src="/Designer.png" alt="Announcment" />
         <h5>Reliable Shipping</h5>
       </div>
       <div class="announcement">
-        <img src="/ad (7).jpeg" alt="Announcment" />
+        <img src="/Designer (2).png" alt="Announcment" />
         <h5>Convenient Refund Policy</h5>
       </div>
 
