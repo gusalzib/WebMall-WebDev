@@ -108,7 +108,6 @@
 <script>
 // @ is an alias to /src
 import { Api } from '@/Api'
-import { errorMessages } from 'vue/compiler-sfc';
 
 export default {
   name: 'inventoryManager',

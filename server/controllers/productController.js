@@ -270,7 +270,7 @@ exports.updateSpecificProduct = async (req, res) => {
       return;
     }
 // console.log(req.body);
-
+    const existingProductInfo =  await Product.findById(productId)
     var name = req.body.name;
     var price = req.body.price;
     var discount = req.body.discount;
@@ -279,7 +279,7 @@ exports.updateSpecificProduct = async (req, res) => {
     var size = req.body.size;
     var quantity = req.body.quantity;
     var description = req.body.description;
-    var image = req.file ? path.basename(req.file.path) : null;
+    var image = req.file ? path.basename(req.file.path) : existingProductInfo.image;//keeping the old image no new one is selected
 
     validateProduct(
       name,

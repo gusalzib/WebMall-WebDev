@@ -34,7 +34,7 @@
                         <input v-model="this.product.description" type="text" id="description"/>
                         </br>
                         <label>Product image: </label>
-                        <input  type="file" v-on:change="onFileSelected" id="image" required/>
+                        <input  type="file" v-on:change="onFileSelected" id="image"/>
 
                         <p type="text" id="product_image">../public/product_images/{{ product.image }}</p>
 
@@ -116,7 +116,14 @@ export default {
             formData.append('color', this.product.color);
             formData.append('quantity', Number(this.product.quantity));
             formData.append('description', this.product.description);
-            formData.append('image', this.selectedFile);
+
+            if (this.selectedFile) {
+                /*update the image only if a new one is selected */
+                formData.append('image', this.selectedFile);
+            } else {
+                formData.append('image', this.product.image);
+            }
+            
             var productId = this.$route.params.productID;
             try {
                 const res = await axios.put(`http://localhost:3000/api/products/editProduct/${productId}`, formData, {
@@ -138,10 +145,10 @@ export default {
                     }
                     document.getElementById("error_message").style.display = "none";
                     document.getElementById("edit-profile").reset();
-                    document.getElementById("confirmation_message").innerHTML = "Product added successfully!";
+                    document.getElementById("confirmation_message").innerHTML = "Product updated successfully!";
                     document.getElementById("confirmation_message").style.display = "block";
                 } else {
-                    document.getElementById("error_message").innerHTML = "Product could not be added, please try again!";
+                    document.getElementById("error_message").innerHTML = "Product could not be updated, please try again!";
                     document.getElementById("error_message").style.display = "block";
                 }
             } catch (error) {
