@@ -12,63 +12,67 @@
         The submit type will trigger the form to submit, and the submit.prevent will prevent the default
          submit behavior and execute myFunction as desired. 
          https://stackoverflow.com/questions/48028718/using-event-modifier-prevent-in-vue-to-submit-form-without-redirection#:~:text=Try%20%40submit.,and%20execute%20myFunction%20as%20desired.-->
+      <div class="products-page-banner">
+        
+          <div class="search-container">
+          <form @submit.prevent="searchProducts()">
+            <input type="text" placeholder="Search.." name="search" v-model="searchString" />
+            <button @click="searchProducts()"><i class="fa fa-search"></i></button>
+          </form>
+        </div>
+<!-- <img src="/productBanner (7).jpeg" alt=""> -->
+        <div class="product-filter">
+          <select
+            name="category-selection"
+            id="selection"
+            v-model="category"
+            form="category-form"
+            placeholder="Select category"
+          >
+            <option value="">Choose a category</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Homemade">Homemade</option>
+            <option value="Jewelry">Jewelry</option>
+          </select>
 
-      <div class="search-container">
-        <form @submit.prevent="searchProducts()">
-          <input type="text" placeholder="Search.." name="search" v-model="searchString" />
-          <button @click="searchProducts()"><i class="fa fa-search"></i></button>
-        </form>
+          <select
+            name="price-selection"
+            id="selection"
+            form="price-form"
+            placeholder="Sort after price"
+            v-model="price"
+          >
+            <option value="">Sort after price</option>
+            <option value="1">Lowest to highest</option>
+            <option value="-1">Highest to lowest</option>
+            <!-- <option value="sales">Sales</option> -->
+          </select>
+
+          <select
+            name="alphabetical-selection"
+            id="selection"
+            form="alphabetical-form"
+            placeholder="Sort by name"
+            v-model="name"
+          >
+            <option value="">Sort by name</option>
+            <option value="1">A - Z</option>
+            <option value="-1">Z - A</option>
+          </select>
+
+          <br />
+          <button class="submit-button" @click="getProducts()">
+            Reset Filter
+          </button>
+                  <button class="submit-button" @click="filterProducts()">
+            Apply Filter
+          </button>
+        </div>
+        
       </div>
-
-      <div class="product-filter">
-        <select
-          name="category-selection"
-          id="selection"
-          v-model="category"
-          form="category-form"
-          placeholder="Select category"
-        >
-          <option value="">Choose a category</option>
-          <option value="Clothes">Clothes</option>
-          <option value="Shoes">Shoes</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Homemade">Homemade</option>
-          <option value="Jewelry">Jewelry</option>
-        </select>
-
-        <select
-          name="price-selection"
-          id="selection"
-          form="price-form"
-          placeholder="Sort after price"
-          v-model="price"
-        >
-          <option value="">Sort after price</option>
-          <option value="1">Lowest to highest</option>
-          <option value="-1">Highest to lowest</option>
-          <!-- <option value="sales">Sales</option> -->
-        </select>
-
-        <select
-          name="alphabetical-selection"
-          id="selection"
-          form="alphabetical-form"
-          placeholder="Sort by name"
-          v-model="name"
-        >
-          <option value="">Sort by name</option>
-          <option value="1">A - Z</option>
-          <option value="-1">Z - A</option>
-        </select>
-
-        <br />
-        <button class="submit-button" @click="getProducts()">
-          Reset Filter
-        </button>
-                <button class="submit-button" @click="filterProducts()">
-          Apply Filter
-        </button>
-      </div>
+      
       <div class="cards-container">
         <li v-for="product in products" :key="product._id">
           <div id="product-card">

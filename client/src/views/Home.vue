@@ -5,8 +5,11 @@
       <div class="banner-overlay">
         <!-- <h3>Continue as a...</h3> -->
         <!-- <router-link class="nav-links-mobile-view top-link" to="/">Buyer</router-link>or -->
-        <router-link id="overlay-button" to="/">Continue as Seller</router-link>
-        <router-link id="overlay-button" to="/">Explore Stores</router-link>
+         <div class="banner-overlay-button-container">
+            <router-link id="overlay-button" to="/">Continue as Seller</router-link>
+            <router-link id="overlay-button" to="/">Explore Stores</router-link>
+         </div>
+
       </div>
     </div>
     <p id="error_message">This is an error message: {{ message }}</p>

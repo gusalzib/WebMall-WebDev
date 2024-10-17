@@ -24,7 +24,7 @@ body, html{
 .submit-button {
     color: black;
     border-radius: 10px;
-    padding: 5px;
+    padding: 10px 5px;
     margin: 10px auto;
     text-decoration: none;
     background-color: var(--pink-lavendar);
@@ -32,7 +32,13 @@ body, html{
     box-shadow: var(--heavy-shadow);
     width: 50%;
     font-weight: 600;
-
+    
+}
+#submit-button-link{
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    padding: 10px 5px;
 }
 
 .submit-button:hover {
@@ -227,7 +233,23 @@ main{
 
 
 /*===========================PRODUCTS PAGE===========================================*/
+.products-page-banner{
+    width: 100%;
+    height: auto;
+    background-color: transparent;
+    z-index: 0;
+    background: linear-gradient(0deg, rgba(241,250,238,1) 0%, rgba(213,201,223,0.7876400560224089) 71%);
+}
 
+.products-page-banner img{
+    width: 100%;
+    height: auto;
+    position: fixed;
+    left: 0;
+    top: 80px;
+    z-index: 0;
+    
+}
 
 li {
     list-style: none;
@@ -241,8 +263,11 @@ li {
     gap: 10px;
     padding: 20px;
     background-color: var(--columbia-blue-darker);
+    background-color: transparent;
     border-radius: 10px;
     box-shadow: var(--heavy-shadow);
+    position: relative;
+    z-index: 1;
 }
 
 #product-card {
@@ -255,7 +280,7 @@ li {
     border-radius: 10px;
     margin: 5px;
     cursor: pointer;
-
+    z-index: 1;
 
 }
 
@@ -344,6 +369,8 @@ compressed nor stretched to fit the scree width.*/
     background-color: var(--columbia-blue-darker);
     box-shadow: var(--heavy-shadow);
     padding: 20px;
+    z-index: 1;
+    position: relative;
 }
 
 #selection {
@@ -358,6 +385,8 @@ compressed nor stretched to fit the scree width.*/
     display: inline-block;
     margin: 3% auto;
     margin-top: 10%;
+    z-index: 1;
+    position: relative;
 }
 
 .search-container input[type="text"] {
@@ -975,11 +1004,12 @@ compressed nor stretched to fit the scree width.*/
 }
 .banner-overlay{
     position: absolute;
-    width: 50%;
+    width: 100%;
     border-radius: 10px;
-    background-color: rgba(0, 0, 0, 0.3);
-    height: auto;
+    background-color: rgba(0, 0, 0, 0.15);
+    height: 100%;
     margin: 0 auto;
+    margin-top: 100px;
     color: #112833;
     top: 50%;
     left: 50%;
@@ -987,6 +1017,11 @@ compressed nor stretched to fit the scree width.*/
     padding: 20px;
     display: flex;
     flex-direction: row;
+}
+.banner-overlay-button-container{
+    width: 70%;
+    height: auto;
+    margin:  auto;
 }
 #overlay-button{
         display: block;
@@ -997,7 +1032,7 @@ compressed nor stretched to fit the scree width.*/
             padding: 10px 20px;
             background-color: var(--pink-lavendar);
             border-radius: 8px;
-            margin: 0 auto;
+            margin: 20px auto ;
             box-shadow: rgba(0, 0, 0, 0.2) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
             width: 47%;
 }
@@ -1066,7 +1101,7 @@ compressed nor stretched to fit the scree width.*/
     }
     .banner-overlay{
         flex-direction: column;
-        width: 90%;
+        width: 100%;
         
     }
 }

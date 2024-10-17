@@ -69,6 +69,8 @@
           Apply Filter
         </button>
       </div>
+      <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+      <div id="error_message" class="error_message">{{ error_message }}</div>
       <div class="cards-container">
         <li v-for="product in products" :key="product._id">
           <div id="product-card">
@@ -90,8 +92,13 @@
                 <p>Category: {{ product.category }}</p>
                 <p>Quantity: {{ product.quantity }}</p>
                 <p>Valid discount: {{ product.discount }}%</p>
+                
             </div>
+            <button class="delete-button" v-on:click="deleteProduct(product._id)">Delete</button>
+            
+            <router-link id="submit-button-link" :to="`/editProduct/${product._id}`"><button class="submit-button" >Update</button></router-link>
           </div>
+          
         </li>
       </div>
     </b-container>
@@ -101,6 +108,7 @@
 <script>
 // @ is an alias to /src
 import { Api } from '@/Api'
+import { errorMessages } from 'vue/compiler-sfc';
 
 export default {
   name: 'inventoryManager',
@@ -113,7 +121,10 @@ export default {
       category: '',
       price: '',
       name: '',
-      searchString: ''
+      searchString: '',
+      deletedProduct: '',
+      confirmation_message: '',
+      error_message: '',
     }
   },
   mounted() {
@@ -161,7 +172,28 @@ export default {
         })
       }
       
-    }
+    },
+        deleteProduct(productId) {
+            Api.delete(`products/${productId}`).then(response => {
+                this.products = this.products.filter(product => product._id !== productId)
+                if (response.status === 200) {
+
+                        this.deletedProduct = response.data;
+                        document.getElementById("confirmation_message").innerHTML = "Product deleted successfully.";
+                  document.getElementById("confirmation_message").style.display = "block";
+                        
+                    } else {
+                        document.getElementById("error_message").innerHTML = "Could not delete product.";
+                        document.getElementById("error_message").style.display = "block";
+                        
+                    }
+                
+            }).catch(error => {
+              this.error_message = error.message;
+              document.getElementById("error_message").innerHTML = "Could not delete product.";
+              document.getElementById("error_message").style.display = "block";
+            })
+        },
   }
 }
 </script>
