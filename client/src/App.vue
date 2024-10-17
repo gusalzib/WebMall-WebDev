@@ -1,33 +1,45 @@
 <template>
   <div id="app">
 
-    <div id="nav">
+    <div class="nav">
       <div class="menu-icon"><img src="../public/menu-bar.png" @click="toggleMenu()"></div>
-      <router-link class="nav-links" to="/home">Home</router-link>
-      <router-link class="nav-links" to="/products">Products</router-link>
-      <router-link class="nav-links" to="/addProduct">Add product</router-link>
-      <!-- <router-link class="nav-links" to="/">About us</router-link>
-      <router-link class="nav-links" to="/">Stores</router-link> -->
-      <router-link class="nav-links" to="/buyers">Buyer</router-link>
-      <router-link class="nav-links" to="/orders">Order</router-link>
-      <router-link class="nav-links" to="/buyers/profile">profile</router-link>
-      <router-link class="nav-links" to="/login">Login</router-link>
-      <router-link class="nav-links" to="/signup">Sign up</router-link>
-      <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
+      <img id="logo" src="../public/logo2.png">
+      <div class="header-links">
+        <router-link class="nav-links" to="/">Home</router-link>
+        <router-link class="nav-links" to="/products">Products</router-link>
+        <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+        <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
+        <!-- <router-link class="nav-links" to="/">About us</router-link>
+        <router-link class="nav-links" to="/">Stores</router-link> -->
+        <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
+        <router-link class="nav-links" to="/orders" v-if="this.isAdmin">Order</router-link>
+        <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn">Profile</router-link>
+        <router-link class="nav-links" to="/login" v-if="!this.isLoggedIn">Login</router-link>
+        <router-link class="nav-links" to="/" @click="logout()"  v-if="this.isLoggedIn">Logout</router-link>
+        <router-link class="nav-links" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
+      </div>
+      
+        <router-link class="nav-links-cart" to="/carts">
+          <img id="cart-icon" src="../public/shopping-cart.png"> 
+          <i class="cart-icon-number"  :value="numberOfProducts" >&nbsp;</i>
+        </router-link>
+      
+
     </div>
-    <div id="nav-mobile-view" class="toggled">
-      <div class="menu-icon"><img src="../public/menu-bar.png" @click="toggleMenu()"></div>
-      <router-link class="nav-links-mobile-view top-link" to="/home">Home</router-link>
+    <div id="nav-mobile-view" class="toggled" >
+      <router-link class="nav-links-mobile-view top-link" to="/">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
-      <router-link class="nav-links-mobile-view" to="/addProduct">Add product</router-link>
+      <router-link class="nav-links-mobile-view" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+      <router-link class="nav-links-mobile-view" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
       <!-- <router-link class="nav-links-mobile-view" to="/">About us</router-link>
       <router-link class="nav-links-mobile-view" to="/">Stores</router-link> -->
-      <router-link class="nav-links-mobile-view" to="/buyers">Buyer</router-link>
-      <router-link class="nav-links-mobile-view" to="/orders">Order</router-link>
-      <router-link class="nav-links-mobile-view" to="/buyers/profile">profile</router-link>
-      <router-link class="nav-links-mobile-view" to="/login">Login</router-link>
-      <router-link class="nav-links-mobile-view" to="/signup">Sign up</router-link>
-      <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
+      <router-link class="nav-links-mobile-view" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
+      <router-link class="nav-links-mobile-view" to="/orders" v-if="this.isAdmin">Order</router-link>
+      <router-link class="nav-links-mobile-view" to="/buyers/profile" v-if="this.isLoggedIn">profile</router-link>
+      <router-link class="nav-links-mobile-view" to="/login" v-if="!this.isLoggedIn">Login</router-link>
+      <router-link class="nav-links-mobile-view" to="/" @click="logout()" v-if="this.isLoggedIn">Logout</router-link>
+      <router-link class="nav-links-mobile-view" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
+      <!-- <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link> -->
     </div>
 
     <main>
@@ -186,19 +198,100 @@
   </div>
 </template>
 <script>
+import { Api } from '@/Api'
+
 export default {
+  data() {
+    return {
+      isLoggedIn: false,
+      isAdmin: false,
+      cartProducts: [],
+      numberOfProducts: 0,
+      oldNumberOfProducts: 0
+    }
+  },
+  mounted() {
+    this.checkLogin();
+    this.checkCart();
+    this.myFunction();
+  },
+  
   methods: {
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
-      if (menu.style.display === 'none') {
+      if (menu.style.display === 'flex') {
           menu.classList.add('toggled');
-          menu.style.display = 'flex';
+        menu.style.display = 'none';
+        
         } else {
           menu.classList.remove('toggled');
-          menu.style.display = 'none';
+        menu.style.display = 'flex';
+        
         }
-    }
-  }
+    },
+    checkLogin() {
+      try {
+        Api.get('/login-check').then(response => {
+          this.isLoggedIn = response.data.loggedIn;
+          this.isAdmin = response.data.isAdmin;
+          console.log('Is authenticated: ', this.isLoggedIn)
+          console.log('Is admin: ', this.isAdmin)
+          this.myFunction();
+        })
+        
+      } catch (error) {
+        console.log(error.message)
+      }
+
+    },
+  
+    logout() {
+      try {
+        Api.get('/logout').then(response => {
+          this.isLoggedIn = response.data.loggedIn;
+          this.isAdmin = response.data.isAdmin;
+          this.numberOfProducts = 0;
+          console.log('Is authenticated: ', this.isLoggedIn)
+          clearInterval();
+          this.myFunction();
+        })
+      } catch (error) {
+        console.log(error.message)
+      }
+    },
+    checkCart (){
+      try{
+        if (this.isLoggedIn){
+       
+            this.cartProducts = [];
+            Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
+              this.cart = response.data.cart;
+              this.cartProducts = this.cart.products;
+
+              for (let i = 0; i <= this.cartProducts.length-1; i++){
+              this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
+              }
+              
+              this.numberOfProducts = this.numberOfProducts - this.oldNumberOfProducts;
+              this.oldNumberOfProducts = this.numberOfProducts;
+            })
+          }
+          
+       
+      }catch (error) {
+        console.log(error.message)
+      }
+    },
+    myFunction() {
+      
+        setInterval(() =>{ 
+          this.checkCart(); 
+        }, 500);
+    },
+
+  },
+
+  
 }
 
 </script>

@@ -3,7 +3,7 @@
 <div class="Cart"></div>
     <!-- <p class="cart-text">This is my text.</p> -->
     <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
-      <p class="error_message">  {{ message }}</p>
+      <p id="error_message">  {{ message }}</p>
 
 
 <div class="cart-card-container" v-if="cartProducts.length >  0">
@@ -12,41 +12,65 @@
             <img :src="`../public/product_images/${product.image}`" alt="Product Image" />
         </div>
         <div class="cart-text-card">
-            <p id="product-name"> {{ product.name }} </p>
-            <p id="product-price"> {{ product.price }} SEK</p>
-            <p id="product-discount">{{ product.discount }} SEK </p>
-            <!-- <p id="product-description"> {{ product.description }}</p> -->
+            <b id="product-name"> {{ product.name }} </b>
+            <div id="size-div">
+            <p id="cart-product-text-size"> Size: </p>
+            <p id="product- size"> {{ product.size }}</p>
+            </div>
+            <div id="color-div">
+            <p id="cart-product-text-color"> Color:  </p>
+            <p id="Product-color">{{ product.color }} </p>
+            </div>
+            <div id=price-div>
+            <p id="cart-product-text-price"> Old price: </p>
+            <p id="cart-product-price"> {{ product.price }} SEK</p>
+            </div>
+            <div id=discount-div>
+            <p id="cart-product-text-discount"> New price: </p>
+            <p id="cart-product-discount">{{ product.discount }} SEK </p>
+            </div>
+            
         </div>
         <div class="cart-counter"> 
-            <div class="cart-upper-part">
+            <div class="number-of-items">Number of items:<br>
+            </div>
+            <div class="cart-counter-buttons">
                 <button class="minus-button" @click="removeOneProductFromCart(product._id)" >-</button>
                 <div class="counter-square">{{ getProductQuantity(product._id ) }}</div>
                 <button class="plus-button" @click="putProductInCart(product._id)">+</button>
             </div>
             <div class="cart-lower-part">
-                <p class="number-of-items">items:</p>
-                <p class="total_sum">Total: {{ cart_total_sum }}  </p>
+                <p class="total_sum">Items total:<br> </p>
+                <p class="sum-calculation">{{ (getProductQuantity(product._id ) * product.price)  }} SEK </p>
             </div>
           
         </div>
     </div>
-    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
-    <div class="summary-box"> summary box 
-        <div class="inside-summary-box">
-            <div class="left-side">
-                <p id="top"> Summary of your cart:</p>
-                <p id="bottom"> number of products in cart: {{ numberOfProducts }}<br> total sum of products in cart: {{ cart_total_sum }} SEK
-                </p>
+    
+    
+    <div class="cart-summary-box">
+        <div class="left-side">
+             <p id="top-text"> Summary of your cart:</p>
+            <div class="cart-product-line-top">
+                <p id="cart-product-line-text"> Number of products in cart: </p>
+                <p id="cart-product-line-number"> {{ numberOfProducts }} items</p>
             </div>
-            <!-- <div class="middle">Im in the middle</div> -->
-            <div class="right-side">
-                <p id="top-text"> do you want to place an order <br>
-                    of the content in your cart?</p>
-                <button class="order-button"> place an order</button>
-            </div>
+            <div class="cart-product-line-bottom">
+                <p id="cart-sum-line-text">Total sum of products in cart:</p>
+                <p id="cart-sum-line-number"> {{ cart_total_sum }} SEK</p>
+            </div>   
         </div>
+        
+        <div class="right-side">
+            <p id="top-text-right-side"> Do you want to place an order <br>
+                of the content in your cart?</p>
+            <button class="order-button" @click="placeAnOrder()"> place an order</button>
+        </div>
+    
+        
+    
+    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
     </div>
-
 </div>
 <div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
 
@@ -67,7 +91,6 @@
             cartProducts: [],
             productID: [],
             products: [],
-            quantityList: [],
             productAndQuantity: [],
             cart_id: null,
             cart_total_sum : 0,
@@ -85,6 +108,11 @@
     methods: {
         
         getCartById() {
+            this.cartProducts = [];
+            this.productID = [];
+            this.products = [];
+            this.productAndQuantity = [];
+
                 Api.get("/carts/getCart",{withCredentials:true})
                     .then(response => {
                         
@@ -96,7 +124,6 @@
                         for (let i = 0; i <= this.cartProducts.length-1; i++){
                             this.productID[i] = this.cartProducts[i].product_id;
                             this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
-                            this.quantityList[i]=this.cartProducts[i].product_quantity;
                             
                             const newProduct = {
                                 cartProduct_id : this.cartProducts[i].product_id,
@@ -120,18 +147,26 @@
                     }
                 })
             }
-            
         },
         getProductQuantity(product_id ){
             const product = this.productAndQuantity.find(products => products.cartProduct_id === product_id)
+
             return product.product_quantity;
         },
     
         putProductInCart(product_id){
             Api.put(`/carts/${this.cart_id}/${product_id}`)
                 .then(response => {
+
+                    const product = this.productAndQuantity.find(product => product.cartProduct_id === product_id);
+                    if (product){
+                        product.product_quantity += 1;
+
+                        const productInProducts = this.products.find(product => product._id === product_id); 
+                        this.cart_total_sum += productInProducts.price;
+                        this.numberOfProducts += 1;
+                    }
                 
-                    this.getCartById();
                 })
                 .catch(error => {
                     this.message = error.message;
@@ -140,18 +175,54 @@
         removeOneProductFromCart(product_id){
             Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
                 .then(response => {
-                    this.getCartById();
+
+                    const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update product_quantity
+                    if(product && product.product_quantity > 0){
+                        product.product_quantity -= 1;
+
+                        const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
+                        if (productInProducts){
+                            this.cart_total_sum -= productInProducts.price;
+                        }
+                        
+                        if(product.product_quantity === 0){
+                            this.productAndQuantity = this.productAndQuantity.filter(product => product.cartProduct_id !== product_id); //remove product if 0
+                        }
+                    }
+            
+                    this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
+                        return total + product.product_quantity;}, 0);                  //recalulate all quantitys
+    
+                
                 })
                 .catch(error => {
                     this.message = error.message
                 })
         },
         removeAllProductsFromCart(){
+            console.log("in cart.vue cart =", this.cart_id);
             Api.put(`/carts/emptyCart/${this.cart_id}`)
                 .then(response => {
-                    this.message = response.data
+                    this.cartProducts = [];
+                    this.productID = [];
+                    this.products = [];
+                    this.productAndQuantity = [];
+
+                    this.message = "All products removed from the cart";
                 })
-            this.getCartById()
+            
+        },
+        placeAnOrder() {
+            var buyerId = this.cart.buyer_id;
+            //console.log(buyerId)
+            Api.post(`/orders/${buyerId}`).then(response => {
+                if (response.status === 200) {
+                    window.location.replace('/')
+                } else {
+                    document.getElementById('error_message').style.display = "block"
+                    document.getElementById('error_message').innerHTML = error.message
+                }
+            })
         }
 
       }

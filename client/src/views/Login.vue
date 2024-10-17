@@ -1,17 +1,23 @@
 <template>
 
   <div class="login-container">
+    <img id="avatar-img" src="/avatar.jpeg" alt="Login avatar">
     <form id="login-form" class="login-form"  method="POST">
         <label>Email: </label>
         <input v-model="buyer.email" type="email" id="email"/>
         <br>
         <label>Password:</label>
         <input v-model="buyer.password" type="password" id="password"/>
+        <strong>Show Password</strong>
+        <input type="checkbox" v-on:click="toggle()">
+        
         <button id="update-button" class="submit-button signup-submit-button" v-on:click="login()" type="button">Login</button>
     </form>
     <div class="login-info-message">Don't have an account? <br> <router-link class="signup-link" to="/signup">Sign up here.</router-link></div>
   </div>
   <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+    <div id="error_message" class="error_message">{{ error_message }}</div>
+
 </template>
 
 <script>
@@ -35,7 +41,8 @@ export default {
               city: '',
               password: ''
         },
-        confirmation_message : ""
+        confirmation_message : "",
+        error_message: ''
     }
   },
   methods: {
@@ -44,7 +51,8 @@ export default {
             var response = await Api.post('/login', this.buyer, {withCredentials:true});
               if (response.status === 200) {
                   // response.redirect('/signupConfirmation')
-                    document.getElementById("login-form").reset();
+                document.getElementById("login-form").reset();
+                    document.getElementById("error_message").style.display = "none";
                     document.getElementById("confirmation_message").style.display = "block";
 
                     this.confirmation_message = response.data;
@@ -53,20 +61,36 @@ export default {
                       this.triggerConfetti();
                     }, 1000);
                     setTimeout(()=>{  
-                       window.location.replace( "/home");
+                       window.location.replace( "/");
                      }, 3000);     
-              } else {
-                this.confirmation_message = "Login failed. Please try again!";
-                
-              }
+            } 
+              
           } catch (error) {
-            if (error.response?.status === 401){
-              this.confirmation_message = "Login failed. Please try again!";
-              document.getElementById("confirmation_message").style.display = "block";
-            }
+            if (error.response?.status === 401) {
+              
+              this.error_message = "Wrong password. Please try again!";
+              document.getElementById("error_message").style.display = "block";
+
+            } else if (error.response?.status === 404) {
+              
+                this.error_message = "Wrong email. Please try again!";
+                document.getElementById("error_message").style.display = "block";
+              }
               this.message = error.message;
         }
-      }, 
+    }, 
+    toggle() {
+          
+            let temp = document.getElementById("password");
+             
+            if (temp.type === "password") {
+                temp.type = "text";
+            }
+            else {
+                temp.type = "password";
+            }
+        
+      },
       triggerConfetti() {
         const defaults = {
             spread: 360,

@@ -53,6 +53,7 @@ exports.getAllCarts = async (req, res) => {
 exports.getCartById = async (req, res) => {
     
     const buyerId = req.session.buyer_id;
+    console.log("buyer id from controller = "+buyerId)
     try{
         if(!buyerId){
             return res.status(400).json({"message" : "User not logged in or email not in session."});
@@ -159,20 +160,21 @@ exports.removeProduct = async (req, res) => {
 }
 
 exports.emptyCart = async (req, res) => {
+    console.log("I got here emptyCart");
     try {
         const cartId = await req.params.cart_id;
         const cart = await Cart.findById(cartId);
-    
+        console.log ("inside empty cart. cart = " , cart);
+        if(!cart) {
+            res.status(404).json({"message": "Cart not found"});
+        }
         if (cart.products.length > 0){
             console.log("inside if");
             const updatedCart = await Cart.findOneAndUpdate(
                 {_id: cartId},
-                {$set: {products : [] }},
+                {$set: {products : [], total_sum : 0 }},
                 {new:true}
                 )  
-            updatedCart = await Cart.findById(cartId);
-            updatedCart.total_sum = 0;
-            await updatedCart.save();
             res.status(200).json(updatedCart);  
             
         }else{

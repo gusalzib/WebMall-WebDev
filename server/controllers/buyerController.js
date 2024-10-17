@@ -12,11 +12,15 @@ const confetti = require('canvas-confetti');
 exports.createbuyer = async (req, res) => {
     try {
         /* Before creating buyer we need to check whether the buyer already exists */
-        const { email } = req.body.email;
+        const { email } = req.body;
 
         const buyer = await Buyer.findOne({ email });
         if (buyer) {
-            return res.redirect('/login');
+            res.status(400).json({ message: "Email already exists." });
+            return;
+        } else if(!emailValidator.isEmail(email)){
+            res.status(400).json({ message: "invalid email" });
+            return;
         }
 
 
@@ -35,7 +39,7 @@ exports.createbuyer = async (req, res) => {
         
         if (!buyerFname || !buyerMinit || !buyerLname || !buyerPhoneNumber || !buyerEmail || !buyerStreet
             || !buyerZipcode || !buyerCity || !buyerPassword) {
-                res.status(400).send("Missing buyer information.");
+                res.status(422).send("Missing buyer information.");//422 Unprocessable content
                 return;
         }    
 
@@ -53,7 +57,7 @@ exports.createbuyer = async (req, res) => {
         console.log(newBuyer._id)
         var buyerId = newBuyer._id;
         if (!buyerId) {
-            res.status(400).json({ "Message": "Could not find buyer ID" });
+            res.status(400).json({ "Message": "failed" });
             return; 
         }
         
@@ -84,14 +88,10 @@ exports.createbuyer = async (req, res) => {
 
         if (error.name === 'ValidatorError') {
             //catches the invalid email error
-            res.status(400).json({ error: error.errors });
+            res.status(400).json({ "message": "invalid email" });
             return;
-        } else if (error._message === 'buyers validation failed') {
-            // catches the invalid password error
-            res.status(400).json({ error: error.errors });
-            return;
-        }
-        res.status(500).json({ "Message": "Buyer could not be registered" });
+        } 
+        res.status(400).json({ "Message": "Buyer could not be registered" });
     }
 
 };
@@ -192,7 +192,7 @@ exports.getAllBuyers = async (req, res) => {
         console.log(buyers);// print the objects in the console to debug
         res.status(200).json(buyers);
     } catch (error) {
-        res.status(500).json({ "Error message": "Could not fetch buyers", error });
+        res.status(400).json({ "Error message": "Could not fetch buyers", error });
     }
 };
 
@@ -209,7 +209,7 @@ exports.getSpecificBuyer = async (req, res) => {
         res.status(200).json(buyer);
 
     } catch (error) {
-        res.status(500).json({ "Error message": "Could not fetch buyers" });
+        res.status(400).json({ "Error message": "Could not fetch buyers" });
     }
 };
 
@@ -237,7 +237,7 @@ exports.updateSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.session.buyer_id;
         if (!buyerId) {
-            res.status(400).json({ "Message": "buyer id is required!" })
+            res.status(400).json({ message: "buyer id is required!" })
         }
         const buyer = await Buyer.findByIdAndUpdate(buyerId,
             {
@@ -254,7 +254,7 @@ exports.updateSpecificBuyer = async (req, res) => {
         );
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(400).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ message: "Buyer not found!" });
     }
 };
 
@@ -262,7 +262,7 @@ exports.patchSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;
         if (!buyerId) {
-            res.status(404).json({ "Message": "buyer id does not exist!" })
+            res.status(404).json({ message: "buyer id does not exist!" });
         }
         const buyer = await Buyer.findByIdAndUpdate(buyerId,
             {
@@ -275,7 +275,7 @@ exports.patchSpecificBuyer = async (req, res) => {
         );
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(500).json({ "Message": "Buyer not found!" })
+        res.status(400).json({ message: "Buyer not found!" });
     }
 };
 

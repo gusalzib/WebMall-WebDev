@@ -10,9 +10,13 @@ import SignupConfirmation from './views/confirmationViews/SignupConfirmation.vue
 import Login from './views/Login.vue';
 import AddProduct from './views/AddProduct.vue';
 import Orders from './views/Orders.vue';
+import SingleProduct from './views/SingleProduct.vue';
+import InventoryManager from './views/InventoryManager.vue';
+import EditProduct from './views/EditProduct.vue';
+import OrderDetails from './views/OrderDetails.vue';
 
 const routes = [
-  { path: '/home', name: 'home', component: Home },
+  { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
   { path: '/products', name: 'products', component: Products },
   { path: '/buyers', name: 'buyers', component: Buyers },
   { path: '/buyers/profile', name: 'buyer', component: SingleBuyer},
@@ -23,6 +27,10 @@ const routes = [
   { path: '/login', name: 'login', component: Login },
   { path: '/addProduct', name: 'addProduct', component: AddProduct },
   { path: '/orders', name: 'orders', component: Orders },
+  { path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct },
+  { path: '/inventoryManager', name: 'inventoryManager', component: InventoryManager },
+  { path: '/editProduct/:productID', name: 'editProduct', component: EditProduct },
+  {path: '/orders/orderDetails/:order_id', name: 'orderDetails', component: OrderDetails}
   
   
 ]
