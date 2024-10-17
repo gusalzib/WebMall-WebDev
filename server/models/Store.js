@@ -12,19 +12,20 @@ var storeSchema = new Schema({
         required:[true, "Store must have a location!"]
     },
     org_number: {
-        type: String,
+        type: Number,
         required:[true, 'Please specify your organisation number']
     },
     description: {
     type: String },
-    banner_img: {
-    type: String },
-    logo_img: {
-    type: String },
     products: {
     type: String },
     sellers: {
-    type: String}
+    type: String},
+    // banner_img: {
+    //     type: String },
+    logo_img: {
+        type: String }
+
 });
 
 module.exports = mongoose.model("stores", storeSchema);

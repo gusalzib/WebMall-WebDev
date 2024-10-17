@@ -779,7 +779,7 @@ compressed nor stretched to fit the scree width.*/
 
     flex-direction: column;
     flex: 2;
-    margin: 10px, 10px;
+    margin: 10px 10px;
     float: right;
     display: flex;
     align-items: center;
@@ -824,7 +824,7 @@ compressed nor stretched to fit the scree width.*/
 
 .counter-square{
     font-size: 25px;
-    padding: 10px, 10px;
+    padding: 10px 10px;
     
     
     text-decoration: none;
@@ -1173,4 +1173,52 @@ compressed nor stretched to fit the scree width.*/
 .my-5{
     margin-bottom: 0;
     border: 2px var(--slate-gray) solid;
+}
+
+
+
+
+/*==========================ADD STORES===================================*/
+
+.add-store-container {
+    border: 2px var(--slate-gray) solid;
+    border-color: #a7a7a7;
+    margin: 6% auto 20px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    background-color: var(--columbia-blue-darker);
+}
+
+#addStore label {
+    text-align: left;
+    font-weight: 600;
+}
+
+#addStore {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.addStore-form-group {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.add-store-button {
+    color: #000000;
+    background-color: #915423;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    displat: inline-black;
+}
+.add-store-button:hover {
+    background-color: #298023;
 }
