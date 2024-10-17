@@ -53,6 +53,7 @@ exports.getAllCarts = async (req, res) => {
 exports.getCartById = async (req, res) => {
     
     const buyerId = req.session.buyer_id;
+    console.log("buyer id from controller = "+buyerId)
     try{
         if(!buyerId){
             return res.status(400).json({"message" : "User not logged in or email not in session."});

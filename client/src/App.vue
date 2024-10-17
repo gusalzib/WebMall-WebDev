@@ -18,8 +18,13 @@
         <router-link class="nav-links" to="/" @click="logout()"  v-if="this.isLoggedIn">Logout</router-link>
         <router-link class="nav-links" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
       </div>
+      
+        <router-link class="nav-links-cart" to="/carts">
+          <img id="cart-icon" src="../public/shopping-cart.png"> 
+          <i class="cart-icon-number"  :value="numberOfProducts" >&nbsp;</i>
+        </router-link>
+      
 
-      <router-link class="nav-links-cart" to="/carts"><a href="/cart" > <img id="cart-icon" src="../public/shopping-cart.png"> </a></router-link>
     </div>
     <div id="nav-mobile-view" class="toggled" >
       <router-link class="nav-links-mobile-view top-link" to="/">Home</router-link>
@@ -199,12 +204,18 @@ export default {
   data() {
     return {
       isLoggedIn: false,
-      isAdmin: false
+      isAdmin: false,
+      cartProducts: [],
+      numberOfProducts: 0,
+      oldNumberOfProducts: 0
     }
   },
   mounted() {
     this.checkLogin();
+    this.checkCart();
+    this.myFunction();
   },
+  
   methods: {
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
@@ -225,23 +236,59 @@ export default {
           this.isAdmin = response.data.isAdmin;
           console.log('Is authenticated: ', this.isLoggedIn)
           console.log('Is admin: ', this.isAdmin)
+          this.myFunction();
         })
+        
       } catch (error) {
         console.log(error.message)
       }
 
     },
+  
     logout() {
       try {
         Api.get('/logout').then(response => {
           this.isLoggedIn = response.data.loggedIn;
           this.isAdmin = response.data.isAdmin;
+          this.numberOfProducts = 0;
           console.log('Is authenticated: ', this.isLoggedIn)
+          clearInterval();
+          this.myFunction();
         })
       } catch (error) {
         console.log(error.message)
       }
-  }
+    },
+    checkCart (){
+      try{
+        if (this.isLoggedIn){
+       
+            this.cartProducts = [];
+            Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
+              this.cart = response.data.cart;
+              this.cartProducts = this.cart.products;
+
+              for (let i = 0; i <= this.cartProducts.length-1; i++){
+              this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
+              }
+              
+              this.numberOfProducts = this.numberOfProducts - this.oldNumberOfProducts;
+              this.oldNumberOfProducts = this.numberOfProducts;
+            })
+          }
+          
+       
+      }catch (error) {
+        console.log(error.message)
+      }
+    },
+    myFunction() {
+      
+        setInterval(() =>{ 
+          this.checkCart(); 
+        }, 500);
+    },
+
   },
 
   
