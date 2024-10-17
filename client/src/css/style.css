@@ -381,7 +381,7 @@ compressed nor stretched to fit the scree width.*/
 
 }
 
-.search-container {
+.search-container,.order-search-container {
     display: inline-block;
     margin: 3% auto;
     margin-top: 10%;
@@ -389,14 +389,14 @@ compressed nor stretched to fit the scree width.*/
     position: relative;
 }
 
-.search-container input[type="text"] {
+.search-container input[type="text"],.order-search-container input[type="text"] {
     padding: 5px;
     border-radius: 10px;
     box-shadow: var(--light-shadow);
 
 }
 
-.search-container button {
+.search-container button, .order-search-container button {
 
     padding: 6px 10px;
     margin-top: 8px;
@@ -1140,7 +1140,7 @@ compressed nor stretched to fit the scree width.*/
     margin: 10px auto;
 }
 /*==========================SINGLE PRODUCT PAGE======================*/
-.singleProduct-container{
+.singleProduct-container, .singleOrder-container{
     width: 50%;
     background-color: var(--columbia-blue-darker);
     margin: 10% auto;
@@ -1157,18 +1157,21 @@ compressed nor stretched to fit the scree width.*/
 }
 
 
-#singleProduct-card p{
+#singleProduct-card p, .singleOrder-container p{
     text-align: left;
     font-size: 1.2em;
 }
 
 @media only screen and (max-width: 900px){
-    .singleProduct-container {
+    .singleProduct-container, .singleOrder-container {
         width: 60%;
         margin: 10% auto;
 
     }
 }
+/*==========================SINGLE ORDER PAGE===================================*/
+
+
 /*==========================FOOTER===================================*/
 .my-5{
     margin-bottom: 0;

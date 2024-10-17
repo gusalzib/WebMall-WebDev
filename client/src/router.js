@@ -13,6 +13,7 @@ import Orders from './views/Orders.vue';
 import SingleProduct from './views/SingleProduct.vue';
 import InventoryManager from './views/InventoryManager.vue';
 import EditProduct from './views/EditProduct.vue';
+import OrderDetails from './views/OrderDetails.vue';
 
 const routes = [
   { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
@@ -28,7 +29,8 @@ const routes = [
   { path: '/orders', name: 'orders', component: Orders },
   { path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct },
   { path: '/inventoryManager', name: 'inventoryManager', component: InventoryManager },
-  {path: '/editProduct/:productID', name: 'editProduct', component: EditProduct}
+  { path: '/editProduct/:productID', name: 'editProduct', component: EditProduct },
+  {path: '/orders/orderDetails/:order_id', name: 'orderDetails', component: OrderDetails}
   
   
 ]

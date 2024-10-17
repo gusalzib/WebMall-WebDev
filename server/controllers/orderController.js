@@ -5,6 +5,7 @@ const Order = require("../models/Order.js");
 var Buyer = require("../models/Buyer.js");
 var Store = require("../models/Store.js");
 var Cart = require("../models/Cart.js");
+const Fuse = require("fuse.js");
 
 var storeId = "670834dc9e86638810b79f10";
 var order_counter = 1;
@@ -94,6 +95,55 @@ exports.createOrder = async (req, res) => {
     }
 
 };
+
+exports.searchOrders = async (req, res) => {
+    var searchString = req.params.searchString;
+    var searchedOrders = await Order.find();
+    var orders = [];
+
+    try {
+      // Map to convert ObjectId fields to strings
+      searchedOrders = searchedOrders.map((order) => ({
+        ...order,
+        _id: order._id.toString(),
+        buyer_id: order.buyer_id.toString(),
+          store_id: order.store_id.toString(),
+        zipcode: order.zipcode.toString(),
+        payment_id: order.payment_id ? order.payment_id.toString() : null, // If it exists
+      }));
+        
+      const options = {
+        includeScore: true,
+        keys: [
+          "_id",
+          "buyer_id",
+          "store_id",
+          "street",
+          "city",
+          "zipcode",
+          "status",
+          "payment_id",
+        ],
+        minMatchCharLength: 3,
+        shouldSort: true,
+        isCaseSensitive: false,
+        threshold: 0.3,
+      };
+      const newFuse = new Fuse(searchedOrders, options);
+      searchedOrders = newFuse.search(searchString);
+
+      /* We get an array back from the Fuse search. I needed to loop through that array
+         to extract the products agin */
+      for (let i = 0; i < searchedOrders.length; i++) {
+        orders[i] = searchedOrders[i].item;
+      }
+
+      res.status(200).json(orders);
+    } catch (error) {
+      console.log(error.message);
+      res.status(400).json({ message: "No results!" });
+    }
+}
 
 exports.getAllOrders = async (req, res) => {
     try {
