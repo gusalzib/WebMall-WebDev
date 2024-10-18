@@ -35,9 +35,9 @@
             <div class="number-of-items">Number of items:<br>
             </div>
             <div class="cart-counter-buttons">
-                <button class="minus-button" @click="removeOneProductFromCart(product._id)" >-</button>
+                <button class="minus-button" v-on:click="removeOneProductFromCart(product._id)" >-</button>
                 <div class="counter-square">{{ getProductQuantity(product._id ) }}</div>
-                <button class="plus-button" @click="putProductInCart(product._id)">+</button>
+                <button class="plus-button" v-on:click="putProductInCart(product._id)">+</button>
             </div>
             <div class="cart-lower-part">
                 <p class="total_sum">Items total:<br> </p>
@@ -137,9 +137,9 @@
                         this.message = error.message;
             })
         },
-        getProductsInfo() {
+        async getProductsInfo() {
             for (let i = 0; i<= this.cartProducts.length-1; i++){
-                Api.get(`/products/${this.productID[i]}`).then(response => {
+                await Api.get(`/products/${this.productID[i]}`).then(response => {
                     if (response.status === 200) {
                         this.products[i] = response.data;
                     } else {

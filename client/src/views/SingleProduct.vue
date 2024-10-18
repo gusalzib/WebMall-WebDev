@@ -8,7 +8,7 @@
                 <!-- {{ product }} -->
                 <h3 id="product-name">{{ product.name }}</h3>
                 <p id="product-discount" v-if="product.discount > 0"><strong>New price: </strong> {{ calcDiscountedPrice(product) }} SEK</p>
-                <p id="product-price"><strong>Original price: </strong><s> {{ product.price }}</s></p>
+                <p id="product-price"><strong>Price: </strong> {{ product.price }}</p>
                 <p id="product-size"><strong>Size:</strong> {{ product.size }}</p>
                 <p id="product-color"><strong>Color/s:</strong> {{ product.color }}</p>
                 <p id="product-category"><strong>Category:</strong> {{ product.category }}</p>

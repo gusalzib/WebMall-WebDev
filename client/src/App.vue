@@ -6,11 +6,30 @@
       <img id="logo" src="../public/logo2.png">
       <div class="header-links">
         <router-link class="nav-links" to="/">Home</router-link>
-        <router-link class="nav-links" to="/products">Products</router-link>
+
+        <div class="dropdown">
+          <button class="dropbtn">Products</button>
+          <div class="dropdown-content">
+            <router-link class="nav-links" to="/products">Products</router-link>
+            <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+            <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
+          </div>
+        </div>
+
+        <!-- <router-link class="nav-links" to="/products">Products</router-link>
         <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
-        <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
-        <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
-        <router-link class="nav-links" to="/stores">Stores</router-link>
+        <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link> -->
+
+        <div class="dropdown">
+          <button class="dropbtn">Stores</button>
+          <div class="dropdown-content">
+            <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
+            <router-link class="nav-links" to="/stores">Stores</router-link>
+          </div>
+        </div>
+
+        <!-- <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
+        <router-link class="nav-links" to="/stores">Stores</router-link> -->
         <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
         <router-link class="nav-links" to="/orders" v-if="this.isAdmin">Order</router-link>
         <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn">Profile</router-link>
