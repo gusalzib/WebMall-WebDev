@@ -801,6 +801,7 @@ compressed nor stretched to fit the scree width.*/
     background-color: var(--columbia-blue-darker);
     border-radius: 10px;
     box-shadow: var(--heavy-shadow);
+    
 }
 
 .cart-card {
@@ -816,6 +817,7 @@ compressed nor stretched to fit the scree width.*/
     border-radius: 10px;
     background-color: #ffffff;
     box-shadow: var(--heavy-shadow);
+    
 
 }
 
@@ -825,12 +827,14 @@ compressed nor stretched to fit the scree width.*/
     max-width: 400px;
     gap: 10px;
     border-radius: 10px;
+    
 }
 
 .cart-picture-card img {
     width: 100%;
     height: auto;
     border-radius: 10px;
+
 }
 
 .cart-text-card {
@@ -841,22 +845,26 @@ compressed nor stretched to fit the scree width.*/
     float: right;
     display: flex;
     align-items: center;
+    
 }
 #size-div, #color-div ,
  #price-div, #discount-div {
     display: flex;
     flex-direction: row;
     gap: 5px;
+   
 }
 #cart-product-price {
     color: red;
     font-size: 1.0rem;
+    
 }
 
 #cart-product-discount {
     color: #33AD15;
     font-size: 1.3rem;
     text-decoration: line-through;
+
 }
 .cart-counter {
     gap: 10px;
@@ -866,6 +874,7 @@ compressed nor stretched to fit the scree width.*/
     flex-direction: column;
     text-decoration: none;
     color: black;
+   
 }
 .number-of-items{
     padding: 10px;
@@ -883,6 +892,8 @@ compressed nor stretched to fit the scree width.*/
 .counter-square{
     font-size: 25px;
     padding: 10px 10px;
+    
+    top: 50%;
     
     
     text-decoration: none;
@@ -926,6 +937,7 @@ compressed nor stretched to fit the scree width.*/
 .sum-calculation{
     font-size: 25px;
 }
+
 /* ******************************************************** */
 
 .cart-summary-box {
@@ -943,6 +955,7 @@ compressed nor stretched to fit the scree width.*/
     background-color: #ffffff;
     position: relative;
     box-shadow: var(--heavy-shadow);
+    border: 3px green solid;
 }
 /* ----------------cart-summary-box------------------- */
 .left_side{
@@ -989,10 +1002,11 @@ compressed nor stretched to fit the scree width.*/
 }
 
 
+
 /* ------------------------------------ */
 .garbage-bin{
     position: absolute;
-    right: -20%;
+    right: -10%;
     top: 50%;
     transform: translateY(-50%);
     width: 40px;
@@ -1001,6 +1015,23 @@ compressed nor stretched to fit the scree width.*/
 }
 .garbage-bin:hover{
     transform: scale(1.1) translateY(-50%);
+}
+@media only screen and (max-width: 1000px){
+    .cart-card{
+        flex-direction: column;
+    }
+    .cart-summary-box{
+        flex-direction: column;
+    }
+    .garbage-bin{
+        position: static;
+        margin: 15px auto;
+        display: block;
+        transform: none;
+        width: 40px;
+        height: 55px;
+    }
+
 }
 
 
@@ -1285,7 +1316,7 @@ compressed nor stretched to fit the scree width.*/
     padding: 10px 20px;
     text-decoration: none;
     border-radius: 5px;
-    displat: inline-black;
+    display: inline-black;
 }
 .add-store-button:hover {
     background-color: #298023;
