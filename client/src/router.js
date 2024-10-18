@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from './views/Home.vue'
-import Products from './views/Products.vue'
-import Carts from './views/Carts.vue'
+import Home from './views/Home.vue';
+import Products from './views/Products.vue';
+import Carts from './views/Carts.vue';
 import Buyers from './views/Buyers.vue';
 import SingleBuyer from './views/SingleBuyer.vue';
 import Signup from './views/Signup.vue';
@@ -11,13 +11,10 @@ import Login from './views/Login.vue';
 import AddProduct from './views/AddProduct.vue';
 import Orders from './views/Orders.vue';
 import SingleProduct from './views/SingleProduct.vue';
-<<<<<<< Updated upstream
 import InventoryManager from './views/InventoryManager.vue';
 import EditProduct from './views/EditProduct.vue';
-=======
 import Stores from './views/Stores.vue';
-import AddNewStore from './views/AddNewStore.vue'
->>>>>>> Stashed changes
+import AddNewStore from './views/AddNewStore.vue';
 
 const routes = [
   { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
@@ -30,20 +27,12 @@ const routes = [
   { path: '/login', name: 'login', component: Login },
   { path: '/addProduct', name: 'addProduct', component: AddProduct },
   { path: '/orders', name: 'orders', component: Orders },
-<<<<<<< Updated upstream
   { path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct },
   { path: '/inventoryManager', name: 'inventoryManager', component: InventoryManager },
-  {path: '/editProduct/:productID', name: 'editProduct', component: EditProduct}
-  
-  
-=======
+  {path: '/editProduct/:productID', name: 'editProduct', component: EditProduct},
   {path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct},
   { path: '/stores', name: 'stores', component: Stores},
   { path: '/add-new-store', name: 'add-new-store', component: AddNewStore},
-
-
-
->>>>>>> Stashed changes
 ]
 
 const router = createRouter({

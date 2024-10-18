@@ -8,20 +8,15 @@
         <router-link class="nav-links" to="/">Home</router-link>
         <router-link class="nav-links" to="/products">Products</router-link>
         <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
-<<<<<<< Updated upstream
         <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
-        <!-- <router-link class="nav-links" to="/">About us</router-link>
-        <router-link class="nav-links" to="/">Stores</router-link> -->
-=======
->>>>>>> Stashed changes
+        <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
+        <router-link class="nav-links" to="/stores">Stores</router-link>
         <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
         <router-link class="nav-links" to="/orders" v-if="this.isAdmin">Order</router-link>
         <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn">Profile</router-link>
         <router-link class="nav-links" to="/login" v-if="!this.isLoggedIn">Login</router-link>
         <router-link class="nav-links" to="/" @click="logout()"  v-if="this.isLoggedIn">Logout</router-link>
         <router-link class="nav-links" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
-
-        <router-link class="nav-links" to="/stores">Stores</router-link>
 
       </div>
 
@@ -31,13 +26,9 @@
       <router-link class="nav-links-mobile-view top-link" to="/">Home</router-link>
       <router-link class="nav-links-mobile-view" to="/products">Products</router-link>
       <router-link class="nav-links-mobile-view" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
-<<<<<<< Updated upstream
       <router-link class="nav-links-mobile-view" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
-      <!-- <router-link class="nav-links-mobile-view" to="/">About us</router-link>
-      <router-link class="nav-links-mobile-view" to="/">Stores</router-link> -->
-=======
+      <router-link class="nav-links-mobile-view" to="/add-new-store" v-if="this.isAdmin">Add store</router-link>
       <router-link class="nav-links-mobile-view" to="/stores">Stores</router-link>
->>>>>>> Stashed changes
       <router-link class="nav-links-mobile-view" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
       <router-link class="nav-links-mobile-view" to="/orders" v-if="this.isAdmin">Order</router-link>
       <router-link class="nav-links-mobile-view" to="/buyers/profile" v-if="this.isLoggedIn">profile</router-link>
