@@ -837,7 +837,7 @@ compressed nor stretched to fit the scree width.*/
 
     flex-direction: column;
     flex: 2;
-    margin: 10px, 10px;
+    margin: 10px 10px;
     float: right;
     display: flex;
     align-items: center;
@@ -882,7 +882,7 @@ compressed nor stretched to fit the scree width.*/
 
 .counter-square{
     font-size: 25px;
-    padding: 10px, 10px;
+    padding: 10px 10px;
     
     
     text-decoration: none;
@@ -1241,4 +1241,207 @@ compressed nor stretched to fit the scree width.*/
 .my-5{
     margin-bottom: 0;
     border: 2px var(--slate-gray) solid;
+}
+
+
+
+
+/*==========================ADD STORES===================================*/
+
+.add-store-container {
+    border: 2px var(--slate-gray) solid;
+    border-color: #a7a7a7;
+    margin: 10% auto 20px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    background-color: var(--columbia-blue-darker);
+}
+
+#addStore label {
+    text-align: left;
+    font-weight: 600;
+}
+
+#addStore {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.addStore-form-group {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.add-store-button {
+    color: #000000;
+    background-color: #915423;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    displat: inline-black;
+}
+.add-store-button:hover {
+    background-color: #298023;
+}
+
+
+/*==========================STORES===================================*/
+
+
+.store-page-banner {
+    width: 100%;
+    height: auto;
+    background-color: transparent;
+    z-index: 0;
+    background: linear-gradient(0deg, rgba(241,250,238,1) 0%, rgba(213,201,223,0.7876400560224089) 71%);
+}
+
+.store-page-banner img {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    left: 0;
+    top: 80px;
+    z-index: 0;
+}
+
+li {
+    list-style: none;
+}
+
+.store-cards-container {
+    width: 100%;
+    height: 10%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 20px;
+    background-color: var(--columbia-blue-darker);
+    background-color: transparent;
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
+    position: relative;
+    z-index: 1;
+    border: 1px red  ;
+}
+
+#store-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 10%;
+    /*box-shadow: 0 7px 30px rgba(0, 0, 0, 0.85);*/
+    overflow: hidden;
+    /*display: inline-block;*/
+    border: 2px var(--slate-gray) solid transparent;
+    /*background-color: rgba(0, 0, 0, 0);*/
+    margin: 10px 20px 100px 20px;
+    cursor: pointer;
+    /*z-index: 100;*/
+}
+
+#store-photo-card {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    box-shadow: 0 7px 30px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    display: inline-block;
+    border: 2px var(--slate-gray) solid transparent;
+    background-color: whitesmoke;
+    margin: 30px 20px 0px 20px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+#store-name {
+    margin-top: 30px;
+    font-size: 40px;
+    font-weight: 900;
+    font-family: 'Charm', cursive;
+    color: black;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+    text-transform: uppercase;
+}
+
+#store-image {
+    width: 100%;
+    height: 100%;
+    /*height: 250px;*/
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+#store-image:hover{
+    transform: scale(1.05);
+}
+
+
+
+/*this adjusts the grid layout according to screen size so that the cards are neither
+compressed nor stretched to fit the scree width.*/
+@media only screen  and (min-width: 350px) and (max-width: 525px) {
+    .cards-container{
+        margin-top: 10%;
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media only screen and (min-width: 525px) {
+    .cards-container {
+        margin-top: 10%;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media only screen and (min-width: 900px) {
+    .cards-container {
+        margin-top: 10%;
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media only screen and (min-width: 1700px) {
+    .cards-container {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+
+
+
+/*==========================SINGLE STORE PAGE======================*/
+.store-container{
+    width: 50%;
+    background-color: var(--columbia-blue-darker);
+    margin: 10% auto;
+    border: 1px var(--slate-gray) solid;
+    height: 60%;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--heavy-shadow);
+
+}
+
+.store-container #store-image{
+    height: 60%;
+}
+
+#store-card p{
+    text-align: left;
+    font-size: 1.2em;
+}
+
+@media only screen and (max-width: 900px){
+    .store-container {
+        width: 60%;
+        margin: 10% auto;
+
+    }
 }

@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from './views/Home.vue'
-import Products from './views/Products.vue'
-import Carts from './views/Carts.vue'
+import Home from './views/Home.vue';
+import Products from './views/Products.vue';
+import Carts from './views/Carts.vue';
 import Buyers from './views/Buyers.vue';
 import SingleBuyer from './views/SingleBuyer.vue';
 import Signup from './views/Signup.vue';
@@ -14,6 +14,8 @@ import SingleProduct from './views/SingleProduct.vue';
 import InventoryManager from './views/InventoryManager.vue';
 import EditProduct from './views/EditProduct.vue';
 import OrderDetails from './views/OrderDetails.vue';
+import Stores from './views/Stores.vue';
+import AddNewStore from './views/AddNewStore.vue';
 
 const routes = [
   { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
@@ -30,9 +32,9 @@ const routes = [
   { path: '/singleProduct/:productID', name: 'singleProduct', component: SingleProduct },
   { path: '/inventoryManager', name: 'inventoryManager', component: InventoryManager },
   { path: '/editProduct/:productID', name: 'editProduct', component: EditProduct },
-  {path: '/orders/orderDetails/:order_id', name: 'orderDetails', component: OrderDetails}
-  
-  
+  {path: '/orders/orderDetails/:order_id', name: 'orderDetails', component: OrderDetails},
+  { path: '/stores', name: 'stores', component: Stores},
+  { path: '/add-new-store', name: 'add-new-store', component: AddNewStore},
 ]
 
 const router = createRouter({

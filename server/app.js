@@ -300,15 +300,15 @@ app.listen(port, function (err) {
 
 /* ===============================SELLER ENDPOINT========================================== */
 
-const sellersRouter = require("../server/routers/sellers.router");
+const sellersRouter = require("./routers/sellers.router");
 
-app.use("/", sellersRouter);
+app.use("/api", sellersRouter);
 
 /* ===============================STORE ENDPOINT========================================== */
 
-const storesRouter = require("../server/routers/stores.router");
+const storesRouter = require("./routers/stores.router");
 
-app.use("/", storesRouter);
+app.use("/api", storesRouter);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use("/api/*", function (req, res) {
