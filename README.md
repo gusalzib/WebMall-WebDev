@@ -101,3 +101,41 @@ When the buyer is ready to buy the items, they can create an order. If there are
 ## Teaser (MS3)
 
 ![Teaser](./images/teaser.png)
+
+## Advanced Feature Proposal (MS3)
+
+### **Payment API (Stripe API)**
+
+Upon clicking Proceed to Checkout from the Cart, the Buyer is presented with a Payment Form. They will have to do the following:
+
+* Enter credit card information
+
+* Click confirm payment
+
+When the Stripe API confirms the payment, it returns a String ID. Once the backend receives the backend ID it will do the following:
+
+**Step 1:**
+
+* Create Order
+
+* (Store payment + store ID + product ID + total amount) in Payment Schema
+
+* Update in the product schema the quantities of the products that were ordered
+
+Step 2:
+
+* information stored in the Payment Schema will be used to generate statistics for each individual store. These statistics can be for example, most sold product, total revenue.
+
+* Generate a graph to visualise these statistics.
+
+### **Frontend**:
+
+payment page
+
+show graph to store that shows how much they sold
+
+### **Backend**:
+
+Save the payment in the database (adding a new endpoint)
+
+update the quantities of products that have already been sold 
