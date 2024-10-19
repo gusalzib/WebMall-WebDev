@@ -88,6 +88,7 @@ var client = path.join(root, "client", "dist");
 app.use(express.static(client));
 
 app.use('/public/product_images', express.static(path.join(__dirname, 'public/product_images')));
+app.use('/public/store_images', express.static(path.join(__dirname, 'public/store_images')));
 
 
 // Error handler (i.e., when exception is thrown) must be registered last
@@ -131,7 +132,7 @@ app.use(
       checkPeriod: 86400000, // prune expired entries every 24h
     }),
     resave: false,
-    secret: "keyboard cat",
+    secret: "dazzling pandas",
     saveUninitialized: false,
   })
 );
