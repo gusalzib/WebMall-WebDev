@@ -14,7 +14,7 @@ var productSchema = new Schema({
         min: [0, 'cannot be negative value']
     }, 
     image: { type: String,
-        required: [true, 'must upload an image']
+        // required: [true, 'must upload an image']
      },
     size: { type: String,
         required: [true, 'must specifiy size/s']

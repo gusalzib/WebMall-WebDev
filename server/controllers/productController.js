@@ -17,16 +17,16 @@ exports.createProduct = async (req, res) => {
     const productImage = req.file ? path.basename(req.file.path) : null;
 
     const productQuantity = Number(req.body.quantity);
-    console.log("Product info: ");
-    console.log(productName);
-    console.log(productPrice);
-    console.log(productCategory);
-    console.log(productDiscount);
-    console.log(productColor);
-    console.log(productSize);
-    console.log(productDescription);
-    console.log(productImage);
-    console.log("xxxxxxxxxxxxxProduct infoxxxxxxxxxxxxxx");
+    // console.log("Product info: ");
+    // console.log(productName);
+    // console.log(productPrice);
+    // console.log(productCategory);
+    // console.log(productDiscount);
+    // console.log(productColor);
+    // console.log(productSize);
+    // console.log(productDescription);
+    // console.log(productImage);
+    // console.log("xxxxxxxxxxxxxProduct infoxxxxxxxxxxxxxx");
 
     var productValidation = validateProduct(
       productName,
@@ -91,7 +91,7 @@ exports.deleteSpecificProduct = async (req, res) => {
     res.status(200).json(deletedProduct);
   } catch (error) {
     res
-      .status(500)
+      .status(400)
       .json({
         Message:
           "Failed to delete product please try again or contact support.",
@@ -108,7 +108,7 @@ exports.deleteAllProducts = async (req, res) => {
       res.status(400).send("Products could not be deleted. Please try again.");
       return;
     }
-    res.status(200).json(deletedProduct); // 202 mean Accepted the request with no problems
+    res.status(200).json(deletedProduct); 
   } catch (error) {
     console.error("Error deleting all buyers: ", error);
     res
@@ -311,19 +311,21 @@ exports.updateSpecificProduct = async (req, res) => {
 
     res.status(200).json(updatedProduct);
   } catch (error) {
-    res.status(500).json({ Message: "Product not found!" });
+    res.status(400).json({ Message: "Product not found!" });
     return;
   }
 };
+
 
 exports.patchSpecificProduct = async (req, res) => {
   try {
     const productId = req.params.productID;
     if (!productId) {
-      res.status(400).send("Product was not found.");
+      res.status(404).json({ Message: "product does not exist!" });
       return;
     }
-
+    // console.log(req.body);
+    const existingProductInfo = await Product.findById(productId);
     var name = req.body.name;
     var price = req.body.price;
     var discount = req.body.discount;
@@ -332,7 +334,9 @@ exports.patchSpecificProduct = async (req, res) => {
     var size = req.body.size;
     var quantity = req.body.quantity;
     var description = req.body.description;
-    var image = req.body.image;
+    var image = req.file
+      ? path.basename(req.file.path)
+      : existingProductInfo.image; //keeping the old image no new one is selected
 
     validateProduct(
       name,
@@ -346,20 +350,72 @@ exports.patchSpecificProduct = async (req, res) => {
       image
     );
 
-    const patchedProduct = await Product.findByIdAndUpdate(productId, {
-      name: name,
-      price: price,
-      discount: discount,
-      category: category,
-      color: color,
-      size: size,
-      quantity: quantity,
-      description: description,
-      image: image,
-    });
+    const updatedProduct = await Product.findByIdAndUpdate(
+      productId,
+      {
+        name: name,
+        price: price,
+        discount: discount,
+        category: category,
+        color: color,
+        size: size,
+        quantity: quantity,
+        description: description,
+        image: image,
+      },
+      { new: true }
+    );
 
-    res.status(200).json(patchedProduct);
+    res.status(200).json(updatedProduct);
   } catch (error) {
-    res.status(500).json({ Message: "Product not found!" });
+    res.status(400).json({ Message: "Product not found!" });
+    return;
   }
 };
+// exports.patchSpecificProduct = async (req, res) => {
+//   try {
+//     const productId = req.params.productID;
+//     if (!productId) {
+//       res.status(400).send("Product was not found.");
+//       return;
+//     }
+
+//     var name = req.body.name;
+//     var price = req.body.price;
+//     var discount = req.body.discount;
+//     var category = req.body.category;
+//     var color = req.body.color;
+//     var size = req.body.size;
+//     var quantity = req.body.quantity;
+//     var description = req.body.description;
+//     var image = req.body.image;
+
+//     validateProduct(
+//       name,
+//       price,
+//       discount,
+//       category,
+//       color,
+//       size,
+//       quantity,
+//       description,
+//       image
+//     );
+
+//     const patchedProduct = await Product.findByIdAndUpdate(productId, {
+//       name: name,
+//       price: price,
+//       discount: discount,
+//       category: category,
+//       color: color,
+//       size: size,
+//       quantity: quantity,
+//       description: description,
+//       image: image,
+//     });
+
+//     res.status(200).json(patchedProduct);
+//   } catch (error) {
+//     res.status(500).json({ Message: "Product not found!" });
+//   }
+// };

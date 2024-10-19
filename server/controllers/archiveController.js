@@ -17,12 +17,12 @@ exports.createArchive = async (req, res) => {
             newArchive.buyer_id = order.buyer_id;
             newArchive.order_date = order.order_date;
             await newArchive.save();
-            res.status(202).json(newArchive);
+            res.status(200).json(newArchive);
         } catch (error){
-            res.status(404).json({"Message": "Archive not found"});
+            res.status(404).json({message: "Archive not created"});
         }
     } catch (error){
-        res.status(404).json({"Message": "Order not found"});
+        res.status(404).json({ message: "Order not found" });
     }
 }
 

@@ -32,16 +32,25 @@ exports.validateUser = async (req, res) => {
 
         console.log('Session variables')
         console.log(req.session.isAuthenticated);
+        console.log(req.session.isAdmin);
         console.log(req.session.buyer_id);
-        
+
         req.session.save(err => {
             if(err) {
                 console.error ("Error saving session:", err);
                 return res.status(400).json("Failed to save session.");
             }
         })
-
-        res.status(200).json("Login successfull!")
+        const tempPostmanIsAuth = req.session.isAuthenticated;
+        const tempPostmanIsAdmin = req.session.isAdmin;
+        const tempPostmanBuyerId = req.session.buyer_id;
+        
+        res.status(200).json({
+          message: "Login successfull!",
+          sessionBuyerID: tempPostmanBuyerId,
+          session_isAuth: tempPostmanIsAuth,
+          session_isAdmin: tempPostmanIsAdmin,
+        });
 
     } catch (error) {
         res.status(400).json({ "Message": "Could not find an accoutn associated with this user." });

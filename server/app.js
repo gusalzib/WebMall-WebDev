@@ -240,17 +240,25 @@ app.put(
   upload.single("image"),
   updateSpecificProduct
 );
+app.patch(
+  "/api/products/editProduct/:productID",
+  upload.single("image"),
+  updateSpecificProduct
+);
+
+app.get("/api/products", getAllProducts);
 app.get("/api/products/filter/:category/:price/:name", filteredProducts);
 app.post("/api/addProduct", upload.single("image"), createProduct);
 app.get("/api/singleProduct/:productID", getSpecificProduct);
 app.get("/api/products/searchProducts/:searchString", searchProducts);
 app.get("/api/products/sales", getDiscountedProducts);
 
+app.delete("/api/products/deleteProducts", deleteAllProducts);
 app.delete("/api/products/:productID", deleteSpecificProduct);
-app.delete("/api/products", deleteAllProducts);
-app.get("/api/products", getAllProducts);
-app.get("/api/products/:productID", getSpecificProduct);
-app.patch("/api/products/:productID", patchSpecificProduct);
+
+
+// app.get("/api/products/:productID", getSpecificProduct);
+// app.patch("/api/products/:productID", patchSpecificProduct);
 
 /* ===============================Orders ENDPOINTS========================================== */
 const {
@@ -268,7 +276,7 @@ const {
 } = require("./controllers/orderController.js");
 app.get("/api/orders/searchOrders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
-app.post("/api/orders/:buyer_id", createOrder);
+// app.post("/api/orders/:buyer_id", createOrder);
 app.get("/api/orders", getAllOrders); //this endpoint was not working. I disabled the Accept header and now it works.
 app.get("/api/orders/orderDetails/:order_id", getSpecificOrder);
 app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
@@ -291,17 +299,17 @@ const {
   getBuyerProfile,
 } = require("./controllers/buyerController.js");
 app.post("/api/signup", createbuyer);
-app.post("/api/buyers", createbuyer);
+// app.post("/api/buyers", createbuyer);
 app.post("/api/carts/:cart_id/buyers", createbuyer);
-
+app.delete("/api/buyers", deleteAllBuyers);
 app.get("/api/buyers", getAllBuyers);
 app.get("/api/buyers/:buyer_id", getSpecificBuyer);
 app.get("/api/profile", getBuyerProfile);
 
 app.put("/api/buyers/editProfile", updateSpecificBuyer);
-app.patch("/api/buyers/:buyer_id", patchSpecificBuyer);
+app.patch("/api/buyers/patchProfile", patchSpecificBuyer);
 app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
-app.delete("/api/buyers", deleteAllBuyers);
+
 /* ===============================CART ENDPOINT========================================== */
 const {
   createCart,
@@ -333,10 +341,13 @@ const {
   getArchiveSpecificOrder,
 } = require("./controllers/archiveController.js");
 
-app.get("/archive/specificOrder/:buyer_id/:order_id", getArchiveSpecificOrder);
-app.get("/archive/buyersArchive/:buyer_id", getBuyersArchive);
-app.get("/archive", getAllArchives);
-app.post("/archive", createArchive);
+app.get(
+  "/api/archive/specificOrder/:buyer_id/:order_id",
+  getArchiveSpecificOrder
+);
+app.get("/api/archive/buyersArchive/:buyer_id", getBuyersArchive);
+app.get("/api/archive", getAllArchives);
+app.post("/api/archive", createArchive);
 
 app.listen(port, function (err) {
   if (err) throw err;
