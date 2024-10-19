@@ -5,6 +5,7 @@ const Order = require("../models/Order.js");
 var Buyer = require("../models/Buyer.js");
 var Store = require("../models/Store.js");
 var Cart = require("../models/Cart.js");
+var Payment = require('../models/Payment.js')
 const Fuse = require("fuse.js");
 
 var storeId = "670834dc9e86638810b79f10";
@@ -12,18 +13,66 @@ var order_counter = 1;
 // var order_number = Store.store_name + order_counter;
 var tempOrderNumber = 'myStore353';
 
+exports.createPaymentLog = async (req, res) => {
+  console.log(req.session)
+  var buyerId = req.session.buyer_id;
+  // console.log("This is buyer id " + buyerId);
+
+  var buyer = await Buyer.findById(buyerId);
+    var cart = await Cart.findOne({ buyer_id: buyerId });
+    console.log(cart)
+    try {
+      const newPayment = new Payment();
+      const paymentBuyerID = buyerId;
+      const paymentProductsArray = cart.products;
+      const paymentTotalSum = cart.total_sum;
+      const paymentStatus = "paid";
+      const paymentDate = new Date();
+      console.log(paymentBuyerID);
+      console.log(paymentProductsArray);
+      console.log(paymentTotalSum);
+      console.log(paymentStatus);
+      console.log(paymentDate);
+
+      newPayment.buyer_id = paymentBuyerID;
+      newPayment.products = paymentProductsArray;
+      newPayment.total_sum = paymentTotalSum;
+      newPayment.status = paymentStatus;
+      newPayment.payment_date = paymentDate;
+
+try {
+  await newPayment.save();
+} catch (saveError) {
+  console.error("Error saving payment:", saveError);
+  res.status(500).json({ message: "Error saving payment", error: saveError });
+  return;
+}
+
+      console.log(newPayment);
+
+      res
+        .status(200)
+        .json({
+          message: "Payment information stored successfully",
+          newPayment,
+        });
+    } catch (error) {
+        res.status(400).send({ message: "Failed to store payment please try again or contact support." });
+
+  }
+}
 
 exports.createOrder = async (req, res) => {
-    console.log(req.session)
+    // console.log(req.session)
     var buyerId = req.session.buyer_id; 
-    console.log("This is buyer id " + buyerId); 
+    // console.log("This is buyer id " + buyerId); 
 
     var buyer = await Buyer.findById(buyerId);
     var cart = await Cart.findOne({buyer_id: buyerId});
     
     var cartId = cart._id;
    
-        console.log("This is cart id " + cartId);
+        // console.log("This is cart id " + cartId);
 
     //var storeId = req.body.store_id;
         // console.log(cart);
@@ -68,9 +117,9 @@ exports.createOrder = async (req, res) => {
         newOrder.payment_id = orderPaymentId;
 
         await newOrder.save();
-        console.log(newOrder._id);
-        console.log(productsArray);
-            console.log(cart.products)
+        // console.log(newOrder._id);
+        // console.log(productsArray);
+        //     console.log(cart.products)
          if (!(cart.products.length === 0)) {
             var productsArray = cart.products;
             var order = await Order.findByIdAndUpdate(newOrder._id,
@@ -85,13 +134,13 @@ exports.createOrder = async (req, res) => {
             {new: true}
         );
          } else {
-             res.status(400).json({ "Message": "Cart is empty. Cannot place an empty order." })
+             res.status(400).json({ message: "Cart is empty. Cannot place an empty order." })
              return;
         }
         res.status(200).json(newOrder);
     } catch (error) {
-        console.log(error)
-        res.status(400).send({ "Error message": "Failed to place an order please try again or contact support." });
+        // console.log(error)
+        res.status(400).send({ message: "Failed to place an order please try again or contact support." });
     }
 
 };

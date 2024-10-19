@@ -25,7 +25,7 @@
 
           <div id="store-photo-card">
               <img id="store-image"
-                   :src="`../public/store_images/${store.logo_img}`"
+                   :src="`http://localhost:3000/public/store_images/${store.logo_img}`"
                    alt="Store image"/>
           </div>
 

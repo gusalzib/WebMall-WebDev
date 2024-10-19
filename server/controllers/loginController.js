@@ -5,6 +5,7 @@ const cookie = require('express-cookie');
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcrypt');
 const confetti = require('canvas-confetti');
+const cookieSession = require("cookie-session");
 
 
 exports.validateUser = async (req, res) => {
@@ -28,6 +29,11 @@ exports.validateUser = async (req, res) => {
         }
         req.session.isAuthenticated = true;
         req.session.buyer_id = buyer._id;
+
+        console.log('Session variables')
+        console.log(req.session.isAuthenticated);
+        console.log(req.session.buyer_id);
+        
         req.session.save(err => {
             if(err) {
                 console.error ("Error saving session:", err);

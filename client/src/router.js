@@ -16,6 +16,7 @@ import EditProduct from './views/EditProduct.vue';
 import OrderDetails from './views/OrderDetails.vue';
 import Stores from './views/Stores.vue';
 import AddNewStore from './views/AddNewStore.vue';
+import Payment from './views/Payment.vue';
 
 const routes = [
   { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
@@ -34,7 +35,8 @@ const routes = [
   { path: '/editProduct/:productID', name: 'editProduct', component: EditProduct },
   {path: '/orders/orderDetails/:order_id', name: 'orderDetails', component: OrderDetails},
   { path: '/stores', name: 'stores', component: Stores},
-  { path: '/add-new-store', name: 'add-new-store', component: AddNewStore},
+  { path: '/add-new-store', name: 'add-new-store', component: AddNewStore },
+  { path: '/payment', name: 'payment', component: Payment},
 ]
 
 const router = createRouter({

@@ -4,7 +4,7 @@
     <b-container fluid>
         <div class="singleProduct-container">
             <div id="singleProduct-card">
-                <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
+                <img id="product-image" :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product image"/>
                 <!-- {{ product }} -->
                 <h3 id="product-name">{{ product.name }}</h3>
                 <p id="product-discount" v-if="product.discount > 0"><strong>New price: </strong> {{ calcDiscountedPrice(product) }} SEK</p>

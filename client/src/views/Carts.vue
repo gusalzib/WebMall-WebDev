@@ -9,7 +9,7 @@
 <div class="cart-card-container" v-if="cartProducts.length >  0">
     <div v-for="product in products" :key="product._id" class="cart-card"> 
         <div class="cart-picture-card">
-            <img :src="`../public/product_images/${product.image}`" alt="Product Image" />
+            <img :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product Image" />
         </div>
         <div class="cart-text-card">
             <b id="product-name"> {{ product.name }} </b>
@@ -69,7 +69,7 @@
     
         
     
-    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
+    <img :src="`http://localhost:3000/public/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
     </div>
 </div>
 <div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
@@ -223,6 +223,7 @@
                     document.getElementById('error_message').innerHTML = error.message
                 }
             })
+            Api.post('/checkout')
         }
 
       }

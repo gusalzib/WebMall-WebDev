@@ -44,7 +44,7 @@
           <router-link :to="`/singleProduct/${product._id}`"
             ><img
               id="product-image"
-              :src="`../public/product_images/${product.image}`"
+              :src="`http://localhost:3000/public/product_images/${product.image}`"
               alt="Product image"
           /></router-link>
           <!-- {{ product }} -->

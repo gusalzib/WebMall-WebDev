@@ -9,9 +9,8 @@
                 <form id="edit-profile" enctype='multipart/form-data'>
                     <h3>Edit Product</h3>
                     
-                        <label>Product name: </label>
-                        <input v-model="this.product.name" type="text" id="name"/>
-                        </br>
+
+                        
                         <label>Product price: </label>
                         <input v-model="this.product.price" type="number" id="price"/>
                         </br>
@@ -20,6 +19,9 @@
                         </br>
                         <label>product quantity: </label>
                         <input v-model="this.product.quantity" type="number" id="quantity"/>
+                        </br>
+                        <label>Product name: </label>
+                        <input v-model="this.product.name" type="text" id="name"/>
                         </br>
                         <label>Product category: </label>
                         <input v-model="this.product.category" type="text" id="category"/>
@@ -38,7 +40,7 @@
 
                         <p type="text" id="product_image">../public/product_images/{{ product.image }}</p>
 
-                        <img id="product-image" :src="`../public/product_images/${product.image}`" alt="Product image"/>
+                        <img id="product-image" :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product image"/>
 
                         </br>
                         <button id="update-button" class="submit-button" v-on:click="updateProduct()" type="button">Update product</button>

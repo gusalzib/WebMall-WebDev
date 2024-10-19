@@ -13,7 +13,7 @@ const cookieSession = require("cookie-session");
 const connect_mongo = require("connect-mongo");
 const upload = require("./uploads.js");
 const fuse = require("fuse.js");
-
+const MemoryStore = require('memorystore')(session)
 /*0
 npm install cookie-parser
 npm install express-cookie
@@ -25,8 +25,14 @@ npm install connect-mongo //save the session in the db
 npm install multer //image uploads
 npm install --save axios
 npm install fuse.js //used for the search functionality
+npm install stripe --save
+npm install dotenv
+npm install cross-env --save-dev
+npm install memorystore
 */
 
+// require("dotenv").config();
+// const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 // Variables
 var mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/webmall";
 var port = process.env.PORT || 3000;
@@ -54,7 +60,7 @@ app.use(morgan("dev"));
 app.options(
   "*",
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -62,7 +68,7 @@ app.options(
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -81,6 +87,9 @@ var root = path.normalize(__dirname + "/..");
 var client = path.join(root, "client", "dist");
 app.use(express.static(client));
 
+app.use('/public/product_images', express.static(path.join(__dirname, 'public/product_images')));
+
+
 // Error handler (i.e., when exception is thrown) must be registered last
 var env = app.get("env");
 // eslint-disable-next-line no-unused-vars
@@ -98,18 +107,32 @@ app.use(function (err, req, res, next) {
   res.json(err_res);
 });
 
+// app.use(
+//   session({
+//     secret: process.env.SESSION_SECRET || "webmall",
+//     store: new MemoryStore({
+//       checkPeriod: 86400000,
+//     }),
+//     resave: false,
+//     saveUninitialized: false,
+//     cookie: {
+//       maxAge: 86400000,
+//       secure: process.env.NODE_ENV === "production",
+//       httpOnly: true,
+//       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+//       path: "/",
+//     },
+//   })
+// );
 app.use(
   session({
-    secret: "webmall",
+    cookie: { maxAge: 86400000 },
+    store: new MemoryStore({
+      checkPeriod: 86400000, // prune expired entries every 24h
+    }),
     resave: false,
+    secret: "keyboard cat",
     saveUninitialized: false,
-    cookie: {
-      maxAge: 24 * 60 * 60 * 1000,
-      secure: process.env.NODE_ENV === "production",
-      httpOnly: true,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      path: "/",
-    },
   })
 );
 
@@ -122,6 +145,7 @@ const isAuthenticated = (req, res, next) => {
 };
 app.get("/api/login-check", (req, res) => {
   try {
+    console.log('isAuthenticated '+req.session.isAuthenticated)
     if (req.session.isAuthenticated) {
       if (req.session.isAdmin) {
         res.status(200).json({
@@ -165,13 +189,34 @@ app.post("/api/login", validateUser);
 app.use(cookieParser());
 app.use(cookie());
 
-app.get("/sendCookie", function (req, res) {
-  console.log("setting cookie");
-  res.cookie("yummie_cookie", "choco");
-  res.send();
-});
-app.get("/receiveCookie", function (req, res) {
-  res.send("Cookie reseived: " + req.cookies.yummie_cookie);
+// app.get("/sendCookie", function (req, res) {
+//   console.log("setting cookie");
+//   res.cookie("yummie_cookie", "choco");
+//   res.send();
+// });
+// app.get("/receiveCookie", function (req, res) {
+//   res.send("Cookie reseived: " + req.cookies.yummie_cookie);
+// });
+/*================================PAYMENT ENDPOINT===========================================*/
+app.post("/api/checkout", async (req, res) => {
+  const session = await stripe.checkout.sessions.create({
+    line_items: [
+      {
+        price_data: {
+          currency: "sek",
+          product_data: {
+            name: "product name",
+          },
+          unit_amount: 50 * 100,
+        },
+        quantity: 1,
+      },
+    ],
+    mode: "payment" /* this means one-time payment. One could also use subscription */,
+    success_url: "http://localhost:3000/paymentSuccess",
+    cancel_url: "http://localhost:3000/paymentFailure",
+  });
+  console.log(session);
 });
 
 /* ===============================PRODUCT ENDPOINT========================================== */
@@ -218,6 +263,7 @@ const {
   getOrdersOfSpecificBuyer,
   getOrdersStores,
   searchOrders,
+  createPaymentLog,
 } = require("./controllers/orderController.js");
 app.get("/api/orders/searchOrders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
@@ -231,7 +277,7 @@ app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
 
 app.get("/api/orders/:order_id/stores", getOrdersStores);
-
+app.post("/api/orders/paymentGateway/paymentConfirmation", createPaymentLog);
 /* ===============================BUYER ENDPOINTS========================================== */
 const {
   createbuyer,

@@ -6,7 +6,7 @@
       <img id="logo" src="../public/logo2.png">
       <div class="header-links">
         <router-link class="nav-links" to="/">Home</router-link>
-
+        <router-link class="nav-links" to="/payment">Payment</router-link>
         <div class="dropdown">
           <button class="dropbtn">Products</button>
           <div class="dropdown-content">
