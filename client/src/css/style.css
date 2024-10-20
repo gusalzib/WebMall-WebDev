@@ -1389,7 +1389,7 @@ li {
     width: 100%;
     height: 10%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     padding: 20px;
     background-color: var(--columbia-blue-darker);
@@ -1410,7 +1410,8 @@ li {
     /*display: inline-block;*/
     border: 2px var(--slate-gray) solid transparent;
     /*background-color: rgba(0, 0, 0, 0);*/
-    margin: 10px 20px 100px 20px;
+    /*margin-top: 10px 20px 100px 20px;*/
+    margin: 10px auto 100px auto;
     cursor: pointer;
     /*z-index: 100;*/
 }
@@ -1455,30 +1456,30 @@ li {
 
 /*this adjusts the grid layout according to screen size so that the cards are neither
 compressed nor stretched to fit the scree width.*/
-@media only screen  and (min-width: 350px) and (max-width: 525px) {
-    .cards-container{
+@media only screen  and (min-width: 350px) and (max-width: 800px) {
+    .store-cards-container{
         margin-top: 10%;
         grid-template-columns: repeat(1, 1fr);
     }
 }
 
-@media only screen and (min-width: 525px) {
-    .cards-container {
+@media only screen  and (min-width: 800px) and (max-width: 1200px) {
+    .store-cards-container{
         margin-top: 10%;
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media only screen and (min-width: 900px) {
-    .cards-container {
+@media only screen and (min-width: 1200px) {
+    .store-cards-container {
         margin-top: 10%;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-@media only screen and (min-width: 1700px) {
-    .cards-container {
-        grid-template-columns: repeat(5, 1fr);
+@media only screen and (min-width: 1600px) {
+    .store-cards-container {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
