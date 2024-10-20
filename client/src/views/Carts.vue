@@ -1,3 +1,5 @@
+Carts.vue
+
 <template>
 
 <div class="Cart"></div>
@@ -84,8 +86,7 @@
     import axios from 'axios';
     export default {
         name: "Carts",
-        data() {
-        return {
+        data: () => ({
             cart: null,
             message: 'none',
             cartProducts: [],
@@ -94,18 +95,27 @@
             productAndQuantity: [],
             cart_id: null,
             cart_total_sum : 0,
-            numberOfProducts: 0,
-            
-            
-        }
-    },
+            numberOfProducts: 0
+    }),
     
     mounted() {
+        
         this.getCartById();
+
+        this.emitter.on("requestCurrentNumber", () => {
+            this.sendEvent(this.numberOfProducts);
+        })
+
+        this.emitter.on("updateNumber",(data) =>{
+        this.numberOfProducts = data.msg;
+        })
 
         
         },
     methods: {
+        sendEvent(updatedNumber){
+            this.emitter.emit("updateNumber",{msg: updatedNumber})
+        },
         
         getCartById() {
             this.cartProducts = [];
@@ -132,6 +142,7 @@
                             this.productAndQuantity.push(newProduct);
                         }
                         this.getProductsInfo();
+                        this.sendEvent(this.numberOfProducts);
                     })
                     .catch(error => {
                         this.message = error.message;
@@ -165,6 +176,7 @@
                         const productInProducts = this.products.find(product => product._id === product_id); 
                         this.cart_total_sum += productInProducts.price;
                         this.numberOfProducts += 1;
+                        this.sendEvent(this.numberOfProducts);
                     }
                 
                 })
@@ -193,14 +205,15 @@
                     this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
                         return total + product.product_quantity;}, 0);                  //recalulate all quantitys
     
-                
+                        this.sendEvent(this.numberOfProducts);
+                        
                 })
                 .catch(error => {
                     this.message = error.message
                 })
         },
         removeAllProductsFromCart(){
-            console.log("in cart.vue cart =", this.cart_id);
+            
             Api.put(`/carts/emptyCart/${this.cart_id}`)
                 .then(response => {
                     this.cartProducts = [];
@@ -209,12 +222,12 @@
                     this.productAndQuantity = [];
 
                     this.message = "All products removed from the cart";
+                    this.sendEvent(this.numberOfProducts);
                 })
             
         },
         placeAnOrder() {
             var buyerId = this.cart.buyer_id;
-            //console.log(buyerId)
             Api.post(`/orders/${buyerId}`).then(response => {
                 if (response.status === 200) {
                     window.location.replace('/')
@@ -223,6 +236,8 @@
                     document.getElementById('error_message').innerHTML = error.message
                 }
             })
+            
+
         }
 
       }

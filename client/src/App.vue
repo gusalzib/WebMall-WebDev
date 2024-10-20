@@ -41,7 +41,7 @@
 
         <router-link class="nav-links-cart" to="/carts">
           <img id="cart-icon" src="../public/shopping-cart.png"> 
-          <i class="cart-icon-number"  :value="numberOfProducts" ></i>
+          <i v-if="numberOfProducts >0" class="cart-icon-number"  :value="numberOfProducts" ></i>
         </router-link>
 
 
@@ -220,25 +220,31 @@
 <script>
 import { Api } from '@/Api'
 import Stores from '@/views/Stores.vue'
+import CartsVue from './views/Carts.vue';
+import SingleProduct from './views/SingleProduct.vue';
 
 export default {
-  components: { Stores },
-  data() {
-    return {
+  components: { Stores, CartsVue, SingleProduct },
+  data: () => ({
       isLoggedIn: false,
       isAdmin: false,
       cartProducts: [],
       numberOfProducts: 0,
-      oldNumberOfProducts: 0
-    }
-  },
+      newNumberOfProducts: 0
+  }),
+
   mounted() {
     this.checkLogin();
-    this.checkCart();
-    this.myFunction();
+    this.sendEvent(this.numberOfProducts);
+
+    this.emitter.on("updateNumber",(data) =>{
+      this.numberOfProducts = data.msg;
+     })
+    
   },
 
   methods: {
+    
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
       if (menu.style.display === 'flex') {
@@ -258,15 +264,43 @@ export default {
           this.isAdmin = response.data.isAdmin;
           console.log('Is authenticated: ', this.isLoggedIn)
           console.log('Is admin: ', this.isAdmin)
-          this.myFunction();
+          if(this.isLoggedIn){
+       this.checkCart (); 
+      }
         })
-
+      
       } catch (error) {
         console.log(error.message)
       }
 
     },
+    sendEvent(updatedNumber){
+            this.emitter.emit("updateNumber",{msg: updatedNumber})
+        },
 
+     checkCart (){
+      try{
+        
+       
+            this.cartProducts = [];
+            Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
+              this.cart = response.data.cart;
+              this.cartProducts = this.cart.products;
+
+              for (let i = 0; i <= this.cartProducts.length-1; i++){
+              this.numberOfProducts += this.cartProducts[i].product_quantity;
+              }
+            
+              this.sendEvent(this.numberOfProducts);
+
+            })
+          
+          
+       
+      }catch (error) {
+        console.log(error.message)
+      }
+    },
     logout() {
       try {
         Api.get('/logout').then(response => {
@@ -275,41 +309,12 @@ export default {
           this.numberOfProducts = 0;
           console.log('Is authenticated: ', this.isLoggedIn)
           clearInterval();
-          this.myFunction();
         })
       } catch (error) {
         console.log(error.message)
       }
     },
-    checkCart (){
-      try{
-        if (this.isLoggedIn){
-
-            this.cartProducts = [];
-            Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
-              this.cart = response.data.cart;
-              this.cartProducts = this.cart.products;
-
-              for (let i = 0; i <= this.cartProducts.length-1; i++){
-              this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
-              }
-
-              this.numberOfProducts = this.numberOfProducts - this.oldNumberOfProducts;
-              this.oldNumberOfProducts = this.numberOfProducts;
-            })
-          }
-
-
-      }catch (error) {
-        console.log(error.message)
-      }
-    },
-    myFunction() {
-
-        setInterval(() =>{
-          this.checkCart();
-        }, 500);
-    },
+    
 
   },
 
@@ -318,3 +323,4 @@ export default {
 
 </script>
 <style src="@/css/style.css"></style>
+

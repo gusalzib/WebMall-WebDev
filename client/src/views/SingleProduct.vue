@@ -31,8 +31,8 @@ import { Api } from '@/Api'
 
 export default {
   name: 'singleProduct',
-  data() {
-    return {
+  data: () => ({
+   
         message: 'none',
         product: {
             name: "",
@@ -49,13 +49,26 @@ export default {
         confirmation_message: '',
         error_message: '',
         isLoggedIn: false,
-    }
-    },
+        numberOfProducts: 0
+    })
+    ,
     mounted() {
+        
         this.getProduct();
         this.checkLogin();
+
+        this.emitter.emit("requestCurrentNumber");
+
+        this.emitter.on("updateNumber",(data) => {
+        this.numberOfProducts = data.msg;
+        });
     },
     methods: {
+        sendEvent(){
+            const updatedNumber = this.numberOfProducts + 1;
+            this.emitter.emit("updateNumber",{msg: updatedNumber});
+        },
+        
         getProduct() {
             const productID = this.$route.params.productID;
             Api.get(`/singleProduct/${productID}`)
@@ -73,6 +86,7 @@ export default {
             return discountedPrice.toFixed(2);
         },
         async addToCart(productId) {
+            this.emitter.emit("requestCurrentNumber");
             
             await Api.get("/carts/getCart",{withCredentials:true}).then(response => {
                         
@@ -87,6 +101,7 @@ export default {
             if (this.isLoggedIn) {
                 Api.put(`/carts/${this.cartId}/${productId}`).then(response => {
                 if (response.status === 200) {
+                    this.sendEvent();
                     document.getElementById("error_message").style.display = "none";
                     document.getElementById("confirmation_message").innerHTML = "Product added successfully";
                     document.getElementById("confirmation_message").style.display = "block";
