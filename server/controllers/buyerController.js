@@ -258,6 +258,29 @@ exports.updateSpecificBuyer = async (req, res) => {
     }
 };
 
+exports.updateSpecificBuyerByAdmin = async (req, res) => {
+  try {
+    const buyerId = req.params.buyer_id;
+    if (!buyerId) {
+      res.status(400).json({ message: "buyer id is required!" });
+    }
+    const buyer = await Buyer.findByIdAndUpdate(buyerId, {
+      fname: req.body.fname,
+      minit: req.body.minit,
+      lname: req.body.lname,
+      phone_number: req.body.phone_number,
+      email: req.body.email,
+      street: req.body.street,
+      zipcode: req.body.zipcode,
+      city: req.body.city,
+      password: req.body.password,
+    });
+    res.status(200).json(buyer);
+  } catch (error) {
+    res.status(400).json({ message: "Buyer not found!" });
+  }
+};
+
 exports.patchSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.session.buyer_id;

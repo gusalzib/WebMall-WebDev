@@ -212,6 +212,28 @@ exports.getOrdersOfSpecificBuyer = async (req, res) => {
     }
 };
 
+exports.getOrdersOfSpecificBuyerAdmin = async (req, res) => {
+  try {
+    const buyerId = req.params.buyer_id;
+    // console.log('Session buyer id '+buyerId)
+    const orders = await Order.find({ buyer_id: buyerId });
+    // console.log('Order list' +orders);
+    if (orders.length === 0) {
+      res
+        .status(404)
+        .send({
+          message:
+            "Order history is empty. Make you first order to see it here!",
+        });
+      return;
+    }
+    res.status(200).json(orders);
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ message: "Could not fetch orders", error });
+  }
+};
+
 exports.getSpecificOrder = async (req, res) => {
     try {
         const orderId = req.params.order_id;

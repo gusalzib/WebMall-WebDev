@@ -257,7 +257,7 @@ app.delete("/api/products/deleteProducts", deleteAllProducts);
 app.delete("/api/products/:productID", deleteSpecificProduct);
 
 
-// app.get("/api/products/:productID", getSpecificProduct);
+app.get("/api/products/:productID", getSpecificProduct);
 // app.patch("/api/products/:productID", patchSpecificProduct);
 
 /* ===============================Orders ENDPOINTS========================================== */
@@ -273,11 +273,12 @@ const {
   getOrdersStores,
   searchOrders,
   createPaymentLog,
+  getOrdersOfSpecificBuyerAdmin,
 } = require("./controllers/orderController.js");
 
 app.get("/api/orders/searchOrders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
-// app.post("/api/orders/:buyer_id", createOrder);
+app.post("/api/orders/:buyer_id", createOrder);
 app.get("/api/orders", getAllOrders); //this endpoint was not working. I disabled the Accept header and now it works.
 app.get("/api/orders/orderDetails/:order_id", getSpecificOrder);
 app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
@@ -285,7 +286,7 @@ app.delete("/api/orders/:order_id", deleteSpecificOrder);
 app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
-
+app.get("/api/buyers/:buyer_id/orders/admin/orderhistory", getOrdersOfSpecificBuyerAdmin);
 // app.get("/api/orders/:order_id/stores", getOrdersStores);
 // app.post("/api/orders/paymentGateway/paymentConfirmation", createPaymentLog);
 /* ===============================BUYER ENDPOINTS========================================== */
@@ -298,6 +299,7 @@ const {
   updateSpecificBuyer,
   patchSpecificBuyer,
   getBuyerProfile,
+  updateSpecificBuyerByAdmin,
 } = require("./controllers/buyerController.js");
 
 app.post("/api/signup", createbuyer);
@@ -311,7 +313,7 @@ app.get("/api/profile", getBuyerProfile);
 app.put("/api/buyers/editProfile", updateSpecificBuyer);
 app.patch("/api/buyers/patchProfile", patchSpecificBuyer);
 app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
-
+app.put("/api/buyers/admin/updateBuyer/:buyer_id", updateSpecificBuyerByAdmin);
 /* ===============================CART ENDPOINT========================================== */
 const {
   createCart,

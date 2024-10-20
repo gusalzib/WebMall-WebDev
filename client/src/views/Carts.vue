@@ -223,7 +223,6 @@
                     document.getElementById('error_message').innerHTML = error.message
                 }
             })
-            Api.post('/checkout')
         }
 
       }

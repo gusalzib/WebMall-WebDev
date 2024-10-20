@@ -41,7 +41,7 @@
       
         <router-link class="nav-links-cart" to="/carts">
           <img id="cart-icon" src="../public/shopping-cart.png"> 
-          <i class="cart-icon-number"  :value="numberOfProducts" >&nbsp;</i>
+          <i class="cart-icon-number"  :value="numberOfProducts" ></i>
         </router-link>
       
 

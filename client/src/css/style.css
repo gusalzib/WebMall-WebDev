@@ -587,7 +587,7 @@ compressed nor stretched to fit the scree width.*/
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    width: 100%;
+    width: 60%;
     height: 100%;
     margin: 5% auto;
     margin-top: 15%;
