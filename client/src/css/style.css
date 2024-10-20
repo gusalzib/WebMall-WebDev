@@ -692,8 +692,15 @@ compressed nor stretched to fit the scree width.*/
     margin: 5px auto;
     width: 50%;
 }
-
-@media only screen and (max-width: 1400px) {
+@media only screen and (max-width: 1600px) {
+    .single-buyer-container{
+        width: 90%;
+    }
+}
+@media only screen and (max-width: 1000px) {
+    .single-buyer-container{
+        width: 90%;
+    }
     .buyer-container {
         width: 100%;
         margin: 5% 0;
@@ -723,10 +730,11 @@ compressed nor stretched to fit the scree width.*/
     
 }
 
-@media only screen and (max-width: 450px) {
+@media only screen and (max-width: 650px) {
     .single-buyer-container {
             margin: 15% auto;
             flex-direction: column;
+            width: 95%;
         }
 }
 
