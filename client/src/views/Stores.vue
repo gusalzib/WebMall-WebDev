@@ -6,7 +6,7 @@
   <div>
     <b-container fluid>
 
-      <div class="store-page-banner"> 
+      <div class="store-page-banner">
 
         <div class="search-container">
         <form action="" >

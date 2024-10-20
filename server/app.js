@@ -255,9 +255,7 @@ app.get("/api/products/sales", getDiscountedProducts);
 
 app.delete("/api/products/deleteProducts", deleteAllProducts);
 app.delete("/api/products/:productID", deleteSpecificProduct);
-
-
-// app.get("/api/products/:productID", getSpecificProduct);
+app.get("/api/products/:productID", getSpecificProduct);
 // app.patch("/api/products/:productID", patchSpecificProduct);
 
 /* ===============================Orders ENDPOINTS========================================== */
