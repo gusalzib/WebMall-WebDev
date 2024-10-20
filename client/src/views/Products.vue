@@ -65,14 +65,15 @@
           <br />
           <button class="submit-button" @click="getProducts()">
             Reset Filter
-          </button>
+          </button>&nbsp&nbsp
                   <button class="submit-button" @click="filterProducts()">
             Apply Filter
           </button>
         </div>
         
       </div>
-      
+      <div id="numberOfResults" class="numberOfResults">{{ numberOfResults }}</div>
+      <div id="error_message" class="error_message">{{ error_message }}</div>
       <div class="cards-container">
         <li v-for="product in products" :key="product._id">
           <div id="product-card">
@@ -85,8 +86,8 @@
             <!-- {{ product }} -->
             <h3 id="product-name">{{ product.name }}</h3>
             <div v-if="product.discount > 0">
-                <p id="product-price" ><s>{{ calcDiscountedPrice(product) }} SEK</s></p>
-                <p id="product-discount">{{ product.price }} SEK</p>
+                <p id="product-price" >{{ calcDiscountedPrice(product) }} SEK</p>
+                <p id="product-discount"><s>{{ product.price }} SEK</s></p>
             </div>
             <div v-else-if="product.discount === 0">
               <p id="product-price">{{ product.price }} SEK</p>
@@ -104,6 +105,7 @@
 <script>
 // @ is an alias to /src
 import { Api } from '@/Api'
+import { errorMessages } from 'vue/compiler-sfc';
 
 export default {
   name: 'products',
@@ -113,10 +115,11 @@ export default {
       products: [],
       category: '',
       query: '',
-      category: '',
       price: '',
       name: '',
-      searchString: ''
+      searchString: '',
+      error_message: '',
+      numberOfResults: ''
     }
   },
   mounted() {
@@ -154,13 +157,33 @@ export default {
     },
     searchProducts() {
       if (!this.searchString) {
+        this.error_message = ''; 
+        document.getElementById("error_message").style.display = "none";
+        document.getElementById("numberOfResults").style.display = "none";
         this.getProducts();
       } else {
         Api.get(`/products/searchProducts/${this.searchString}`).then(response => {
           this.products = response.data;
-
+          if (this.products.length === 0) {
+              this.numberOfResults = ''; 
+              this.error_message = 'No results found';
+              document.getElementById("numberOfResults").style.display = "none";
+              document.getElementById("error_message").innerHTML = this.error_message;
+            document.getElementById("error_message").style.display = "block";
+              
+          } else if (this.products.length > 0) {
+              this.error_message = ''
+              this.numberOfResults = this.products.length + ' products found'; 
+              document.getElementById("error_message").style.display = "none";
+              document.getElementById("numberOfResults").style.display = "block";
+          }
         }).catch(error => {
-            document.getElementById('error_message').innerHTML = error.message        
+            const backendMessage = error.response?.data.message;
+            const requestStatus = error.response?.status;
+            document.getElementById("numberOfResults").style.display = "none";
+              document.getElementById("error_message").innerHTML = backendMessage;
+              document.getElementById("error_message").style.display = "block";
+		       
         })
       }
       

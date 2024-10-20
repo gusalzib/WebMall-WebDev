@@ -4,8 +4,6 @@ const Fuse = require("fuse.js");
 const path = require('path')
 
 const createStore = async (req, res) => {
-    console.log(req.body);
-    console.log("Did we get here?");
     try {
         const newStore = new Store();
 
@@ -24,11 +22,9 @@ const createStore = async (req, res) => {
             storeLogoImg, storeProducts, storeSellers);
 
         if (!storeValidation.success) {
-            console.log("Did we get here? 1.15");
             res.status(400).json({message: storeValidation.message});
             return;
         }
-        console.log("Did we get here? 1.25");
 
 
         newStore.store_name = storeName;
@@ -40,51 +36,39 @@ const createStore = async (req, res) => {
         newStore.products = storeProducts;
         newStore.sellers = storeSellers;
 
-        console.log("Did we get here? 1.5");
         await newStore.save();
 
-        console.log("Did we get here? 2");
 
         res.status(200).json(newStore);
     } catch (error) {
-        console.log(error.message);
-        res.status(500).json({message: "Failed to create a new Store"});
+        res.status(400).json({message: "Failed to create a new Store"});
         return;
     }
 };
 
 function validateStore(store_name, location, org_number, description, logo_img, products, sellers) {
-    console.log(org_number);
-    // console.log(org_number.length);
-    // if (typeof org_number !== 'number' || isNaN(org_number)) {
-    //     return {
-    //         success: false,
-    //         message: "Organisation number should be a number!"
-    //     };
-    // }
-    console.log("At least we got before casting?");
-    // const castOrgNumber = String(org_number);
-    // if (castOrgNumber.length < 10) {
-    //     if (typeof org_number !== 'number' || !Number.isInteger(org_number) || String(org_number).length !== 10)
-        if(org_number < 10) {
-        return {
-            success: false,
-            message: "Organisation number should be 10 digits"
-        };
-        console.log("issue one");
-    } else if (typeof store_name !=='string' || store_name.length > 100) {
-        return {
-            success: false, message: "Store name is too long." };
-        console.log("issue two");
-    } else if (typeof description !=='string' || description.length > 1000) {
-        return {
-            success: false, message: "Product description is too long." };
-        console.log("issue three");
-    } else {
-        return {
-            success: true, message: "Store created!"};
-        console.log("issue four");
-    }
+
+  if (org_number > 9999999999 || org_number < 1000000000) {
+    return {
+      success: false,
+      message: "Organisation number should be 10 digits",
+    };
+  } else if (typeof store_name !== "string" || store_name.length > 100) {
+    return {
+      success: false,
+      message: "Store name is too long.",
+    };
+  } else if (typeof description !== "string" || description.length > 1000) {
+    return {
+      success: false,
+      message: "Product description is too long.",
+    };
+  } else {
+    return {
+      success: true,
+      message: "Store created!",
+    };
+  }
 }
 
 const getAllStores = async (req, res) => {
@@ -94,7 +78,7 @@ const getAllStores = async (req, res) => {
         res.status(200).json(stores);
     } catch (error) {
         console.error("error creating stores", error);
-        res.status(500).json({message: "An error occurred: we could not fetch stores"});
+        res.status(400).json({message: "An error occurred: we could not fetch stores"});
     }
 };
 
@@ -104,7 +88,7 @@ const getOneStore = async (req, res) => {
         const store = await Store.findById(store_Id);
         res.status(200).json(store);
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({ message: "An error occurred" });
     }
 }
 
@@ -130,7 +114,7 @@ const updateStore = async (req, res) => {
             res.status(200).json(modifiedStore);
         }
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({ message: "An error occurred" });
     }
 };
 
@@ -144,7 +128,7 @@ const deleteStore = async (req, res) => {
         }
         res.status(200).json({message: "Store successfully deleted!"})
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({ message: "An error occurred" });
     }
 }
 

@@ -32,7 +32,7 @@ body, html{
     background-color: var(--pink-lavendar);
     border: 1px var(--slate-gray) solid;
     box-shadow: var(--heavy-shadow);
-    width: 50%;
+    width: 48%;
     font-weight: 600;
     
 }
@@ -1345,7 +1345,7 @@ compressed nor stretched to fit the scree width.*/
     border: 2px var(--slate-gray) solid;
     border-color: #a7a7a7;
     margin: 10% auto 20px;
-    width: 40%;
+    width: 60%;
     display: flex;
     flex-direction: column;
     padding: 25px;
