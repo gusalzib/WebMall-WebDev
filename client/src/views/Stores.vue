@@ -9,11 +9,11 @@
       <div class="store-page-banner">
 
         <div class="search-container">
-        <form action="" >
-          <input type="text" placeholder="Search for Store" name="search">
-          <button type="submit"><i class="fa fa-search"></i></button>
-        </form>
-      </div>
+          <form action="" >
+            <input type="text" placeholder="Search for Store" name="search">
+            <button type="submit"><i class="fa fa-search"></i></button>
+          </form>
+        </div>
       </div>
 
 
@@ -22,13 +22,14 @@
         <li v-for="store in stores" :key = "store._id">
           <div id="store-card">
 
-          <div id="store-photo-card">
+
+            <div id="store-photo-card" v-on:click="goToSingleStore">
               <img id="store-image"
                    :src="`http://localhost:3000/public/store_images/${store.logo_img}`"
                    alt="Store image"/>
-          </div>
+            </div>
 
-            <div class="store-name-container">
+            <div class="store-name-container" v-on:click="goToSingleStore">
               <h3 id="store-name">{{ store.store_name }}</h3>
             </div>
 
@@ -69,6 +70,9 @@ export default {
           this.message = error;
         })
     },
+    goToSingleStore() {
+      this.$router.push('/Store');
+    }
   }
 }
 </script>
