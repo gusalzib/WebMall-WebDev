@@ -38,12 +38,12 @@
         <router-link class="nav-links" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
 
       </div>
-      
+
         <router-link class="nav-links-cart" to="/carts">
           <img id="cart-icon" src="../public/shopping-cart.png"> 
           <i class="cart-icon-number"  :value="numberOfProducts" ></i>
         </router-link>
-      
+
 
     </div>
     <div id="nav-mobile-view" class="toggled" >
@@ -237,7 +237,7 @@ export default {
     this.checkCart();
     this.myFunction();
   },
-  
+
   methods: {
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
@@ -260,13 +260,13 @@ export default {
           console.log('Is admin: ', this.isAdmin)
           this.myFunction();
         })
-        
+
       } catch (error) {
         console.log(error.message)
       }
 
     },
-  
+
     logout() {
       try {
         Api.get('/logout').then(response => {
@@ -284,7 +284,7 @@ export default {
     checkCart (){
       try{
         if (this.isLoggedIn){
-       
+
             this.cartProducts = [];
             Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
               this.cart = response.data.cart;
@@ -293,21 +293,21 @@ export default {
               for (let i = 0; i <= this.cartProducts.length-1; i++){
               this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
               }
-              
+
               this.numberOfProducts = this.numberOfProducts - this.oldNumberOfProducts;
               this.oldNumberOfProducts = this.numberOfProducts;
             })
           }
-          
-       
+
+
       }catch (error) {
         console.log(error.message)
       }
     },
     myFunction() {
-      
-        setInterval(() =>{ 
-          this.checkCart(); 
+
+        setInterval(() =>{
+          this.checkCart();
         }, 500);
     },
 
