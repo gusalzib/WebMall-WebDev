@@ -54,7 +54,7 @@ Carts.vue
              <p id="top-text"> Summary of your cart:</p>
             <div class="cart-product-line-top">
                 <p id="cart-product-line-text"> Number of products in cart: </p>
-                <p id="cart-product-line-number"> {{ numberOfProducts }} items</p>
+                <p id="cart-product-line-number"> {{ cartNumberOfProducts }} items</p>
             </div>
             <div class="cart-product-line-bottom">
                 <p id="cart-sum-line-text">Total sum of products in cart:</p>
@@ -95,13 +95,12 @@ Carts.vue
             productAndQuantity: [],
             cart_id: null,
             cart_total_sum : 0,
+            cartNumberOfProducts: 0,
             numberOfProducts: 0,
             error_message: '',
             confirmation_message: '',
             isLoggedIn: false,
             isAdmin: false,
-            
-            
         
     }),
     
@@ -109,23 +108,11 @@ Carts.vue
         this.getCartById();
         this.checkLogin();
 
-        this.emitter.on("requestCurrentNumber", () => {
-            this.sendEvent(this.numberOfProducts);
+        this.emitter.on("updateCartNumber",(data) =>{
+        this.cartNumberOfProducts = data.msg;
         })
-
-        this.emitter.on("updateNumber",(data) =>{
-        this.numberOfProducts = data.msg;
-        })
-
-        
-        },
+    },
     methods: {
-        sendEvent(updatedNumber){
-            this.emitter.emit("updateNumber",{msg: updatedNumber})
-        },
-        
-
-
         checkLogin() {
             Api.get('/login-check').then(response => {
                 this.isLoggedIn = response.data.loggedIn
@@ -141,7 +128,6 @@ Carts.vue
                 this.productID = [];
                 this.products = [];
                 this.productAndQuantity = [];
-                this.numberOfProducts = 0;
 
                 Api.get("/carts/getCart",{withCredentials:true})
                     .then(response => {
@@ -153,7 +139,6 @@ Carts.vue
                         
                         for (let i = 0; i <= this.cartProducts.length-1; i++){
                             this.productID[i] = this.cartProducts[i].product_id;
-                            this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
                             
                             const newProduct = {
                                 cartProduct_id : this.cartProducts[i].product_id,
@@ -162,7 +147,7 @@ Carts.vue
                             this.productAndQuantity.push(newProduct);
                         }
                         this.getProductsInfo();
-                        this.sendEvent(this.numberOfProducts);
+                        this.emitter.emit("requestCurrentNumber");
                     }).catch(error => {
                         const backendMessage = error.response?.data.message;
                         const requestStatus = error.response?.status;
@@ -210,8 +195,7 @@ Carts.vue
 
                         const productInProducts = this.products.find(product => product._id === product_id); 
                         this.cart_total_sum += productInProducts.price;
-                        this.numberOfProducts += 1;
-                        this.sendEvent(this.numberOfProducts);
+                        this.emitter.emit("requestCurrentNumber");
                     }
                 
                 })
@@ -247,7 +231,6 @@ Carts.vue
                         this.cart_total_sum -= productInProducts.price;
                         console.log("cart total sum = ",this.cart_total_sum);
                     }
-                    this.numberOfProducts -=1;
                     if (product.product_quantity === 0){
                         location.reload();
                     }
@@ -255,7 +238,7 @@ Carts.vue
                     // this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
                     //     return total + product.product_quantity;}, 0);                  //recalulate all quantitys
     
-                    this.sendEvent(this.numberOfProducts);
+                    this.emitter.emit("requestCurrentNumber");
                         
                 })
                 .catch(error => {
@@ -270,10 +253,9 @@ Carts.vue
                     this.productID = [];
                     this.products = [];
                     this.productAndQuantity = [];
-                    this.numberOfProducts = 0;
 
                     this.message = "All products removed from the cart";
-                    this.sendEvent(this.numberOfProducts);
+                    this.emitter.emit("requestCurrentNumber");
                 })
             
         },

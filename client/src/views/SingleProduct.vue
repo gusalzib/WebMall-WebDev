@@ -57,19 +57,10 @@ export default {
         
         this.getProduct();
         this.checkLogin();
-
-        this.emitter.emit("requestCurrentNumber");
-
-        this.emitter.on("updateNumber",(data) => {
-        this.numberOfProducts = data.msg;
-        });
+        this.numberOfProducts = 0;
     },
     methods: {
-        sendEvent(){
-            const updatedNumber = this.numberOfProducts + 1;
-            this.emitter.emit("updateNumber",{msg: updatedNumber});
-        },
-        
+       
         getProduct() {
             const productID = this.$route.params.productID;
             Api.get(`/singleProduct/${productID}`)
@@ -87,8 +78,6 @@ export default {
             return discountedPrice.toFixed(2);
         },
         async addToCart(productId) {
-            this.emitter.emit("requestCurrentNumber");
-            this.numberOfProducts = 0;
             this.cartProducts = [];
             
             await Api.get("/carts/getCart",{withCredentials:true}).then(response => {
@@ -96,10 +85,6 @@ export default {
                         this.cart = response.data.cart;
                         this.cartProducts = this.cart.products; 
                         this.cartId = this.cart._id;
-                      
-                        for (let i = 0; i <= this.cartProducts.length-1; i++){
-                            this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
-                        }
                     })
                     .catch(error => {
                         this.confirmation_message = error.message;
@@ -107,7 +92,7 @@ export default {
             if (this.isLoggedIn) {
                 Api.put(`/carts/${this.cartId}/${productId}`).then(response => {
                 if (response.status === 200) {
-                    this.sendEvent(this.numberOfProducts);
+                    this.emitter.emit("requestCurrentNumber");
                     
                     document.getElementById("error_message").style.display = "none";
                     document.getElementById("confirmation_message").innerHTML = "Product added successfully";

@@ -227,21 +227,27 @@ export default {
   components: { Stores, CartsVue, SingleProduct },
   data: () => ({
       isLoggedIn: false,
-    isAdmin: false,
+      isAdmin: false,
       isSeller: false,
       cartProducts: [],
       numberOfProducts: 0,
-      newNumberOfProducts: 0
+      newNumberOfProducts: 0,
+      isCheckingCart: false
   }),
 
   mounted() {
     this.checkLogin();
-    this.sendEvent(this.numberOfProducts);
+
+    this.emitter.on("requestCurrentNumber", () => {
+        if(!this.isCheckingCart){
+          this.checkCart();
+        }
+    })
 
     this.emitter.on("updateNumber",(data) =>{
       this.numberOfProducts = data.msg;
-     })
-    
+    })
+
   },
 
   methods: {
@@ -278,29 +284,33 @@ export default {
       }
     },
     sendEvent(updatedNumber){
-            this.emitter.emit("updateNumber",{msg: updatedNumber})
-        },
+      this.emitter.emit("updateNumber",{msg: updatedNumber})
+    },
+    cartSendEvent(updatedCartNumber){
+      this.emitter.emit("updateCartNumber",{msg: updatedCartNumber})
+    },
 
-     checkCart (){
+    checkCart (){
       try{
-            this.numberOfProducts = 0;
-            this.cartProducts = [];
-            Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
-              this.cart = response.data.cart;
-              this.cartProducts = this.cart.products;
+        this.isCheckingCart = true;
+        this.numberOfProducts = 0;
+        this.cartProducts = [];
+        Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
+          this.cart = response.data.cart;
+          this.cartProducts = this.cart.products;
 
-              for (let i = 0; i <= this.cartProducts.length-1; i++){
-              this.numberOfProducts += this.cartProducts[i].product_quantity;
-              }
-            
-              this.sendEvent(this.numberOfProducts);
+          for (let i = 0; i <= this.cartProducts.length-1; i++){
+          this.numberOfProducts += this.cartProducts[i].product_quantity;
+          }
 
-            })
-          
-          
-       
+          this.sendEvent(this.numberOfProducts);
+          this.cartSendEvent(this.numberOfProducts);
+          this.isCheckingCart = false;
+
+        })
       }catch (error) {
-        console.log(error.message)
+        console.log(error.message);
+        this.isCheckingCart = false;
       }
     },
     logout() {
