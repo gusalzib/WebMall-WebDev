@@ -151,22 +151,9 @@ exports.searchOrders = async (req, res) => {
     var orders = [];
 
     try {
-      // Map to convert ObjectId fields to strings
-      searchedOrders = searchedOrders.map((order) => ({
-        ...order,
-        _id: order._id.toString(),
-        buyer_id: order.buyer_id.toString(),
-          store_id: order.store_id.toString(),
-        zipcode: order.zipcode.toString(),
-        payment_id: order.payment_id ? order.payment_id.toString() : null, // If it exists
-      }));
-        
       const options = {
         includeScore: true,
         keys: [
-          "_id",
-          "buyer_id",
-          "store_id",
           "street",
           "city",
           "zipcode",

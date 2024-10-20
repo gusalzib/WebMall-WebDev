@@ -122,6 +122,142 @@
 						"url": "{{host}}/api/login"
 					},
 					"response": []
+				},
+				{
+					"name": "Login CHECK",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									" var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"message\", jsonData.message);\r",
+									"pm.environment.set(\"session_isAuth\", jsonData.session_isAuth);\r",
+									"pm.environment.set(\"sessionBuyerID\", jsonData.sessionBuyerID);\r",
+									"pm.environment.set(\"session_isAdmin\", jsonData.session_isAdmin);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/login-check"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/logout"
+					},
+					"response": []
+				},
+				{
+					"name": "Login again",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									" var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"message\", jsonData.message);\r",
+									"pm.environment.set(\"session_isAuth\", jsonData.session_isAuth);\r",
+									"pm.environment.set(\"sessionBuyerID\", jsonData.sessionBuyerID);\r",
+									"pm.environment.set(\"session_isAdmin\", jsonData.session_isAdmin);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/login"
+					},
+					"response": []
 				}
 			]
 		},
@@ -242,8 +378,8 @@
 									"pm.test(\"response should have valid JSON data\", function () {\r",
 									"    var jsonData = pm.response.json();\r",
 									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
-									"    pm.expect(jsonData.price).to.eql(15);\r",
-									"    pm.expect(jsonData.category).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.price).to.eql(45);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
 									"    pm.expect(jsonData.discount).to.eql(1);\r",
 									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
 									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
@@ -289,17 +425,217 @@
 								},
 								{
 									"key": "category",
-									"value": "Postman product",
+									"value": "Electronics",
 									"type": "text"
 								},
 								{
 									"key": "price",
-									"value": "15",
+									"value": "45",
 									"type": "text"
 								},
 								{
 									"key": "discount",
 									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{host}}/api/addProduct"
+					},
+					"response": []
+				},
+				{
+					"name": "create product Copy 4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Search String Product');\r",
+									"    pm.expect(jsonData.price).to.eql(35);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(0);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"productID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Search String Product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Electronics",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "35",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{host}}/api/addProduct"
+					},
+					"response": []
+				},
+				{
+					"name": "create product Copy 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
+									"    pm.expect(jsonData.price).to.eql(25);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(0);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"productID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Electronics",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "25",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "0",
 									"type": "text"
 								},
 								{
@@ -357,6 +693,93 @@
 					"response": []
 				},
 				{
+					"name": "Get products with filter",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/products/filter/Electronics/1/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Get/ search a product by search string",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/products/searchProducts/string"
+					},
+					"response": []
+				},
+				{
+					"name": "Get  products on sale (discount > 0)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/products/sales"
+					},
+					"response": []
+				},
+				{
 					"name": "Get product by id",
 					"event": [
 						{
@@ -399,9 +822,9 @@
 									"pm.test(\"response should have valid JSON data\", function () {\r",
 									"    var jsonData = pm.response.json();\r",
 									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
-									"    pm.expect(jsonData.price).to.eql(15);\r",
-									"    pm.expect(jsonData.category).to.eql(\"Postman product\");\r",
-									"    pm.expect(jsonData.discount).to.eql(1);\r",
+									"    pm.expect(jsonData.price).to.eql(25);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(0);\r",
 									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
 									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
 									"    pm.expect(jsonData.description).to.eql(\"Postman product (patch)\");\r",
@@ -1367,6 +1790,38 @@
 					"response": []
 				},
 				{
+					"name": "create order Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"buyer_id\": \"{{sessionBuyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-02-23\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"complete\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/orders"
+					},
+					"response": []
+				},
+				{
 					"name": "Get all orders",
 					"event": [
 						{
@@ -1401,6 +1856,34 @@
 							}
 						},
 						"url": "{{host}}/api/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Get/ search an Order by a search string. In this case we are searching for an Order with city: halmstad",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/orders/searchOrders/halmstad"
 					},
 					"response": []
 				},

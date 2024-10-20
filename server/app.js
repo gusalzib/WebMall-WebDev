@@ -274,6 +274,7 @@ const {
   searchOrders,
   createPaymentLog,
 } = require("./controllers/orderController.js");
+
 app.get("/api/orders/searchOrders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
 // app.post("/api/orders/:buyer_id", createOrder);
@@ -285,8 +286,8 @@ app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
 
-app.get("/api/orders/:order_id/stores", getOrdersStores);
-app.post("/api/orders/paymentGateway/paymentConfirmation", createPaymentLog);
+// app.get("/api/orders/:order_id/stores", getOrdersStores);
+// app.post("/api/orders/paymentGateway/paymentConfirmation", createPaymentLog);
 /* ===============================BUYER ENDPOINTS========================================== */
 const {
   createbuyer,
@@ -298,9 +299,10 @@ const {
   patchSpecificBuyer,
   getBuyerProfile,
 } = require("./controllers/buyerController.js");
+
 app.post("/api/signup", createbuyer);
 // app.post("/api/buyers", createbuyer);
-app.post("/api/carts/:cart_id/buyers", createbuyer);
+// app.post("/api/carts/:cart_id/buyers", createbuyer);
 app.delete("/api/buyers", deleteAllBuyers);
 app.get("/api/buyers", getAllBuyers);
 app.get("/api/buyers/:buyer_id", getSpecificBuyer);
@@ -329,7 +331,7 @@ app.put("/api/carts/:cart_id/:product_id", putProductInCart);
 app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
 
 app.post("/api/carts", createCart);
-app.delete("/api/carts/:cart", deleteCartById);
+// app.delete("/api/carts/:cart", deleteCartById);
 app.delete("/api/carts", deleteAllCarts);
 app.get("/api/carts", getAllCarts);
 
