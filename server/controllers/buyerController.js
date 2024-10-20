@@ -192,7 +192,7 @@ exports.getAllBuyers = async (req, res) => {
         console.log(buyers);// print the objects in the console to debug
         res.status(200).json(buyers);
     } catch (error) {
-        res.status(400).json({ "Error message": "Could not fetch buyers", error });
+        res.status(400).json({ message: "Could not fetch buyers", error });
     }
 };
 
@@ -201,7 +201,7 @@ exports.getSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;
         if (!buyerId) {
-            res.status(404).json({ message: "buyer id does not exist!" })
+            res.status(404).json({ message: "No buyer was found!" })
         }
 
         const buyer = await Buyer.findById(buyerId);
@@ -209,7 +209,7 @@ exports.getSpecificBuyer = async (req, res) => {
         res.status(200).json(buyer);
 
     } catch (error) {
-        res.status(400).json({ "Error message": "Could not fetch buyers" });
+        res.status(400).json({ message: "Something went wrong. Could not fetch buyers" });
     }
 };
 
@@ -220,7 +220,7 @@ exports.getBuyerProfile = async (req, res) => {
         const buyerId = req.session.buyer_id;
         console.log(buyerId)
         if (!buyerId) {
-            return res.status(404).json({ message: "buyer id does not exist!" });
+            return res.status(404).json({ message: "Not Logged in. Please log in to see your profile!" });
         }
 
         const buyer = await Buyer.findById(buyerId);
@@ -228,7 +228,7 @@ exports.getBuyerProfile = async (req, res) => {
         res.status(200).json(buyer);
 
     } catch (error) {
-        res.status(400).json({ "Error message": "Could not fetch buyers" });
+        res.status(400).json({ message: "Something went wrong. Could not fetch profile information." });
     }
 };
 

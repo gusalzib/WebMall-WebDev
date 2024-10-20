@@ -1,4 +1,5 @@
 const Buyer = require("../models/Buyer.js");
+const Seller = require("../models/Seller.js");
 const emailValidator = require('validator');
 const session = require('express-session');
 const cookie = require('express-cookie');
@@ -11,11 +12,37 @@ const cookieSession = require("cookie-session");
 exports.validateUser = async (req, res) => {
     
     try {
+        var seller = new Seller();
         const { email, password } = req.body;
 
         const buyer = await Buyer.findOne({ email });
         if (!buyer) {
-            return res.status(404).json("User not found!");
+            seller = await Seller.findOne({ email });
+            if (!seller) {
+                return res.status(404).json("User not found!");
+
+            } else {
+                if (password !== seller.password) {
+                    return res.status(401).json("Incorrect password!");
+                } else {
+                    req.session.isSeller = true;
+                    req.session.isAuthenticated = true;
+                    req.session.seller_id = seller._id;
+                    console.log("Seller Session variables");
+                    console.log(req.session.isAuthenticated);
+                    console.log(req.session.seller_id);
+
+                    const tempPostmanIsAuth = req.session.isAuthenticated;
+                    const tempPostmanSellerId = req.session.seller_id;
+
+                    res.status(200).json({
+                      message: "Seller login successfull!",
+                      sessionSellerID: tempPostmanSellerId,
+                      session_isAuth: tempPostmanIsAuth,
+                    });
+                    return;
+                }
+            }
         }
         if(password !== buyer.password){
             

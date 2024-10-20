@@ -163,8 +163,20 @@ Carts.vue
                         }
                         this.getProductsInfo();
                         this.sendEvent(this.numberOfProducts);
+                    }).catch(error => {
+                        const backendMessage = error.response?.data.message;
+                        const requestStatus = error.response?.status;
+
+
+                        if (requestStatus === 401) {
+                            console.log(backendMessage)
+                            document.getElementById("confirmation_message").style.display = "none";
+                            document.getElementById("error_message").innerHTML = backendMessage;
+                            document.getElementById("error_message").style.display = "block";
+                        }
                     })
-            }catch(error) {
+            } catch (error) {
+
                 this.error_message = error.message;
             }
         },

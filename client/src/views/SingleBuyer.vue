@@ -148,8 +148,17 @@ export default {
                     this.buyer = response.data;
                 })
                 .catch(error => {
+                    // document.getElementById("error_message").style.display = "block";
+                    // document.getElementById("error_message").innerHTML = "Buyer profile not found";
+                    const backendMessage = error.response?.data.message;
+                    const requestStatus = error.response?.status;
+                    setTimeout(() => {
+                        const htmlElement = document.getElementById("error_message");
+                        htmlElement.style.display = 'none';
+                    }, 5000);
+                    document.getElementById("confirmation_message").style.display = "none";
+                    document.getElementById("error_message").innerHTML = backendMessage;
                     document.getElementById("error_message").style.display = "block";
-                    document.getElementById("error_message").innerHTML = "Buyer profile not found";
         })
         }, 
         setActive(section) {
@@ -170,6 +179,10 @@ export default {
                 var response = await Api.put(`/buyers/editProfile`, this.buyer);
                 
                 if (response.status === 200) {
+                    setTimeout(() => {
+                        const htmlElement = document.getElementById("confirmation_message");
+                        htmlElement.style.display = 'none';
+                    }, 5000);
                     document.getElementById("error_message").style.display = "none";
                     document.getElementById("confirmation_message").innerHTML = "Updated successfully";
                     document.getElementById("confirmation_message").style.display = "block";
@@ -179,6 +192,10 @@ export default {
                 const result = error.response?.status;
                 const result_message = error.response?.data.message
                 if (result === 400) {
+                    setTimeout(() => {
+                        const htmlElement = document.getElementById("error_message");
+                        htmlElement.style.display = 'none';
+                    }, 5000);
                     document.getElementById("error_message").style.display = "block";
                     document.getElementById("error_message").innerHTML = result_message;
                 }
@@ -239,6 +256,10 @@ export default {
                     } else {
                         document.getElementById("order_error_message").innerHTML = "No orders yet";
                         document.getElementById("order_error_message").style.display = "block";
+                        setTimeout(() => {
+                            const htmlElement = document.getElementById("order_error_message");
+                            htmlElement.style.display = 'none';
+                        }, 5000);
                         
                     }
                 })
@@ -248,6 +269,7 @@ export default {
                 if (result === 404) {
                     document.getElementById("order_error_message").style.display = "block";
                     document.getElementById("order_error_message").innerHTML = result_message;
+
                 }
                     
                 });
@@ -255,6 +277,7 @@ export default {
             } catch (error) {
                 document.getElementById("order_error_message").style.display = "block";
                 document.getElementById("order_error_message").innerHTML = result_message;
+                
             }
         },
         deleteOrder(orderId) {
@@ -264,6 +287,12 @@ export default {
                 this.deletedOrder = response.data;
             }).catch(error => {
                 this.error_message = error.message;
+                document.getElementById("error_message").style.display = "block";
+                document.getElementById("error_message").innerHTML = result_message;
+                        setTimeout(() => {
+                            const htmlElement = document.getElementById("error_message");
+                            htmlElement.style.display = 'none';
+                        }, 5000);
             })
         }, 
         getStoreInfo() {

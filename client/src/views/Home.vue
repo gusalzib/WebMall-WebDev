@@ -6,7 +6,7 @@
         <!-- <h3>Continue as a...</h3> -->
         <!-- <router-link class="nav-links-mobile-view top-link" to="/">Buyer</router-link>or -->
          <div class="banner-overlay-button-container">
-            <router-link id="overlay-button" to="/">Continue as Seller</router-link>
+            <router-link id="overlay-button" to="/sellers">Continue as Seller</router-link>
             <router-link id="overlay-button" to="/Stores">Explore Stores</router-link>
          </div>
 

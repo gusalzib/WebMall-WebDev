@@ -32,7 +32,7 @@
         <router-link class="nav-links" to="/stores">Stores</router-link> -->
         <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
         <router-link class="nav-links" to="/orders" v-if="this.isAdmin">Order</router-link>
-        <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn">Profile</router-link>
+        <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn && !this.isSeller">Profile</router-link>
         <router-link class="nav-links" to="/login" v-if="!this.isLoggedIn">Login</router-link>
         <router-link class="nav-links" to="/" @click="logout()"  v-if="this.isLoggedIn">Logout</router-link>
         <router-link class="nav-links" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
@@ -55,7 +55,7 @@
       <router-link class="nav-links-mobile-view" to="/stores">Stores</router-link>
       <router-link class="nav-links-mobile-view" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
       <router-link class="nav-links-mobile-view" to="/orders" v-if="this.isAdmin">Order</router-link>
-      <router-link class="nav-links-mobile-view" to="/buyers/profile" v-if="this.isLoggedIn">profile</router-link>
+      <router-link class="nav-links-mobile-view" to="/buyers/profile" v-if="this.isLoggedIn && !this.isSeller">profile</router-link>
       <router-link class="nav-links-mobile-view" to="/login" v-if="!this.isLoggedIn">Login</router-link>
       <router-link class="nav-links-mobile-view" to="/" @click="logout()" v-if="this.isLoggedIn">Logout</router-link>
       <router-link class="nav-links-mobile-view" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
@@ -101,16 +101,16 @@
           <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
             <h6 class="text-uppercase mb-4 font-weight-bold">Products</h6>
             <p>
-              <a class="text-white">Clothing</a>
+              <a class="text-white" >Clothes</a>
             </p>
             <p>
-              <a class="text-white">MDWordPress</a>
+              <a class="text-white">Electronics</a>
             </p>
             <p>
-              <a class="text-white">BrandFlow</a>
+              <a class="text-white">Art</a>
             </p>
             <p>
-              <a class="text-white">Bootstrap Angular</a>
+              <a class="text-white">Sales</a>
             </p>
           </div>
           <!-- Grid column -->
@@ -126,10 +126,10 @@
               <a class="text-white">Your Account</a>
             </p>
             <p>
-              <a class="text-white">Become an Affiliate</a>
+              <a class="text-white">Profile</a>
             </p>
             <p>
-              <a class="text-white">Shipping Rates</a>
+              <a class="text-white">Edit you personal data</a>
             </p>
             <p>
               <a class="text-white">Help</a>
@@ -142,8 +142,8 @@
           <!-- Grid column -->
           <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
             <h6 class="text-uppercase mb-4 font-weight-bold">Contact</h6>
-            <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p>
-            <p><i class="fas fa-envelope mr-3"></i> info@gmail.com</p>
+            <p><i class="fas fa-home mr-3"></i> Gothenburg, Sweden</p>
+            <p><i class="fas fa-envelope mr-3"></i> webmall@gmail.com</p>
             <p><i class="fas fa-phone mr-3"></i> + 01 234 567 88</p>
             <p><i class="fas fa-print mr-3"></i> + 01 234 567 89</p>
           </div>
@@ -162,7 +162,7 @@
           <div class="col-md-7 col-lg-8 text-center text-md-start">
             <!-- Copyright -->
             <div class="p-3">
-              © 2020 Copyright:
+              © 2024 Copyright:
               <a class="text-white" href="https://mdbootstrap.com/"
                  >MDBootstrap.com</a
                 >
@@ -227,7 +227,8 @@ export default {
   components: { Stores, CartsVue, SingleProduct },
   data: () => ({
       isLoggedIn: false,
-      isAdmin: false,
+    isAdmin: false,
+      isSeller: false,
       cartProducts: [],
       numberOfProducts: 0,
       newNumberOfProducts: 0
@@ -262,14 +263,18 @@ export default {
         Api.get('/login-check').then(response => {
           this.isLoggedIn = response.data.loggedIn;
           this.isAdmin = response.data.isAdmin;
+          this.isSeller = response.data.isSeller;
           console.log('Is authenticated: ', this.isLoggedIn)
           console.log('Is admin: ', this.isAdmin)
-          if(this.isLoggedIn){
+          console.log('Is seller: ', this.isSeller)
+          if(this.isLoggedIn && !this.isSeller){
           this.checkCart (); 
           }
         })
       } catch (error) {
-        console.log(error.message)
+        // console.log(error.message)
+        console.log('User type has not cart')
+
       }
     },
     sendEvent(updatedNumber){

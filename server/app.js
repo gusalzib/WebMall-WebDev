@@ -185,11 +185,22 @@ app.get("/api/login-check", (req, res) => {
           session: req.session.isAuthenticated,
         });
       } else {
-        res.status(200).json({
-          loggedIn: true,
-          isAdmin: false,
-          session: req.session.isAuthenticated,
-        });
+        if (req.session.isSeller) {
+          res
+            .status(200)
+            .json({
+              loggedIn: true,
+              isAdmin: false,
+              isSeller: true,
+              session: req.session.isAuthenticated,
+            });
+        } else {
+            res.status(200).json({
+              loggedIn: true,
+              isAdmin: false,
+              session: req.session.isAuthenticated,
+            });        }
+
       }
     } else {
       res.status(401).json({ loggedIn: false });

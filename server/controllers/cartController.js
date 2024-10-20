@@ -50,7 +50,11 @@ exports.getAllCarts = async (req, res) => {
     }
 }
 exports.getCartById = async (req, res) => {
-    
+    if (req.session.seller_id) {
+        console.log('i got here')
+        res.status(401).json({ message: "Logged is as seller. Please log in as buyer to see your cart. " })
+        return;
+    }
     const buyerId = req.session.buyer_id;
     try{
         if(!buyerId){
