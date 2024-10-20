@@ -8,7 +8,7 @@ Carts.vue
 
 
 <div class="cart-card-container" v-if="cartProducts.length >  0">
-    <div v-for="product in products" :key="product._id" class="cart-card"> 
+    <div v-for="product in products" :key="product._id" class="cart-card" > 
         <div class="cart-picture-card">
             <img :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product Image" />
         </div>
@@ -107,6 +107,7 @@ Carts.vue
     
     mounted() {
         this.getCartById();
+        this.checkLogin();
 
         this.emitter.on("requestCurrentNumber", () => {
             this.sendEvent(this.numberOfProducts);
@@ -123,29 +124,32 @@ Carts.vue
             this.emitter.emit("updateNumber",{msg: updatedNumber})
         },
         
+
+
         checkLogin() {
-                console.log('sasd')
-                try {
-                    Api.get('/login-check').then(response => {
-                    this.isLoggedIn = response.data.loggedIn;
-                    this.isAdmin = response.data.isAdmin;
-                    console.log('Is authenticated: ', this.isLoggedIn)
-                    console.log('Is admin: ', this.isAdmin)
-                    if (response.status === 401) {
-                        window.location.replace('/login')
-                    }
-                    })
-
-                } catch (error) {
-                    console.log(error.message)
-            }
-
+            Api.get('/login-check').then(response => {
+                this.isLoggedIn = response.data.loggedIn
+                console.log(this.isLoggedIn)
+            }).catch(error => {
+                console.log('failed to authenticate')
+                this.error_message = 'Not logged in. Please login to be able to add products to you cart.'
+            })
         },
         getCartById() {
+<<<<<<< Updated upstream
+            try{
+                this.cartProducts = [];
+                this.productID = [];
+                this.products = [];
+                this.productAndQuantity = [];
+                this.numberOfProducts = 0;
+=======
             this.cartProducts = [];
             this.productID = [];
             this.products = [];
             this.productAndQuantity = [];
+            this.numberOfProducts = 0;
+>>>>>>> Stashed changes
 
                 Api.get("/carts/getCart",{withCredentials:true})
                     .then(response => {
@@ -168,10 +172,13 @@ Carts.vue
                         this.getProductsInfo();
                         this.sendEvent(this.numberOfProducts);
                     })
-                    .catch(error => {
-                        this.error_message = error.message;
-            })
+            }catch(error) {
+                this.error_message = error.message;
+            }
         },
+
+
+
         async getProductsInfo() {
             for (let i = 0; i<= this.cartProducts.length-1; i++){
                 await Api.get(`/products/${this.productID[i]}`).then(response => {
@@ -184,9 +191,15 @@ Carts.vue
             }
         },
         getProductQuantity(product_id ){
+        
             const product = this.productAndQuantity.find(products => products.cartProduct_id === product_id)
-
-            return product.product_quantity;
+<<<<<<< Updated upstream
+            return product ? product.product_quantity: 0;
+=======
+            const quantity = product ? product.product_quantity: 0;
+            console.log("product id = ",product_id,"quantity = ", quantity);
+            return quantity;
+>>>>>>> Stashed changes
         },
     
         putProductInCart(product_id){
@@ -217,25 +230,59 @@ Carts.vue
         removeOneProductFromCart(product_id){
             Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
                 .then(response => {
-
+<<<<<<< Updated upstream
+                    
                     const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update product_quantity
                     if(product && product.product_quantity > 0){
-                        product.product_quantity -= 1;
+=======
 
-                        const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
-                        if (productInProducts){
-                            this.cart_total_sum -= productInProducts.price;
-                        }
-                        
-                        if(product.product_quantity === 0){
+                    const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update productAndQuantity
+                   
+                    if(product && product.product_quantity > 1){
+>>>>>>> Stashed changes
+                        product.product_quantity -= 1;
+                        console.log("product.productQuantity = ",product.product_quantity);
+
+                    }else{
+                            
                             this.productAndQuantity = this.productAndQuantity.filter(product => product.cartProduct_id !== product_id); //remove product if 0
+                            console.log("productAndQuantity = ",this.productAndQuantity);
+                            console.log("last item");
                         }
+                    
+                    
+                    const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
+                    if (productInProducts){
+                        this.cart_total_sum -= productInProducts.price;
+                        console.log("cart total sum = ",this.cart_total_sum);
                     }
+<<<<<<< Updated upstream
+                    this.numberOfProducts -=1;
+                    if (product.product_quantity === 0){
+                        location.reload();
+                    }
+            
+                    // this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
+                    //     return total + product.product_quantity;}, 0);                  //recalulate all quantitys
+    
+                    this.sendEvent(this.numberOfProducts);
+=======
+                        
+                       
+                    
+                    
             
                     this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
                         return total + product.product_quantity;}, 0);                  //recalulate all quantitys
+
+                    console.log("number of products = ",this.numberOfProducts)
+
+                    this.sendEvent(this.numberOfProducts);
     
-                        this.sendEvent(this.numberOfProducts);
+                    
+                        
+                    
+>>>>>>> Stashed changes
                         
                 })
                 .catch(error => {
@@ -250,6 +297,7 @@ Carts.vue
                     this.productID = [];
                     this.products = [];
                     this.productAndQuantity = [];
+                    this.numberOfProducts = 0;
 
                     this.message = "All products removed from the cart";
                     this.sendEvent(this.numberOfProducts);

@@ -49,6 +49,7 @@ export default {
         confirmation_message: '',
         error_message: '',
         isLoggedIn: false,
+        cartProducts: [],
         numberOfProducts: 0
     })
     ,
@@ -87,13 +88,18 @@ export default {
         },
         async addToCart(productId) {
             this.emitter.emit("requestCurrentNumber");
+            this.numberOfProducts = 0;
+            this.cartProducts = [];
             
             await Api.get("/carts/getCart",{withCredentials:true}).then(response => {
                         
                         this.cart = response.data.cart;
-                        console.log(this.cart)
+                        this.cartProducts = this.cart.products; 
                         this.cartId = this.cart._id;
-                        console.log(this.cartId)
+                      
+                        for (let i = 0; i <= this.cartProducts.length-1; i++){
+                            this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
+                        }
                     })
                     .catch(error => {
                         this.confirmation_message = error.message;
@@ -101,7 +107,8 @@ export default {
             if (this.isLoggedIn) {
                 Api.put(`/carts/${this.cartId}/${productId}`).then(response => {
                 if (response.status === 200) {
-                    this.sendEvent();
+                    this.sendEvent(this.numberOfProducts);
+                    
                     document.getElementById("error_message").style.display = "none";
                     document.getElementById("confirmation_message").innerHTML = "Product added successfully";
                     document.getElementById("confirmation_message").style.display = "block";

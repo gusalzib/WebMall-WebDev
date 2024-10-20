@@ -265,14 +265,12 @@ export default {
           console.log('Is authenticated: ', this.isLoggedIn)
           console.log('Is admin: ', this.isAdmin)
           if(this.isLoggedIn){
-       this.checkCart (); 
-      }
+          this.checkCart (); 
+          }
         })
-      
       } catch (error) {
         console.log(error.message)
       }
-
     },
     sendEvent(updatedNumber){
             this.emitter.emit("updateNumber",{msg: updatedNumber})
@@ -280,8 +278,7 @@ export default {
 
      checkCart (){
       try{
-        
-       
+            this.numberOfProducts = 0;
             this.cartProducts = [];
             Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
               this.cart = response.data.cart;
