@@ -182,7 +182,7 @@ exports.searchProducts = async (req, res) => {
         res.status(200).json(products)
     } catch (error) {
         console.log(error.message)
-        res.status(400).json({"Message": "No results!"})
+        res.status(400).json({message: "No results!"})
     }
 }
 

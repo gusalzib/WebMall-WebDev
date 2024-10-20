@@ -33,7 +33,7 @@ exports.deleteAllCarts = async (req, res) => {
     const deletedCarts =await Cart.deleteMany({});
     res.status(200).json({deletedCarts});
     } catch (error){
-        res.status(404).json({"Message" : "No carts found."})
+        res.status(404).json({message : "No carts found."})
     }
 }
 
@@ -44,10 +44,10 @@ exports.getAllCarts = async (req, res) => {
             res.status(200).json({carts});
             console.log(carts.length);
         }else{
-            res.status(404).json({"Message" : "No carts found"})
+            res.status(404).json({message : "No carts found"})
         }
     }catch (error){
-        res.status(404).json({"Message" : "No carts found"})
+        res.status(404).json({message : "No carts found"})
     }
 }
 exports.getCartById = async (req, res) => {
@@ -56,17 +56,17 @@ exports.getCartById = async (req, res) => {
     console.log("buyer id from controller = "+buyerId)
     try{
         if(!buyerId){
-            return res.status(400).json({"message" : "User not logged in or email not in session."});
+            return res.status(400).json({message : "User not logged in or email not in session."});
         }
         const cart = await Cart.findOne({buyer_id : buyerId })
 
         if(!cart){
-            return res.status(404).json({"message": "Cart not found"});
+            return res.status(404).json({message: "Cart not found"});
         }
         res.status(200).json({cart});
         
     } catch (error){
-        res.status(404).json({"Message" : "Cart not found."})
+        res.status(404).json({message : "Cart not found."})
     }
 }
 
@@ -113,10 +113,10 @@ exports.putProductInCart = async (req, res) => {
             }
             res.status(200).json(updatedCart);
         } catch (error){
-            res.status(404).json({"Message" : "Product not found."})
+            res.status(404).json({message : "Product not found."})
         }
     } catch (error){
-        res.status(404).json({"Message" : "Cart is not found."});
+        res.status(404).json({message : "Cart is not found."});
     }
 }
 
@@ -152,10 +152,10 @@ exports.removeProduct = async (req, res) => {
                 res.status(200).json(updatedCart);
             } 
         }else {
-            res.status(404).json({"Message": "Product not found!"})
+            res.status(404).json({message: "Product not found!"})
         }
     } catch (error) {
-        res.status(404).json({"Message": "Cart not found!"})
+        res.status(404).json({message: "Cart not found!"})
     }
 }
 
@@ -166,7 +166,7 @@ exports.emptyCart = async (req, res) => {
         const cart = await Cart.findById(cartId);
         console.log ("inside empty cart. cart = " , cart);
         if(!cart) {
-            res.status(404).json({"message": "Cart not found"});
+            res.status(404).json({message: "Cart not found"});
         }
         if (cart.products.length > 0){
             console.log("inside if");
@@ -178,9 +178,9 @@ exports.emptyCart = async (req, res) => {
             res.status(200).json(updatedCart);  
             
         }else{
-            res.status(200).json({"Message": "Cart is empty"});
+            res.status(200).json({message: "Cart is empty"});
         }
     } catch (error) {
-        res.status(404).json({"Message" : "Cart not found"})
+        res.status(404).json({message : "Cart not found"})
     }
 }

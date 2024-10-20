@@ -5,7 +5,6 @@ Carts.vue
 <div class="Cart"></div>
     <!-- <p class="cart-text">This is my text.</p> -->
     <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
-      <p id="error_message">  {{ message }}</p>
 
 
 <div class="cart-card-container" v-if="cartProducts.length >  0">
@@ -74,8 +73,9 @@ Carts.vue
     <img :src="`http://localhost:3000/public/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
     </div>
 </div>
-<div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
-
+<div class="empty_cart_message" v-else> Your cart is currently empty!</div>
+		<div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+        <div id="error_message" class="error_message">{{ error_message }}</div>
 
 
 
@@ -95,11 +95,17 @@ Carts.vue
             productAndQuantity: [],
             cart_id: null,
             cart_total_sum : 0,
-            numberOfProducts: 0
+            numberOfProducts: 0,
+            error_message: '',
+            confirmation_message: '',
+            isLoggedIn: false,
+            isAdmin: false,
+            
+            
+        
     }),
     
     mounted() {
-        
         this.getCartById();
 
         this.emitter.on("requestCurrentNumber", () => {
@@ -117,6 +123,24 @@ Carts.vue
             this.emitter.emit("updateNumber",{msg: updatedNumber})
         },
         
+        checkLogin() {
+                console.log('sasd')
+                try {
+                    Api.get('/login-check').then(response => {
+                    this.isLoggedIn = response.data.loggedIn;
+                    this.isAdmin = response.data.isAdmin;
+                    console.log('Is authenticated: ', this.isLoggedIn)
+                    console.log('Is admin: ', this.isAdmin)
+                    if (response.status === 401) {
+                        window.location.replace('/login')
+                    }
+                    })
+
+                } catch (error) {
+                    console.log(error.message)
+            }
+
+        },
         getCartById() {
             this.cartProducts = [];
             this.productID = [];
@@ -145,7 +169,7 @@ Carts.vue
                         this.sendEvent(this.numberOfProducts);
                     })
                     .catch(error => {
-                        this.message = error.message;
+                        this.error_message = error.message;
             })
         },
         async getProductsInfo() {
@@ -154,7 +178,7 @@ Carts.vue
                     if (response.status === 200) {
                         this.products[i] = response.data;
                     } else {
-                        this.message = error.message;
+                        this.error_message = error.message;
                     }
                 })
             }
@@ -181,7 +205,13 @@ Carts.vue
                 
                 })
                 .catch(error => {
-                    this.message = error.message;
+                    // this.error_message = error.message
+                    const backendMessage = error.response?.data.message;
+                    const requestStatus = error.response?.status;
+
+                    document.getElementById("confirmation_message").style.display = "none";
+                    document.getElementById("error_message").innerHTML = backendMessage;
+                    document.getElementById("error_message").style.display = "block";
                 })
         },
         removeOneProductFromCart(product_id){

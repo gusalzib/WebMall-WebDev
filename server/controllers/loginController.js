@@ -53,7 +53,7 @@ exports.validateUser = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(400).json({ "Message": "Could not find an accoutn associated with this user." });
+        res.status(400).json({ message: "Could not find an accout associated with this user." });
         return;
     }
 

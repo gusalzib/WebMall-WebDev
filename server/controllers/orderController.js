@@ -186,7 +186,7 @@ exports.getAllOrders = async (req, res) => {
         const orders = await Order.find();
         console.log(orders);// print the objects in the console to debug
         if (!orders) {
-            res.status(404).json({ "Message": "Could not fetch orders" });
+            res.status(404).json({ message: "Could not fetch orders" });
             return;
         }
         res.status(200).json(orders);
@@ -408,6 +408,6 @@ exports.getOrdersStores = async (req, res) => {
 
         res.status(200).json()
     } catch (error) {
-        res.status(400).json({"Message": "No stores found"})
+        res.status(400).json({message: "No stores found"})
     }
 }

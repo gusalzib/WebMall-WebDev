@@ -13,7 +13,7 @@ const cookieSession = require("cookie-session");
 const connect_mongo = require("connect-mongo");
 const upload = require("./uploads.js");
 const fuse = require("fuse.js");
-const MemoryStore = require('memorystore')(session)
+const MemoryStore = require("memorystore")(session);
 /*0
 npm install cookie-parser
 npm install express-cookie
@@ -56,11 +56,32 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
+
+// PRODUCTION MODE SETTINGS ARE TEMPORARILY COMMENTED OUT.
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX PRODUCTION MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 // Enable cross-origin resource sharing for frontend must be registered before api
+// app.options(
+//   "*",
+//   cors({
+//     origin: "http://localhost:4173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     credentials: true,
+//   })
+// );
+
+// app.use(
+//   cors({
+//     origin: "http://localhost:4173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     credentials: true,
+//   })
+// );
+
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 app.options(
   "*",
   cors({
-    origin: "http://localhost:4173",
+    origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -68,7 +89,7 @@ app.options(
 
 app.use(
   cors({
-    origin: "http://localhost:4173",
+    origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -87,9 +108,14 @@ var root = path.normalize(__dirname + "/..");
 var client = path.join(root, "client", "dist");
 app.use(express.static(client));
 
-app.use('/public/product_images', express.static(path.join(__dirname, 'public/product_images')));
-app.use('/public/store_images', express.static(path.join(__dirname, 'public/store_images')));
-
+app.use(
+  "/public/product_images",
+  express.static(path.join(__dirname, "public/product_images"))
+);
+app.use(
+  "/public/store_images",
+  express.static(path.join(__dirname, "public/store_images"))
+);
 
 // Error handler (i.e., when exception is thrown) must be registered last
 var env = app.get("env");
@@ -108,34 +134,38 @@ app.use(function (err, req, res, next) {
   res.json(err_res);
 });
 
-// app.use(
-//   session({
-//     secret: process.env.SESSION_SECRET || "webmall",
-//     store: new MemoryStore({
-//       checkPeriod: 86400000,
-//     }),
-//     resave: false,
-//     saveUninitialized: false,
-//     cookie: {
-//       maxAge: 86400000,
-//       secure: process.env.NODE_ENV === "production",
-//       httpOnly: true,
-//       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-//       path: "/",
-//     },
-//   })
-// );
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 app.use(
   session({
-    cookie: { maxAge: 86400000 },
+    secret: process.env.SESSION_SECRET || "webmall",
     store: new MemoryStore({
-      checkPeriod: 86400000, // prune expired entries every 24h
+      checkPeriod: 86400000,
     }),
     resave: false,
-    secret: "dazzling pandas",
     saveUninitialized: false,
+    cookie: {
+      maxAge: 86400000,
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      path: "/",
+    },
   })
 );
+
+// PRODUCTION MODE SETTINGS ARE TEMPORARILY COMMENTED OUT.
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX PRODUCTION MODE XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+// app.use(
+//   session({
+//     cookie: { maxAge: 86400000 },
+//     store: new MemoryStore({
+//       checkPeriod: 86400000, // prune expired entries every 24h
+//     }),
+//     resave: false,
+//     secret: "dazzling pandas",
+//     saveUninitialized: false,
+//   })
+// );
 
 const isAuthenticated = (req, res, next) => {
   if (req.session.isAuthenticated) {
@@ -146,7 +176,7 @@ const isAuthenticated = (req, res, next) => {
 };
 app.get("/api/login-check", (req, res) => {
   try {
-    console.log('isAuthenticated '+req.session.isAuthenticated)
+    console.log("isAuthenticated " + req.session.isAuthenticated);
     if (req.session.isAuthenticated) {
       if (req.session.isAdmin) {
         res.status(200).json({
@@ -284,7 +314,10 @@ app.delete("/api/orders/:order_id", deleteSpecificOrder);
 app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
-app.get("/api/buyers/:buyer_id/orders/admin/orderhistory", getOrdersOfSpecificBuyerAdmin);
+app.get(
+  "/api/buyers/:buyer_id/orders/admin/orderhistory",
+  getOrdersOfSpecificBuyerAdmin
+);
 // app.get("/api/orders/:order_id/stores", getOrdersStores);
 // app.post("/api/orders/paymentGateway/paymentConfirmation", createPaymentLog);
 /* ===============================BUYER ENDPOINTS========================================== */

@@ -395,7 +395,7 @@ li {
 }
 
 #product-price {
-    color: rgb(5, 182, 37);
+    color: rgb(12, 124, 32);
     font-size: 1.4rem;
 }
 
@@ -835,6 +835,17 @@ compressed nor stretched to fit the scree width.*/
     font-size: 25px;
     
 }
+
+.empty_cart_message{
+    padding: 50px 100px;
+    background-color: var(--columbia-blue-lighter);
+    width: 60%;
+    margin: 15% auto;
+    box-shadow: var(--heavy-shadow);
+    border-radius: 10px;
+    font-size: 2rem;
+    
+}
 /* ******************************* */
 .cart-card-container {
     display: flex;
@@ -1076,6 +1087,11 @@ compressed nor stretched to fit the scree width.*/
         transform: none;
         width: 40px;
         height: 55px;
+    }
+    .empty_cart_message{
+        width: 95%;
+        font-size: large;
+        text-align: center;
     }
 
 }

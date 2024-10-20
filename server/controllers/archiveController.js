@@ -32,10 +32,10 @@ exports.getAllArchives = async (req, res) => {
         if(!archives.length == 0){
             res.status(200).json(archives);
         }else{
-            res.status(200).json({"Message" : "There is no archive "});
+            res.status(200).json({message : "There is no archive "});
         }
     }catch (error){
-        res.status(404).json({"Message" : "No archives found."})
+        res.status(404).json({message : "No archives found."})
     }
 }
 exports.getBuyersArchive = async (req, res) => {
@@ -44,12 +44,12 @@ exports.getBuyersArchive = async (req, res) => {
         const buyersArchive = await Archive.find({buyer_id : buyerId});
         
         if (!buyersArchive){
-            res.status(200).json({"Message" : "Buyer nr: "+buyerId+" has no archive"})
+            res.status(200).json({message : "Buyer nr: "+buyerId+" has no archive"})
         }else{
             res.status(200).json(buyersArchive);
         }
     }catch(error){
-        res.status(404).json({"Message" : "No buyer found."})
+        res.status(404).json({message : "No buyer found."})
     }
 }
 
@@ -61,12 +61,12 @@ exports.getArchiveSpecificOrder = async (req, res) => {
         const specificOrder = await Archive.findOne({order_id : orderId,buyer_id : buyerId});
 
         if (!specificOrder){
-            res.status(200).json({"Message" : "Buyer nr: "+buyerId+" has no archive"})
+            res.status(200).json({message : "Buyer nr: "+buyerId+" has no archive"})
         }else{
             res.status(200).json(specificOrder);
         }
     }catch(error){
-        res.status(404).json({"Message" : "No buyer found."})
+        res.status(404).json({message : "No buyer found."})
     }
 
 }

@@ -4,7 +4,7 @@
     <b-container fluid>
       <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
       <div class="addProduct-container">
-        <p id="error_message">{{ message }}</p>
+        <!-- <p id="error_message">{{ message }}</p> -->
         <form id="addProduct" enctype='multipart/form-data'>
           <h3>Add new product</h3>
 
@@ -37,7 +37,8 @@
           <button id="update-button" class="submit-button addProduct-button" v-on:click="createProduct()" type="button">Add</button>
         </form>
       </div>
-
+                <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+                <div id="error_message" class="error_message">{{ error_message }}</div>
     </b-container>
 
 
@@ -54,6 +55,8 @@ export default {
   data() {
     return {
       message: 'none',
+      confirmation_message: '',
+      error_message:'',
       product: {
         name: '',
         category: '',
@@ -95,14 +98,20 @@ export default {
         });
         if (res.status === 200) {
           document.getElementById("addProduct").reset();
-          document.getElementById("error_message").innerHTML = "Product added successfully!";
-          document.getElementById("error_message").style.display = "block";
+          document.getElementById("error_message").style.display = "none";
+          document.getElementById("confirmation_message").innerHTML = "Product added successfully!";
+          document.getElementById("confirmation_message").style.display = "block";
         } else {
+          document.getElementById("confirmation_message").style.display = "none";
           document.getElementById("error_message").innerHTML = "Product could not be added, please try again!";
           document.getElementById("error_message").style.display = "block";
         }
       } catch (error) {
-        document.getElementById("error_message").innerHTML = error.message;
+        const backendMessage = error.response?.data.message;
+        const requestStatus = error.response?.status;
+
+        document.getElementById("confirmation_message").style.display = "none";
+        document.getElementById("error_message").innerHTML = backendMessage;
         document.getElementById("error_message").style.display = "block";
       }
 

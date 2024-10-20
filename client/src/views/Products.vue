@@ -6,7 +6,7 @@
   <div>
     <b-container fluid>
       <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
-      <p id="error_message">This is an error message: {{ message }}</p>
+      <!-- <p id="error_message">This is an error message: {{ message }}</p> -->
 
       <!-- @submit.prevent="myFunction()", and your button could instead be <input type="submit" value="Submit"/>.
         The submit type will trigger the form to submit, and the submit.prevent will prevent the default

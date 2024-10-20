@@ -25,7 +25,7 @@ const createStore = async (req, res) => {
 
         if (!storeValidation.success) {
             console.log("Did we get here? 1.15");
-            res.status(400).json({"Message": storeValidation.message});
+            res.status(400).json({message: storeValidation.message});
             return;
         }
         console.log("Did we get here? 1.25");
@@ -48,7 +48,7 @@ const createStore = async (req, res) => {
         res.status(200).json(newStore);
     } catch (error) {
         console.log(error.message);
-        res.status(500).json({"Message": "Failed to create a new Store"});
+        res.status(500).json({message: "Failed to create a new Store"});
         return;
     }
 };

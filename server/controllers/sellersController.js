@@ -23,7 +23,7 @@ const createSeller = async (req, res) => {
 
         res.status(200).json(newSeller);
     } catch (error) {
-        res.status(500).json({"Message": "Failed to create a new seller"})
+        res.status(500).json({message: "Failed to create a new seller"})
     }
 };
 
