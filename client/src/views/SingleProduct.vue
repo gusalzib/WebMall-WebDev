@@ -81,7 +81,7 @@ export default {
        
         getProduct() {
             const productID = this.$route.params.productID;
-            Api.get(`/singleProduct/${productID}`)
+            Api.get(`/single/product/${productID}`)
                 .then(response => {
                     
                     this.product = response.data;
