@@ -132,10 +132,86 @@ const deleteStore = async (req, res) => {
     }
 }
 
+const updateAFieldInStore = async (req, res) => {
+  try {
+    const store_Id = req.params.store_id;
+
+    const unUpdatedStore = await Store.findById(store_Id);
+
+    var storeName = req.body.store_name ? req.body.store_name : unUpdatedStore.store_name;
+    var storeOrgNum = req.body.org_number ? req.body.org_number : unUpdatedStore.org_number;
+    var storeDescription = req.body.description ? req.body.description : unUpdatedStore.description;
+    var storeProducts = req.body.products ? req.body.products : unUpdatedStore.products;
+    var storeLocation = req.body.location ? req.body.location : unUpdatedStore.location;
+    var storeProducts = req.body.products ? req.body.products : unUpdatedStore.products;
+    var storeSellers = req.body.sellers ? req.body.sellers : unUpdatedStore.sellers;
+    var storeLogo = req.body.logo_img ? req.body.logo_img : unUpdatedStore.logo_img;
+
+    console.log(unUpdatedStore);
+    const validateUpdate = validatePatchedStore(storeName, storeOrgNum, storeDescription,
+      storeLocation, storeProducts, storeSellers);
+    if (!validateUpdate.success) {
+      console.log("Did we get here? 1.15");
+      res.status(400).json({message: validateUpdate.message});
+      return;
+    }
+
+    console.log("Did we get here? 1.25");
+    if (!store_Id) {
+      return res.status(404).json({message: "Store not found"});
+    } else {
+      var patchedStore = await Store.findByIdAndUpdate(store_Id, {
+          store_name: req.body.store_name,
+          location: req.body.location,
+          org_number: req.body.org_number,
+          description: req.body.description,
+          products: req.body.products,
+          sellers: req.body.sellers,
+        }
+      );
+      res.status(200).json(patchedStore);
+    }
+  } catch (error) {
+    console.log(error.message);
+    res.status(400).json({message: "An error occurred"});
+  }
+};
+
+function validatePatchedStore(storeName, storeOrgNum, storeDescription,
+                              storeLocation, storeProducts, storeSellers) {
+  if(storeOrgNum < 1000000000 || storeOrgNum > 9999999999) {
+    return {
+      success: false,
+      message: "Organisation number should be 10 digits"
+    };
+  } else if (typeof storeName !=='string' || storeName.length > 100) {
+    return {
+      success: false, message: "Store name is too long."
+    };
+  } else if (typeof storeLocation !=='string' || storeLocation.length > 40) {
+      return {
+        success: false, message: "Store Location is too long." };
+  } else if (typeof storeSellers !=='string' || storeSellers.length > 40) {
+      return {
+    success: false, message: "Store seller description is too long." };
+  } else if (typeof storeProducts !=='string' || storeProducts.length > 40) {
+    return {
+      success: false, message: "Store product names are too long." };
+  } else if (typeof storeDescription !=='string' || storeDescription.length > 1000) {
+    return {
+      success: false, message: "Product description is too long." };
+  } else {
+    return {
+      success: true, message: "Store created!"};
+  }
+}
+
+
 module.exports = {
     createStore,
     getAllStores,
     getOneStore,
     updateStore,
-    deleteStore
+    deleteStore,
+    updateAFieldInStore
 };
