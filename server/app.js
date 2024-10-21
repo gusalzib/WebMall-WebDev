@@ -388,7 +388,7 @@ const {
 } = require("./controllers/archiveController.js");
 
 app.get(
-  "/api/archive/specificOrder/:buyer_id/:order_id",
+  "/api/archive/specific/order/:buyer_id/:order_id",
   getArchiveSpecificOrder
 );
 app.get("/api/archive/buyers/archive/:buyer_id", getBuyersArchive);
