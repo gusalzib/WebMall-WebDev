@@ -10,7 +10,7 @@
 
       <!-- @submit.prevent="myFunction()", and your button could instead be <input type="submit" value="Submit"/>.
         The submit type will trigger the form to submit, and the submit.prevent will prevent the default
-         submit behavior and execute myFunction as desired. 
+         submit behavior and execute myFunction as desired.
          https://stackoverflow.com/questions/48028718/using-event-modifier-prevent-in-vue-to-submit-form-without-redirection#:~:text=Try%20%40submit.,and%20execute%20myFunction%20as%20desired.-->
 
       <div class="search-container">
@@ -79,7 +79,7 @@
             </div>
             <router-link :to="`/editProduct/${product._id}`">
               <img id="product-image" :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product image"/></router-link>
-              
+
             <!-- {{ product }} -->
             <!-- <h3 id="product-name">{{ product.name }}</h3> -->
             <div style="text-align: left; padding-left: 15px;">
@@ -92,13 +92,13 @@
                 <p>Category: {{ product.category }}</p>
                 <p>Quantity: {{ product.quantity }}</p>
                 <p>Valid discount: {{ product.discount }}%</p>
-                
+
             </div>
             <button class="delete-button" v-on:click="deleteProduct(product._id)">Delete</button>
-            
+
             <router-link id="submit-button-link" :to="`/editProduct/${product._id}`"><button class="submit-button" >Update</button></router-link>
           </div>
-          
+
         </li>
       </div>
     </b-container>
@@ -117,7 +117,6 @@ export default {
       products: [],
       category: '',
       query: '',
-      category: '',
       price: '',
       name: '',
       searchString: '',
@@ -154,8 +153,8 @@ export default {
       Api.get(`/products/filter/${this.category}/${this.price}/${this.name}`).then(response => {
         this.products = response.data;
       }).catch(error => {
-        
-          document.getElementById('error_message').innerHTML = error.message        
+
+          document.getElementById('error_message').innerHTML = error.message
       })
       this.query = ''; //reset the query every time the button is clicked
     },
@@ -167,10 +166,10 @@ export default {
           this.products = response.data;
 
         }).catch(error => {
-            document.getElementById('error_message').innerHTML = error.message        
+            document.getElementById('error_message').innerHTML = error.message
         })
       }
-      
+
     },
         deleteProduct(productId) {
             Api.delete(`products/${productId}`).then(response => {
@@ -180,13 +179,13 @@ export default {
                         this.deletedProduct = response.data;
                         document.getElementById("confirmation_message").innerHTML = "Product deleted successfully.";
                   document.getElementById("confirmation_message").style.display = "block";
-                        
+
                     } else {
                         document.getElementById("error_message").innerHTML = "Could not delete product.";
                         document.getElementById("error_message").style.display = "block";
-                        
+
                     }
-                
+
             }).catch(error => {
               this.error_message = error.message;
               document.getElementById("error_message").innerHTML = "Could not delete product.";

@@ -10,10 +10,10 @@
 
       <!-- @submit.prevent="myFunction()", and your button could instead be <input type="submit" value="Submit"/>.
         The submit type will trigger the form to submit, and the submit.prevent will prevent the default
-         submit behavior and execute myFunction as desired. 
+         submit behavior and execute myFunction as desired.
          https://stackoverflow.com/questions/48028718/using-event-modifier-prevent-in-vue-to-submit-form-without-redirection#:~:text=Try%20%40submit.,and%20execute%20myFunction%20as%20desired.-->
       <div class="products-page-banner">
-        
+
           <div class="search-container">
           <form @submit.prevent="searchProducts()">
             <input type="text" placeholder="Search.." name="search" v-model="searchString" />
@@ -70,9 +70,9 @@
             Apply Filter
           </button>
         </div>
-        
+
       </div>
-      
+
       <div class="cards-container">
         <li v-for="product in products" :key="product._id">
           <div id="product-card">
@@ -81,7 +81,7 @@
             </div>
             <router-link :to="`/singleProduct/${product._id}`">
               <img id="product-image" :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product image"/></router-link>
-              
+
             <!-- {{ product }} -->
             <h3 id="product-name">{{ product.name }}</h3>
             <div v-if="product.discount > 0">
@@ -91,8 +91,8 @@
             <div v-else-if="product.discount === 0">
               <p id="product-price">{{ product.price }} SEK</p>
             </div>
-            
-            
+
+
 
           </div>
         </li>
@@ -111,7 +111,6 @@ export default {
     return {
       message: 'none',
       products: [],
-      category: '',
       query: '',
       category: '',
       price: '',
@@ -147,8 +146,8 @@ export default {
       Api.get(`/products/filter/${this.category}/${this.price}/${this.name}`).then(response => {
         this.products = response.data;
       }).catch(error => {
-        
-          document.getElementById('error_message').innerHTML = error.message        
+
+          document.getElementById('error_message').innerHTML = error.message
       })
       this.query = ''; //reset the query every time the button is clicked
     },
@@ -160,10 +159,10 @@ export default {
           this.products = response.data;
 
         }).catch(error => {
-            document.getElementById('error_message').innerHTML = error.message        
+            document.getElementById('error_message').innerHTML = error.message
         })
       }
-      
+
     }
   }
 }

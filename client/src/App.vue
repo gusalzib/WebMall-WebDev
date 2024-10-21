@@ -25,6 +25,7 @@
           <div class="dropdown-content">
             <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
             <router-link class="nav-links" to="/stores">Stores</router-link>
+
           </div>
         </div>
 
@@ -40,7 +41,7 @@
       </div>
 
         <router-link class="nav-links-cart" to="/carts">
-          <img id="cart-icon" src="../public/shopping-cart.png"> 
+          <img id="cart-icon" src="../public/shopping-cart.png">
           <i v-if="numberOfProducts >0" class="cart-icon-number"  :value="numberOfProducts" ></i>
         </router-link>
 
@@ -240,11 +241,11 @@ export default {
     this.emitter.on("updateNumber",(data) =>{
       this.numberOfProducts = data.msg;
      })
-    
+
   },
 
   methods: {
-    
+
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
       if (menu.style.display === 'flex') {
@@ -265,10 +266,10 @@ export default {
           console.log('Is authenticated: ', this.isLoggedIn)
           console.log('Is admin: ', this.isAdmin)
           if(this.isLoggedIn){
-       this.checkCart (); 
+       this.checkCart ();
       }
         })
-      
+
       } catch (error) {
         console.log(error.message)
       }
@@ -280,8 +281,8 @@ export default {
 
      checkCart (){
       try{
-        
-       
+
+
             this.cartProducts = [];
             Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
               this.cart = response.data.cart;
@@ -290,13 +291,13 @@ export default {
               for (let i = 0; i <= this.cartProducts.length-1; i++){
               this.numberOfProducts += this.cartProducts[i].product_quantity;
               }
-            
+
               this.sendEvent(this.numberOfProducts);
 
             })
-          
-          
-       
+
+
+
       }catch (error) {
         console.log(error.message)
       }
@@ -314,7 +315,7 @@ export default {
         console.log(error.message)
       }
     },
-    
+
 
   },
 

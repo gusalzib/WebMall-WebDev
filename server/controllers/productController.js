@@ -198,7 +198,7 @@ exports.getDiscountedProducts = async (req, res) => {
   } catch (error) {
     res.status(400).json({ Message: "No products found!" });
     return;
-  }    
+  }
 }
 
 exports.getSpecificProduct = async (req, res) => {

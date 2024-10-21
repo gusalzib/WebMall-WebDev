@@ -71,7 +71,7 @@ export default {
         })
     },
     goToSingleStore() {
-      this.$router.push('/Store');
+      this.$router.push('one-store');
     }
   }
 }

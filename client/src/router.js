@@ -18,6 +18,7 @@ import Stores from './views/Stores.vue';
 import AddNewStore from './views/AddNewStore.vue';
 import Payment from './views/Payment.vue';
 import AdminBuyerPage from './views/AdminBuyerPage.vue';
+import Store from '@/views/Store.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },//the empty path here means the user will go to the home by defult
@@ -39,6 +40,8 @@ const routes = [
   { path: '/add-new-store', name: 'add-new-store', component: AddNewStore },
   { path: '/payment', name: 'payment', component: Payment },
   { path: '/buyers/:buyer_id', name: 'adminBuyerPage', component: AdminBuyerPage},
+  { path: '/one-store', name: 'one-store', component: Store },
+
 ]
 
 const router = createRouter({
