@@ -117,9 +117,9 @@
 
                       <div class="d-flex flex-column">
 
-                        <span>TOTAL <i class="fa fa-caret-down"></i></span>
+                        <span>TOTAL </span>
                         <!-- <a href="#" class="billing">Save 20% with annual billing</a> -->
-                        
+                        <!-- <i class="fa fa-caret-down"></i> -->
                       </div>
 
                       <div class="mt-1">

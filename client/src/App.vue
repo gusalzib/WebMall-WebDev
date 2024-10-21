@@ -7,29 +7,30 @@
       <div class="header-links">
         <router-link class="nav-links" to="/">Home</router-link>
         <router-link class="nav-links" to="/payment">Payment</router-link>
-        <div class="dropdown">
+
+        <div class="dropdown" v-if="this.isAdmin">
           <button class="dropbtn">Products</button>
           <div class="dropdown-content">
-            <router-link class="nav-links" to="/products">Products</router-link>
+            <router-link class="nav-links" to="/products">Products display</router-link>
             <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
             <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
           </div>
         </div>
 
-        <!-- <router-link class="nav-links" to="/products">Products</router-link>
-        <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+        <router-link class="nav-links" to="/products" v-if="!this.isAdmin">Products</router-link>
+        <!-- <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
         <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link> -->
 
-        <div class="dropdown">
+        <div class="dropdown" v-if="this.isAdmin">
           <button class="dropbtn">Stores</button>
           <div class="dropdown-content">
             <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
-            <router-link class="nav-links" to="/stores">Stores</router-link>
+            <router-link class="nav-links" to="/stores">Stores display</router-link>
           </div>
         </div>
 
-        <!-- <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
-        <router-link class="nav-links" to="/stores">Stores</router-link> -->
+        <!-- <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link> -->
+        <router-link class="nav-links" to="/stores" v-if="!this.isAdmin">Stores</router-link>
         <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
         <router-link class="nav-links" to="/orders" v-if="this.isAdmin">Order</router-link>
         <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn && !this.isSeller">Profile</router-link>
