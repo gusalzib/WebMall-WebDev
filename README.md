@@ -131,7 +131,7 @@ The Admin/Seller have access to a page where they can see all Orders they receiv
 
 ### Entity-Relationship (ER) Diagram
 
-![ER Diagram](./images/images/new-webmall-er.jpg)
+![ER Diagram](./images/new-webmall-er.jpg)
 
 ## Teaser (MS3)
 
