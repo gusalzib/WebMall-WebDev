@@ -237,7 +237,9 @@ export default {
         cart_id: null,
         cart_total_sum : 0,
         numberOfProducts: 0,
-        cart: null,
+      cart: null,
+      paymentID: '',
+        orderID: ''
     }
   },
   mounted() {
@@ -324,12 +326,46 @@ export default {
                 })
             }
     },
+        placeAnOrder() {
+            var buyerId = this.cart.buyer_id;
+            Api.post(`/orders/${buyerId}/payment/${this.paymentID}`).then(response => {
+              if (response.status === 200) {
+                this.orderID = response.data._id;
+                Api.put(`/carts/empty/cart/${this.cart_id}`).then(response => {
+                      window.location.replace(`/orders/order/details/${this.orderID}`)
+                }).catch(error => {
+                    document.getElementById('error_message').style.display = "block"
+                    document.getElementById('error_message').innerHTML = error.message
+                    })
+                    
+                    
+                } else {
+                    document.getElementById('error_message').style.display = "block"
+                document.getElementById('error_message').innerHTML = error.message
+                        setTimeout(() => {
+                            const htmlElement = document.getElementById("error_message");
+                            htmlElement.style.display = 'none';
+                        }, 3000);
+                }
+            })
+            
+
+        },
     async confirmPayment() {
       try {
-        const response = await Api.post('/orders/paymentGateway/paymentConfirmation')
-            if (response.status === 200) {
+        const response = await Api.post('/orders/gateway/create/payment/confirmation')
+        if (response.status === 200) {
+          this.paymentID = response.data._id;
+
+          this.placeAnOrder()
+              
                   document.getElementById("confirmation_message").style.display = "block";
-                  document.getElementById("confirmation_message").innerHTML = "Payment Successful";
+          document.getElementById("confirmation_message").innerHTML = "Payment Successful";
+                  
+                        setTimeout(() => {
+                            const htmlElement = document.getElementById("confirmation_message");
+                            htmlElement.style.display = 'none';
+                        }, 3000);
             } else {
                   document.getElementById("error_message").style.display = "block";
                   document.getElementById("error_message").innerHTML = "Payment failed. Please try again or contact customer service.";

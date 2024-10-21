@@ -23,7 +23,7 @@ const createSeller = async (req, res) => {
 
         res.status(200).json(newSeller);
     } catch (error) {
-        res.status(500).json({message: "Failed to create a new seller"})
+        res.status(400).json({message: "Failed to create a new seller"})
     }
 };
 
@@ -32,7 +32,7 @@ const createSeller = async (req, res) => {
 //         const seller = await Seller.create(req.body); //whenever we use this "await" we use add "async" in the method param
 //         res.status(200).json(seller);
 //     } catch (error) {
-//         res.status(500).json({message: "An error occurred"});
+//         res.status(400).json({message: "An error occurred"});
 //     }
 // }
 
@@ -42,7 +42,7 @@ const getAllSellers = async (req, res) => {
         console.log(sellers); //for debugging
         res.status(200).json(sellers);
     } catch (error) {
-        res.status(500).json({message: "An error occurred: we could not fetch sellers"});
+        res.status(400).json({message: "An error occurred: we could not fetch sellers"});
     }
 };
 
@@ -52,7 +52,7 @@ const getOneSeller = async (req, res) => {
         const seller = await Seller.findById(seller_Id);
         res.status(200).json(seller);
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({message: "An error occurred"});
     }
 }
 
@@ -77,7 +77,7 @@ const updateSeller = async (req, res) => {
             res.status(200).json(modifiedSeller); // this here returns the updated seller in full
         }
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({message: "An error occurred"});
     }
 };
 
@@ -91,7 +91,7 @@ const deleteSeller = async (req, res) => {
         }
         res.status(200).json({message: "Seller successfully deleted!"})
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({message: "An error occurred"});
     }
 }
 
@@ -112,7 +112,7 @@ module.exports = {
 //         const sellers = await Seller.find({});
 //         res.status(200).json(sellers);
 //     } catch (error) {
-//         res.status(500).json({message: "An error occurred"});
+//         res.status(400).json({message: "An error occurred"});
 //     }
 // }
 //
@@ -122,7 +122,7 @@ module.exports = {
 //         const seller = await Seller.findById(seller_Id);
 //         res.status(200).json(seller);
 //     } catch (error) {
-//         res.status(500).json({message: "An error occurred"});
+//         res.status(400).json({message: "An error occurred"});
 //     }
 // }
 //
@@ -131,7 +131,7 @@ module.exports = {
 //         const seller = await Seller.create(req.body); //whenever we use this "await" we use add "async" in the method param
 //         res.status(200).json(seller);
 //     } catch (error) {
-//         res.status(500).json({message: "An error occurred"});
+//         res.status(400).json({message: "An error occurred"});
 //     }
 // }
 //
@@ -148,7 +148,7 @@ module.exports = {
 //             res.status(200).json(modifiedSeller); // this here returns the updated seller in full
 //         }
 //     } catch (error) {
-//         res.status(500).json({message: "An error occurred"});
+//         res.status(400).json({message: "An error occurred"});
 //     }
 // }
 //
@@ -162,7 +162,7 @@ module.exports = {
 //         }
 //         res.status(200).json({message: "Seller successfully deleted!"})
 //     } catch (error) {
-//         res.status(500).json({message: "An error occurred"});
+//         res.status(400).json({message: "An error occurred"});
 //     }
 // }
 //

@@ -2772,14 +2772,6 @@
 						"url": "{{host}}/api/stores"
 					},
 					"response": []
-				},
-				{
-					"name": "Patch store by id",
-					"request": {
-						"method": "GET",
-						"header": []
-					},
-					"response": []
 				}
 			]
 		}

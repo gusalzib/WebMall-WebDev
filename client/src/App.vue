@@ -8,11 +8,11 @@
         <router-link class="nav-links" to="/">Home</router-link>
         <router-link class="nav-links" to="/payment">Payment</router-link>
 
-        <div class="dropdown" v-if="this.isAdmin">
+        <div class="dropdown" v-if="this.isAdmin || this.isSeller">
           <button class="dropbtn">Products</button>
           <div class="dropdown-content">
             <router-link class="nav-links" to="/products">Products display</router-link>
-            <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+            <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin  || this.isSeller">Add product</router-link>
             <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
           </div>
         </div>

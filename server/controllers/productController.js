@@ -131,7 +131,7 @@ exports.getAllProducts = async (req, res) => {
     }
     res.status(200).json(products);
   } catch (error) {
-    res.status(500).json({ message: "Products not found!" + error });
+    res.status(400).json({ message: "Products not found!" + error });
     return;
   }
 };
@@ -462,6 +462,6 @@ exports.patchSpecificProduct = async (req, res) => {
 
 //     res.status(200).json(patchedProduct);
 //   } catch (error) {
-//     res.status(500).json({ message: "Product not found!" });
+//     res.status(400).json({ message: "Product not found!" });
 //   }
 // };

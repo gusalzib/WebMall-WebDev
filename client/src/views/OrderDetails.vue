@@ -49,15 +49,16 @@
             </p>
             <button
               class="delete-button"
+              v-if="this.isAdmin"
               v-on:click="deleteOrder(this.order._id)"
             >
               Delete
             </button>
           </li>
 
-          <button class="submit-button" v-on:click="">Mark as Delivered</button>
+          <!-- <button class="submit-button" v-on:click="">Mark as Delivered</button>
           <button class="submit-button" v-on:click="">Mark as Cancelled</button>
-          <button class="submit-button" v-on:click="">Mark as Sent</button>
+          <button class="submit-button" v-on:click="">Mark as Sent</button> -->
           <div id="confirmation_message" class="confirmation_message">
             {{ confirmation_message }}
           </div>
@@ -98,6 +99,7 @@ export default {
       error_message: '',
       order_error_message: '',
       isLoggedIn: false,
+      isAdmin: false,
       products: [],
       orders: [],
       order_id: '',
@@ -120,6 +122,7 @@ export default {
       Api.get('/login-check')
         .then((response) => {
           this.isLoggedIn = response.data.loggedIn
+          this.isAdmin = response.data.isAdmin;
           console.log(this.isLoggedIn)
         })
         .catch((error) => {
@@ -170,7 +173,7 @@ export default {
           .then(async (response) => {
             if (response.status === 200 || response.status === 304) {
               this.order = response.data
-              console.log('I am order', this.order)
+              // console.log('I am order', this.order)
               this.order_id = this.order._id
               await this.extractProducts()
             } else {

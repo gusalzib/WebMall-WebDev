@@ -60,28 +60,10 @@ app.use(morgan("dev"));
 // PRODUCTION MODE SETTINGS ARE TEMPORARILY COMMENTED OUT.
 /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX PRODUCTION MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 // Enable cross-origin resource sharing for frontend must be registered before api
-// app.options(
-//   "*",
-//   cors({
-//     origin: "http://localhost:4173",
-//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-//     credentials: true,
-//   })
-// );
-
-// app.use(
-//   cors({
-//     origin: "http://localhost:4173",
-//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-//     credentials: true,
-//   })
-// );
-
-/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 app.options(
   "*",
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -89,11 +71,29 @@ app.options(
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
 );
+
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+// app.options(
+//   "*",
+//   cors({
+//     origin: "http://localhost:5173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     credentials: true,
+//   })
+// );
+
+// app.use(
+//   cors({
+//     origin: "http://localhost:5173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     credentials: true,
+//   })
+// );
 
 // Import routes
 app.get("/api", function (req, res) {
@@ -135,37 +135,37 @@ app.use(function (err, req, res, next) {
 });
 
 /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET || "webmall",
-    store: new MemoryStore({
-      checkPeriod: 86400000,
-    }),
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      maxAge: 86400000,
-      secure: process.env.NODE_ENV === "production",
-      httpOnly: true,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      path: "/",
-    },
-  })
-);
+// app.use(
+//   session({
+//     secret: process.env.SESSION_SECRET || "webmall",
+//     store: new MemoryStore({
+//       checkPeriod: 86400000,
+//     }),
+//     resave: false,
+//     saveUninitialized: false,
+//     cookie: {
+//       maxAge: 86400000,
+//       secure: process.env.NODE_ENV === "production",
+//       httpOnly: true,
+//       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+//       path: "/",
+//     },
+//   })
+// );
 
 // PRODUCTION MODE SETTINGS ARE TEMPORARILY COMMENTED OUT.
 /* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX PRODUCTION MODE XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
-// app.use(
-//   session({
-//     cookie: { maxAge: 86400000 },
-//     store: new MemoryStore({
-//       checkPeriod: 86400000, // prune expired entries every 24h
-//     }),
-//     resave: false,
-//     secret: "dazzling pandas",
-//     saveUninitialized: false,
-//   })
-// );
+app.use(
+  session({
+    cookie: { maxAge: 86400000 },
+    store: new MemoryStore({
+      checkPeriod: 86400000, // prune expired entries every 24h
+    }),
+    resave: false,
+    secret: "dazzling pandas",
+    saveUninitialized: false,
+  })
+);
 
 const isAuthenticated = (req, res, next) => {
   if (req.session.isAuthenticated) {
@@ -238,26 +238,26 @@ app.use(cookie());
 //   res.send("Cookie reseived: " + req.cookies.yummie_cookie);
 // });
 /*================================PAYMENT ENDPOINT===========================================*/
-app.post("/api/checkout", async (req, res) => {
-  const session = await stripe.checkout.sessions.create({
-    line_items: [
-      {
-        price_data: {
-          currency: "sek",
-          product_data: {
-            name: "product name",
-          },
-          unit_amount: 50 * 100,
-        },
-        quantity: 1,
-      },
-    ],
-    mode: "payment" /* this means one-time payment. One could also use subscription */,
-    success_url: "http://localhost:3000/paymentSuccess",
-    cancel_url: "http://localhost:3000/paymentFailure",
-  });
-  console.log(session);
-});
+// app.post("/api/checkout", async (req, res) => {
+//   const session = await stripe.checkout.sessions.create({
+//     line_items: [
+//       {
+//         price_data: {
+//           currency: "sek",
+//           product_data: {
+//             name: "product name",
+//           },
+//           unit_amount: 50 * 100,
+//         },
+//         quantity: 1,
+//       },
+//     ],
+//     mode: "payment" /* this means one-time payment. One could also use subscription */,
+//     success_url: "http://localhost:3000/paymentSuccess",
+//     cancel_url: "http://localhost:3000/paymentFailure",
+//   });
+//   console.log(session);
+// });
 
 /* ===============================PRODUCT ENDPOINT========================================== */
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
@@ -315,7 +315,7 @@ const {
 
 app.get("/api/orders/search/orders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
-app.post("/api/orders/:buyer_id", createOrder);
+app.post("/api/orders/:buyer_id/payment/:paymentID", createOrder);
 app.get("/api/orders", getAllOrders); //this endpoint was not working. I disabled the Accept header and now it works.
 app.get("/api/orders/order/details/:order_id", getSpecificOrder);
 app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
@@ -328,7 +328,7 @@ app.get(
   getOrdersOfSpecificBuyerAdmin
 );
 // app.get("/api/orders/:order_id/stores", getOrdersStores);
-// app.post("/api/orders/paymentGateway/paymentConfirmation", createPaymentLog);
+app.post("/api/orders/gateway/create/payment/confirmation", createPaymentLog);
 /* ===============================BUYER ENDPOINTS========================================== */
 const {
   createbuyer,

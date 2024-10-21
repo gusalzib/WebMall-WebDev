@@ -14,9 +14,9 @@ var order_counter = 1;
 var tempOrderNumber = 'myStore353';
 
 exports.createPaymentLog = async (req, res) => {
-  console.log(req.session)
+
   var buyerId = req.session.buyer_id;
-  // console.log("This is buyer id " + buyerId);
+
 
   var buyer = await Buyer.findById(buyerId);
     var cart = await Cart.findOne({ buyer_id: buyerId });
@@ -27,12 +27,13 @@ exports.createPaymentLog = async (req, res) => {
       const paymentProductsArray = cart.products;
       const paymentTotalSum = cart.total_sum;
       const paymentStatus = "paid";
-      const paymentDate = new Date();
-      console.log(paymentBuyerID);
-      console.log(paymentProductsArray);
-      console.log(paymentTotalSum);
-      console.log(paymentStatus);
-      console.log(paymentDate);
+    const paymentDate = new Date();
+        
+    //   console.log(paymentBuyerID);
+    //   console.log(paymentProductsArray);
+    //   console.log(paymentTotalSum);
+    //   console.log(paymentStatus);
+    //   console.log(paymentDate);
 
       newPayment.buyer_id = paymentBuyerID;
       newPayment.products = paymentProductsArray;
@@ -41,14 +42,13 @@ exports.createPaymentLog = async (req, res) => {
       newPayment.payment_date = paymentDate;
 
 try {
-  await newPayment.save();
+    await newPayment.save();
+    
 } catch (saveError) {
-  console.error("Error saving payment:", saveError);
-  res.status(500).json({ message: "Error saving payment", error: saveError });
-  return;
-}
-
-      console.log(newPayment);
+    console.error("Error saving payment:", saveError);
+    res.status(400).json({ message: "Error saving payment", error: saveError });
+    return;
+    }
 
       res
         .status(200)
@@ -63,9 +63,9 @@ try {
 }
 
 exports.createOrder = async (req, res) => {
-    // console.log(req.session)
+    var paymentID = req.params.paymentID;
     var buyerId = req.session.buyer_id; 
-    // console.log("This is buyer id " + buyerId); 
+
 
     var buyer = await Buyer.findById(buyerId);
     var cart = await Cart.findOne({buyer_id: buyerId});
@@ -91,7 +91,7 @@ exports.createOrder = async (req, res) => {
         const orderStoreId = storeId;
         const orderDate = new Date();
         // const orderPaymentId = req.body.payment_id;
-        const orderPaymentId = '2i2394ijsdhfsdfdjfusfhgs0d9'//hard coding this for now until implementing the payment service
+        const orderPaymentId = paymentID ? paymentID : 'ahusahdusuddad'; 
 
         // console.log("variables");        
         // console.log(orderBuyerID);
@@ -251,7 +251,7 @@ exports.getSpecificOrder = async (req, res) => {
         res.status(200).json(order);
 
     } catch (error) {
-        res.status(500).json({ message: "Could not fetch orders" });
+        res.status(400).json({ message: "Could not fetch orders" });
     }
 };
  
@@ -284,7 +284,7 @@ exports.deleteSpecificOrder = async (req, res) => {
         }
         res.status(200).json(order);
     } catch (error) {
-        res.status(500).json({ message: "Order not found!" });
+        res.status(400).json({ message: "Order not found!" });
     }
 };
 

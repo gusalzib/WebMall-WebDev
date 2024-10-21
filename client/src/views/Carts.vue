@@ -65,7 +65,7 @@ Carts.vue
         <div class="right-side">
             <p id="top-text-right-side"> Do you want to place an order <br>
                 of the content in your cart?</p>
-            <button class="order-button" @click="placeAnOrder()"> place an order</button>
+            <button class="order-button" @click="redirectToPayment()">Proceed to Checkout</button>
         </div>
     
         
@@ -259,19 +259,22 @@ Carts.vue
                 })
             
         },
-        placeAnOrder() {
-            var buyerId = this.cart.buyer_id;
-            Api.post(`/orders/${buyerId}`).then(response => {
-                if (response.status === 200) {
-                    this.removeAllProductsFromCart()
-                    window.location.replace('/')
-                } else {
-                    document.getElementById('error_message').style.display = "block"
-                    document.getElementById('error_message').innerHTML = error.message
-                }
-            })
+        // placeAnOrder() {
+        //     var buyerId = this.cart.buyer_id;
+        //     Api.post(`/orders/${buyerId}`).then(response => {
+        //         if (response.status === 200) {
+        //             this.removeAllProductsFromCart()
+        //             window.location.replace('/')
+        //         } else {
+        //             document.getElementById('error_message').style.display = "block"
+        //             document.getElementById('error_message').innerHTML = error.message
+        //         }
+        //     })
             
 
+        // },
+        redirectToPayment(){
+            window.location.replace('/payment')
         }
 
       }
