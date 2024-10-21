@@ -176,7 +176,7 @@ export default {
             try {
                 //const buyerId = this.$route.params.buyer_id;
                 // console.log('Buyer Id ' + buyerId);
-                var response = await Api.put(`/buyers/editProfile`, this.buyer);
+                var response = await Api.put(`/buyers/edit/profile`, this.buyer);
                 
                 if (response.status === 200) {
                     setTimeout(() => {

@@ -5,30 +5,29 @@
   />
   <div>
     <b-container fluid>
-      <div class="singleOrder-container"> 
+      <div class="singleOrder-container">
         <h2>Order Details</h2>
         <div id="singleOrder-card">
           <!-- {{ product }} -->
-            <p id="order-field">Order ID: {{ this.order._id }}</p>
-            <p id="order-field">Street: {{ order.street }}</p>
-            <p id="order-field">City: {{ this.order.city }}</p>
-            <p id="order-field">Zipcode : {{ this.order.zipcode }}</p>
-            <p id="order-field">Status : {{ this.order.status }}</p>
-            <p id="order-field">Order date : {{ this.order.order_date }}</p>
-            <hr />
-            <p><strong>Customer details:</strong></p>
-            <p id="order-field">Buyer ID : {{ this.order.buyer_id }}</p>
-            <p id="order-field">Buyer first name : {{ this.buyer.fname }}</p>
-            <p id="order-field">Buyer last name : {{ this.buyer.lname }}</p>
-            <p id="order-field">Buyer email : {{ this.buyer.email }}</p>
-            <hr>
-            <p><strong>Other information:</strong></p>
-            <p id="order-field">Store ID : {{ this.order.store_id }}</p>
-            <p id="order-field">Payment ID : {{ this.order.payment_id }}</p>
-            <hr />
+          <p id="order-field">Order ID: {{ this.order._id }}</p>
+          <p id="order-field">Street: {{ order.street }}</p>
+          <p id="order-field">City: {{ this.order.city }}</p>
+          <p id="order-field">Zipcode : {{ this.order.zipcode }}</p>
+          <p id="order-field">Status : {{ this.order.status }}</p>
+          <p id="order-field">Order date : {{ this.order.order_date }}</p>
+          <hr />
+          <p><strong>Customer details:</strong></p>
+          <p id="order-field">Buyer ID : {{ this.order.buyer_id }}</p>
+          <p id="order-field">Buyer first name : {{ this.buyer.fname }}</p>
+          <p id="order-field">Buyer last name : {{ this.buyer.lname }}</p>
+          <p id="order-field">Buyer email : {{ this.buyer.email }}</p>
+          <hr />
+          <p><strong>Other information:</strong></p>
+          <p id="order-field">Store ID : {{ this.order.store_id }}</p>
+          <p id="order-field">Payment ID : {{ this.order.payment_id }}</p>
+          <hr />
 
           <li>
-
             <p><strong>Purchased items:</strong></p>
 
             <div v-for="product in this.products" :key="product._id">
@@ -48,7 +47,10 @@
             <p>
               Total sum: <em> {{ order.total_sum }} SEK</em>
             </p>
-            <button class="delete-button" v-on:click="deleteOrder(this.order._id)">
+            <button
+              class="delete-button"
+              v-on:click="deleteOrder(this.order._id)"
+            >
               Delete
             </button>
           </li>
@@ -99,13 +101,13 @@ export default {
       products: [],
       orders: [],
       order_id: '',
-        tempProduct: '',
+      tempProduct: '',
       buyer: ''
     }
   },
   mounted() {
     this.checkLogin()
-      this.orderHistory()
+    this.orderHistory()
     this.getBuyer()
   },
   methods: {
@@ -164,11 +166,11 @@ export default {
     async orderHistory() {
       try {
         const orderId = this.$route.params.order_id
-        Api.get(`/orders/orderDetails/${orderId}`)
+        Api.get(`/orders/order/details/${orderId}`)
           .then(async (response) => {
             if (response.status === 200 || response.status === 304) {
               this.order = response.data
-                console.log('I am order',this.order)
+              console.log('I am order', this.order)
               this.order_id = this.order._id
               await this.extractProducts()
             } else {
@@ -184,7 +186,7 @@ export default {
             if (result === 404) {
               document.getElementById('order_error_message').style.display =
                 'block'
-            //   document.getElementById('order_error_message').innerHTML = result_message
+              //   document.getElementById('order_error_message').innerHTML = result_message
             }
           })
       } catch (error) {
@@ -197,29 +199,31 @@ export default {
         .then((response) => {
           this.orders = this.orders.filter((order) => order._id !== orderId)
 
-            this.deletedOrder = response.data
+          this.deletedOrder = response.data
           if (response.status === 200) {
             window.location.replace('/orders')
           }
         })
         .catch((error) => {
-            this.error_message = error.message
-            document.getElementById("error_message").style.display = "block";
-            document.getElementById("error_message").innerHTML = "Could not delete the order, please try again.";
+          this.error_message = error.message
+          document.getElementById('error_message').style.display = 'block'
+          document.getElementById('error_message').innerHTML =
+            'Could not delete the order, please try again.'
         })
-      },
-        getBuyer() {
-            document.getElementById("error_message").style.display = "none";
-            //var buyerId = this.$route.params.buyer_id;
-            Api.get('/profile')
-                .then(response => {
-                    this.buyer = response.data;
-                })
-                .catch(error => {
-                    document.getElementById("error_message").style.display = "block";
-                    document.getElementById("error_message").innerHTML = "Buyer profile not found";
+    },
+    getBuyer() {
+      document.getElementById('error_message').style.display = 'none'
+      //var buyerId = this.$route.params.buyer_id;
+      Api.get('/profile')
+        .then((response) => {
+          this.buyer = response.data
         })
-        }, 
+        .catch((error) => {
+          document.getElementById('error_message').style.display = 'block'
+          document.getElementById('error_message').innerHTML =
+            'Buyer profile not found'
+        })
+    }
   }
 }
 </script>

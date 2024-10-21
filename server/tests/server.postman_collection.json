@@ -3,8 +3,8 @@
 		"_postman_id": "c2df480b-8da9-4c67-bcce-5855058b1a5d",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
-		"_exporter_id": "38097807",
-		"_collection_link": "https://dazzling-pandas.postman.co/workspace/Dazzling-Pandas-Workspace~27f03e78-c3c7-460c-8656-bd9d6d846b14/collection/38096643-c2df480b-8da9-4c67-bcce-5855058b1a5d?action=share&source=collection_link&creator=38097807"
+		"_exporter_id": "38096643",
+		"_collection_link": "https://dazzling-pandas.postman.co/workspace/Dazzling-Pandas-Workspace~27f03e78-c3c7-460c-8656-bd9d6d846b14/collection/38096643-c2df480b-8da9-4c67-bcce-5855058b1a5d?action=share&source=collection_link&creator=38096643"
 	},
 	"item": [
 		{
@@ -360,7 +360,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/addProduct"
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				},
@@ -460,7 +460,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/addProduct"
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				},
@@ -560,7 +560,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/addProduct"
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				},
@@ -660,7 +660,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/addProduct"
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				},
@@ -746,7 +746,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/products/searchProducts/string"
+						"url": "{{host}}/api/products/search/products/string"
 					},
 					"response": []
 				},
@@ -803,7 +803,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/singleProduct/{{productID}}"
+						"url": "{{host}}/api/single/product/{{productID}}"
 					},
 					"response": []
 				},
@@ -855,7 +855,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/products/editProduct/{{productID}}"
+						"url": "{{host}}/api/products/patch/single/product/{{productID}}"
 					},
 					"response": []
 				},
@@ -941,7 +941,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/products/editProduct/{{productID}}"
+						"url": "{{host}}/api/products/edit/product/{{productID}}"
 					},
 					"response": []
 				},
@@ -987,7 +987,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "{{host}}/api/products/deleteProducts"
+						"url": "{{host}}/api/products/delete/products"
 					},
 					"response": []
 				},
@@ -1087,7 +1087,7 @@
 								}
 							]
 						},
-						"url": "{{host}}/api/addProduct"
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				}
@@ -1255,7 +1255,7 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/buyers/editProfile"
+						"url": "{{host}}/api/buyers/edit/profile"
 					},
 					"response": []
 				},
@@ -1298,7 +1298,7 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/buyers/patchProfile"
+						"url": "{{host}}/api/buyers/patch/profile"
 					},
 					"response": []
 				},
@@ -1601,7 +1601,7 @@
 								"type": "text"
 							}
 						],
-						"url": "{{host}}/api/carts/removeProduct/{{cartID}}/{{productID}}"
+						"url": "{{host}}/api/carts/remove/product/{{cartID}}/{{productID}}"
 					},
 					"response": []
 				},
@@ -1629,7 +1629,7 @@
 					"request": {
 						"method": "PUT",
 						"header": [],
-						"url": "{{host}}/api/carts/emptyCart/{{cartID}}"
+						"url": "{{host}}/api/carts/empty/cart/{{cartID}}"
 					},
 					"response": []
 				},
@@ -1697,7 +1697,7 @@
 								"type": "text"
 							}
 						],
-						"url": "{{host}}/api/carts/getCart"
+						"url": "{{host}}/api/carts/get/cart"
 					},
 					"response": []
 				},
@@ -1883,7 +1883,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/orders/searchOrders/halmstad"
+						"url": "{{host}}/api/orders/search/orders/halmstad"
 					},
 					"response": []
 				},
@@ -1911,7 +1911,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/orders/orderDetails/{{orderID}}"
+						"url": "{{host}}/api/orders/order/details/{{orderID}}"
 					},
 					"response": []
 				},
@@ -2439,7 +2439,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": "{{host}}/api/archive/buyersArchive/{{sessionBuyerID}}"
+						"url": "{{host}}/api/archive/buyers/archive/{{sessionBuyerID}}"
 					},
 					"response": []
 				},
@@ -2477,7 +2477,7 @@
 								}
 							}
 						},
-						"url": "{{host}}/api/archive/specificOrder/{{sessionBuyerID}}/{{orderID}}"
+						"url": "{{host}}/api/archive/specific/order/{{sessionBuyerID}}/{{orderID}}"
 					},
 					"response": []
 				}
@@ -2770,6 +2770,14 @@
 							]
 						},
 						"url": "{{host}}/api/stores"
+					},
+					"response": []
+				},
+				{
+					"name": "Patch store by id",
+					"request": {
+						"method": "GET",
+						"header": []
 					},
 					"response": []
 				}

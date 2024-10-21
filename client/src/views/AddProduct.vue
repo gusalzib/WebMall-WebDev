@@ -91,12 +91,23 @@ export default {
       formData.append('description', this.product.description);
       formData.append('image', this.selectedFile);
       try {
-        const res = await axios.post('http://localhost:3000/api/addProduct', formData, {
+        const res = await axios.post('http://localhost:3000/api/add/product', formData, {
           Headers: {
             'Content-Type': 'multipart/form-data'
           } 
         });
         if (res.status === 200) {
+          this.product = {
+              name: '',
+              category: '',
+              price: 0,
+              discount: 0,
+              size: '',
+              color: '',
+              quantity: 0,
+              description: '',
+              image: ''
+            }
           document.getElementById("addProduct").reset();
           document.getElementById("error_message").style.display = "none";
           document.getElementById("confirmation_message").innerHTML = "Product added successfully!";

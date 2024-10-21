@@ -128,7 +128,7 @@ export default {
             
             var productId = this.$route.params.productID;
             try {
-                const res = await axios.put(`http://localhost:3000/api/products/editProduct/${productId}`, formData, {
+                const res = await axios.put(`http://localhost:3000/api/products/edit/product/${productId}`, formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }

@@ -167,7 +167,7 @@ export default {
             try {
                 const buyerId = this.$route.params.buyer_id;
                 // console.log('Buyer Id ' + buyerId);
-                var response = await Api.put(`/buyers/admin/updateBuyer/${buyerId}`, this.buyer);
+                var response = await Api.put(`/buyers/admin/update/buyer/${buyerId}`, this.buyer);
                 
                 if (response.status === 200) {
                     document.getElementById("error_message").style.display = "none";

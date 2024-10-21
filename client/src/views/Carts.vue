@@ -263,6 +263,7 @@ Carts.vue
             var buyerId = this.cart.buyer_id;
             Api.post(`/orders/${buyerId}`).then(response => {
                 if (response.status === 200) {
+                    this.removeAllProductsFromCart()
                     window.location.replace('/')
                 } else {
                     document.getElementById('error_message').style.display = "block"

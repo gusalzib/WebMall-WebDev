@@ -262,6 +262,38 @@ function validateProduct(
   }
 }
 
+function patchProductValidator(
+  name,
+  price,
+  discount,
+  quantity,
+  description,
+) {
+ if (
+    typeof discount != "number" ||
+    typeof price != "number" ||
+    typeof quantity != "number"
+  ) {
+    return {
+      success: false,
+      message: "Quantity, price and discount must be a number value.",
+    };
+  } else if (price < 0 || discount < 0 || quantity < 0) {
+    return { success: false, message: "Cannot enter a negative value" };
+  } else if (quantity === 0) {
+    return { success: false, message: "Quantity must be bigger than zero" };
+  } else if (name.length > 100) {
+    return { success: false, message: "Product name is too long." };
+  } else if (description.length > 700) {
+    return { success: false, message: "Product description is too long." };
+  } else if (discount > 100) {
+    return { success: false, message: "Max discount is 100%" };
+  } else {
+    return { success: true, message: "Success" };
+  }
+}
+
+
 exports.updateSpecificProduct = async (req, res) => {
   try {
     const productId = req.params.productID;
@@ -331,29 +363,38 @@ exports.patchSpecificProduct = async (req, res) => {
     }
     // console.log(req.body);
     const existingProductInfo = await Product.findById(productId);
-    var name = req.body.name;
-    var price = req.body.price;
-    var discount = req.body.discount;
-    var category = req.body.category;
-    var color = req.body.color;
-    var size = req.body.size;
-    var quantity = req.body.quantity;
-    var description = req.body.description;
-    var image = req.file
-      ? path.basename(req.file.path)
-      : existingProductInfo.image; //keeping the old image no new one is selected
+    console.log(existingProductInfo);
+    var name = req.body.name ? req.body.name : existingProductInfo.name;
 
-    validateProduct(
-      name,
-      price,
-      discount,
-      category,
-      color,
-      size,
-      quantity,
-      description,
-      image
-    );
+    var price = Number(req.body.price) ? Number(req.body.price) : existingProductInfo.price;
+
+    var discount = Number(req.body.discount) ? Number(req.body.discount): existingProductInfo.discount;
+
+    var category = req.body.category ? req.body.category: existingProductInfo.category;
+
+    var color = req.body.color ? req.body.color : existingProductInfo.color;
+
+    var size = req.body.size ? req.body.size : existingProductInfo.size;
+
+    var quantity = Number(req.body.quantity) ? Number(req.body.quantity): existingProductInfo.quantity;
+
+    var description = req.body.description ? req.body.description: existingProductInfo.description;
+
+    var image = req.file ? path.basename(req.file.path): existingProductInfo.image; //keeping the old image if no new one is selected
+
+    var productValidation =  patchProductValidator(
+    name,
+    price,
+    discount,
+    quantity,
+    description,
+  );
+    if (!productValidation.success) {
+      console.log("validation:" + productValidation.message);
+      res.status(400).json({ existingProductInfo});
+
+      return;
+    }
 
     const updatedProduct = await Product.findByIdAndUpdate(
       productId,

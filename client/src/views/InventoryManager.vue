@@ -15,8 +15,15 @@
 
       <div class="search-container">
         <form @submit.prevent="searchProducts()">
-          <input type="text" placeholder="Search.." name="search" v-model="searchString" />
-          <button @click="searchProducts()"><i class="fa fa-search"></i></button>
+          <input
+            type="text"
+            placeholder="Search.."
+            name="search"
+            v-model="searchString"
+          />
+          <button @click="searchProducts()">
+            <i class="fa fa-search"></i>
+          </button>
         </form>
       </div>
 
@@ -65,11 +72,13 @@
         <button class="submit-button" @click="getProducts()">
           Reset Filter
         </button>
-                <button class="submit-button" @click="filterProducts()">
+        <button class="submit-button" @click="filterProducts()">
           Apply Filter
         </button>
       </div>
-      <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+      <div id="confirmation_message" class="confirmation_message">
+        {{ confirmation_message }}
+      </div>
       <div id="error_message" class="error_message">{{ error_message }}</div>
       <div class="cards-container">
         <li v-for="product in products" :key="product._id">
@@ -78,27 +87,40 @@
               <p>Save {{ product.discount }}%</p>
             </div>
             <router-link :to="`/editProduct/${product._id}`">
-              <img id="product-image" :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product image"/></router-link>
-              
+              <img
+                id="product-image"
+                :src="`http://localhost:3000/public/product_images/${product.image}`"
+                alt="Product image"
+            /></router-link>
+
             <!-- {{ product }} -->
             <!-- <h3 id="product-name">{{ product.name }}</h3> -->
-            <div style="text-align: left; padding-left: 15px;">
-                <p>Price after discount: {{ calcDiscountedPrice(product) }} SEK</p>
-                <p>Price before discount: {{ product.price }} SEK</p>
-                <p>Product: {{ product.name }}</p>
-                <p>Price: {{ product.price }} SEK</p>
-                <p>Color/s: {{ product.color }}</p>
-                <p>Size/s: {{ product.size }}</p>
-                <p>Category: {{ product.category }}</p>
-                <p>Quantity: {{ product.quantity }}</p>
-                <p>Valid discount: {{ product.discount }}%</p>
-                
+            <div style="text-align: left; padding-left: 15px">
+              <p>
+                Price after discount: {{ calcDiscountedPrice(product) }} SEK
+              </p>
+              <p>Price before discount: {{ product.price }} SEK</p>
+              <p>Product: {{ product.name }}</p>
+              <p>Price: {{ product.price }} SEK</p>
+              <p>Color/s: {{ product.color }}</p>
+              <p>Size/s: {{ product.size }}</p>
+              <p>Category: {{ product.category }}</p>
+              <p>Quantity: {{ product.quantity }}</p>
+              <p>Valid discount: {{ product.discount }}%</p>
             </div>
-            <button class="delete-button" v-on:click="deleteProduct(product._id)">Delete</button>
-            
-            <router-link id="submit-button-link" :to="`/editProduct/${product._id}`"><button class="submit-button" >Update</button></router-link>
+            <button
+              class="delete-button"
+              v-on:click="deleteProduct(product._id)"
+            >
+              Delete
+            </button>
+
+            <router-link
+              id="submit-button-link"
+              :to="`/editProduct/${product._id}`"
+              ><button class="submit-button">Update</button></router-link
+            >
           </div>
-          
         </li>
       </div>
     </b-container>
@@ -123,7 +145,7 @@ export default {
       searchString: '',
       deletedProduct: '',
       confirmation_message: '',
-      error_message: '',
+      error_message: ''
     }
   },
   mounted() {
@@ -147,52 +169,56 @@ export default {
       return discountedPrice.toFixed(2)
     },
     filterProducts() {
-
       if (!this.category) {
         this.category = ''
       }
-      Api.get(`/products/filter/${this.category}/${this.price}/${this.name}`).then(response => {
-        this.products = response.data;
-      }).catch(error => {
-        
-          document.getElementById('error_message').innerHTML = error.message        
-      })
-      this.query = ''; //reset the query every time the button is clicked
+      Api.get(`/products/filter/${this.category}/${this.price}/${this.name}`)
+        .then((response) => {
+          this.products = response.data
+        })
+        .catch((error) => {
+          document.getElementById('error_message').innerHTML = error.message
+        })
+      this.query = '' //reset the query every time the button is clicked
     },
     searchProducts() {
       if (!this.searchString) {
-        this.getProducts();
+        this.getProducts()
       } else {
-        Api.get(`/products/searchProducts/${this.searchString}`).then(response => {
-          this.products = response.data;
-
-        }).catch(error => {
-            document.getElementById('error_message').innerHTML = error.message        
-        })
+        Api.get(`/products/search/products/${this.searchString}`)
+          .then((response) => {
+            this.products = response.data
+          })
+          .catch((error) => {
+            document.getElementById('error_message').innerHTML = error.message
+          })
       }
-      
     },
-        deleteProduct(productId) {
-            Api.delete(`products/${productId}`).then(response => {
-                this.products = this.products.filter(product => product._id !== productId)
-                if (response.status === 200) {
-
-                        this.deletedProduct = response.data;
-                        document.getElementById("confirmation_message").innerHTML = "Product deleted successfully.";
-                  document.getElementById("confirmation_message").style.display = "block";
-                        
-                    } else {
-                        document.getElementById("error_message").innerHTML = "Could not delete product.";
-                        document.getElementById("error_message").style.display = "block";
-                        
-                    }
-                
-            }).catch(error => {
-              this.error_message = error.message;
-              document.getElementById("error_message").innerHTML = "Could not delete product.";
-              document.getElementById("error_message").style.display = "block";
-            })
-        },
+    deleteProduct(productId) {
+      Api.delete(`products/${productId}`)
+        .then((response) => {
+          this.products = this.products.filter(
+            (product) => product._id !== productId
+          )
+          if (response.status === 200) {
+            this.deletedProduct = response.data
+            document.getElementById('confirmation_message').innerHTML =
+              'Product deleted successfully.'
+            document.getElementById('confirmation_message').style.display =
+              'block'
+          } else {
+            document.getElementById('error_message').innerHTML =
+              'Could not delete product.'
+            document.getElementById('error_message').style.display = 'block'
+          }
+        })
+        .catch((error) => {
+          this.error_message = error.message
+          document.getElementById('error_message').innerHTML =
+            'Could not delete product.'
+          document.getElementById('error_message').style.display = 'block'
+        })
+    }
   }
 }
 </script>

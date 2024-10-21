@@ -1,15 +1,18 @@
 <template>
   <div class="home-container">
     <div class="banner-container">
-      <img class="banner-image"  src="/banner (3).jpeg" alt="banner image" />
+      <img class="banner-image" src="/banner (3).jpeg" alt="banner image" />
       <div class="banner-overlay">
         <!-- <h3>Continue as a...</h3> -->
         <!-- <router-link class="nav-links-mobile-view top-link" to="/">Buyer</router-link>or -->
-         <div class="banner-overlay-button-container">
-            <router-link id="overlay-button" to="/sellers">Continue as Seller</router-link>
-            <router-link id="overlay-button" to="/Stores">Explore Stores</router-link>
-         </div>
-
+        <div class="banner-overlay-button-container">
+          <router-link id="overlay-button" to="/sellers"
+            >Continue as Seller</router-link
+          >
+          <router-link id="overlay-button" to="/Stores"
+            >Explore Stores</router-link
+          >
+        </div>
       </div>
     </div>
     <p id="error_message">This is an error message: {{ message }}</p>
@@ -31,7 +34,6 @@
         <img src="/Designer (2).png" alt="Announcment" />
         <h5>Convenient Refund Policy</h5>
       </div>
-
     </div>
 
     <h2 id="top_deals">Our Top deals</h2>
@@ -41,7 +43,7 @@
           <div class="discount-tag" v-if="product.discount > 0">
             <p>Save {{ product.discount }}%</p>
           </div>
-          <router-link :to="`/singleProduct/${product._id}`"
+          <router-link :to="`/single/product/${product._id}`"
             ><img
               id="product-image"
               :src="`http://localhost:3000/public/product_images/${product.image}`"

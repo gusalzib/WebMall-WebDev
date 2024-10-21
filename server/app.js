@@ -186,21 +186,19 @@ app.get("/api/login-check", (req, res) => {
         });
       } else {
         if (req.session.isSeller) {
-          res
-            .status(200)
-            .json({
-              loggedIn: true,
-              isAdmin: false,
-              isSeller: true,
-              session: req.session.isAuthenticated,
-            });
+          res.status(200).json({
+            loggedIn: true,
+            isAdmin: false,
+            isSeller: true,
+            session: req.session.isAuthenticated,
+          });
         } else {
-            res.status(200).json({
-              loggedIn: true,
-              isAdmin: false,
-              session: req.session.isAuthenticated,
-            });        }
-
+          res.status(200).json({
+            loggedIn: true,
+            isAdmin: false,
+            session: req.session.isAuthenticated,
+          });
+        }
       }
     } else {
       res.status(401).json({ loggedIn: false });
@@ -277,24 +275,24 @@ const {
   getDiscountedProducts,
 } = require("./controllers/productController.js");
 app.put(
-  "/api/products/editProduct/:productID",
+  "/api/products/edit/product/:productID",
   upload.single("image"),
   updateSpecificProduct
 );
 app.patch(
-  "/api/products/editProduct/:productID",
+  "/api/products/patch/single/product/:productID",
   upload.single("image"),
-  updateSpecificProduct
+  patchSpecificProduct
 );
 
 app.get("/api/products", getAllProducts);
 app.get("/api/products/filter/:category/:price/:name", filteredProducts);
-app.post("/api/addProduct", upload.single("image"), createProduct);
-app.get("/api/singleProduct/:productID", getSpecificProduct);
-app.get("/api/products/searchProducts/:searchString", searchProducts);
+app.post("/api/add/product", upload.single("image"), createProduct);
+app.get("/api/single/product/:productID", getSpecificProduct);
+app.get("/api/products/search/products/:searchString", searchProducts);
 app.get("/api/products/sales", getDiscountedProducts);
 
-app.delete("/api/products/deleteProducts", deleteAllProducts);
+app.delete("/api/products/delete/products", deleteAllProducts);
 app.delete("/api/products/:productID", deleteSpecificProduct);
 app.get("/api/products/:productID", getSpecificProduct);
 // app.patch("/api/products/:productID", patchSpecificProduct);
@@ -315,11 +313,11 @@ const {
   getOrdersOfSpecificBuyerAdmin,
 } = require("./controllers/orderController.js");
 
-app.get("/api/orders/searchOrders/:searchString", searchOrders);
+app.get("/api/orders/search/orders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
 app.post("/api/orders/:buyer_id", createOrder);
 app.get("/api/orders", getAllOrders); //this endpoint was not working. I disabled the Accept header and now it works.
-app.get("/api/orders/orderDetails/:order_id", getSpecificOrder);
+app.get("/api/orders/order/details/:order_id", getSpecificOrder);
 app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
 app.delete("/api/orders/:order_id", deleteSpecificOrder);
 app.delete("/api/orders", deleteAllOrders);
@@ -352,10 +350,10 @@ app.get("/api/buyers", getAllBuyers);
 app.get("/api/buyers/:buyer_id", getSpecificBuyer);
 app.get("/api/profile", getBuyerProfile);
 
-app.put("/api/buyers/editProfile", updateSpecificBuyer);
-app.patch("/api/buyers/patchProfile", patchSpecificBuyer);
+app.put("/api/buyers/edit/profile", updateSpecificBuyer);
+app.patch("/api/buyers/patch/profile", patchSpecificBuyer);
 app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
-app.put("/api/buyers/admin/updateBuyer/:buyer_id", updateSpecificBuyerByAdmin);
+app.put("/api/buyers/admin/update/buyer/:buyer_id", updateSpecificBuyerByAdmin);
 /* ===============================CART ENDPOINT========================================== */
 const {
   createCart,
