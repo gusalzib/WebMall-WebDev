@@ -129,7 +129,7 @@ Carts.vue
                 this.products = [];
                 this.productAndQuantity = [];
 
-                Api.get("/carts/getCart",{withCredentials:true})
+                Api.get("/carts/get/cart",{withCredentials:true})
                     .then(response => {
                         
                         this.cart = response.data.cart;
@@ -210,7 +210,7 @@ Carts.vue
                 })
         },
         removeOneProductFromCart(product_id){
-            Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
+            Api.put(`/carts/remove/product/${this.cart_id}/${product_id}`)
                 .then(response => {
                     
                     const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update product_quantity
@@ -247,7 +247,7 @@ Carts.vue
         },
         removeAllProductsFromCart(){
             
-            Api.put(`/carts/emptyCart/${this.cart_id}`)
+            Api.put(`/carts/empty/cart/${this.cart_id}`)
                 .then(response => {
                     this.cartProducts = [];
                     this.productID = [];

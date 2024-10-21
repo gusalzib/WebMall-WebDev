@@ -289,7 +289,7 @@ export default {
             this.products = [];
             this.productAndQuantity = [];
 
-                Api.get("/carts/getCart",{withCredentials:true})
+                Api.get("/carts/get/cart",{withCredentials:true})
                     .then(response => {
                         
                         this.cart = response.data.cart;

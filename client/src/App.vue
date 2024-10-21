@@ -296,7 +296,7 @@ export default {
         this.isCheckingCart = true;
         this.numberOfProducts = 0;
         this.cartProducts = [];
-        Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
+        Api.get("/carts/get/cart",{withCredentials:true}).then(response =>{
           this.cart = response.data.cart;
           this.cartProducts = this.cart.products;
 

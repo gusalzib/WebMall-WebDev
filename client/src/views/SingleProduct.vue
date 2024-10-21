@@ -80,7 +80,7 @@ export default {
         async addToCart(productId) {
             this.cartProducts = [];
             
-            await Api.get("/carts/getCart",{withCredentials:true}).then(response => {
+            await Api.get("/carts/get/cart",{withCredentials:true}).then(response => {
                         
                         this.cart = response.data.cart;
                         this.cartProducts = this.cart.products; 

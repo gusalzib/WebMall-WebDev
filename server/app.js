@@ -368,11 +368,11 @@ const {
   emptyCart,
 } = require("./controllers/cartController.js");
 
-app.get("/api/carts/getCart", getCartById);
-app.put("/api/carts/emptyCart/:cart_id", emptyCart);
+app.get("/api/carts/get/cart", getCartById);
+app.put("/api/carts/empty/cart/:cart_id", emptyCart);
 app.put("/api/carts/:cart_id/:product_id", putProductInCart);
 
-app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
+app.put("/api/carts/remove/product/:cart_id/:product_id", removeProduct);
 
 app.post("/api/carts", createCart);
 // app.delete("/api/carts/:cart", deleteCartById);
@@ -391,7 +391,7 @@ app.get(
   "/api/archive/specificOrder/:buyer_id/:order_id",
   getArchiveSpecificOrder
 );
-app.get("/api/archive/buyersArchive/:buyer_id", getBuyersArchive);
+app.get("/api/archive/buyers/archive/:buyer_id", getBuyersArchive);
 app.get("/api/archive", getAllArchives);
 app.post("/api/archive", createArchive);
 
