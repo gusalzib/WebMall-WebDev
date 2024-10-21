@@ -67,32 +67,71 @@ Our platform, WebMall provides sellers with an easy-to-use solution for creating
 Both sellers and buyers can create accounts, while the sellers' accounts are more complex, with the capability of adding and removing products, updating their information, etc.  
 
 ### Pages
+(The user can log in as a buyer, a seller or as an admin. Different users will get access to different pages.) 
 
-* **Home Page:** by accessing the website the end-user is presented with the following three options, which would lead to three different pages: 
+Home Page: by accessing the website the end-user is presented with the following three options, which would lead to three different pages: 
 
-    a. Sign up/Sign in page 
-    b. WebMall Galary 
-    c. WebMall Stores 
+Sign up/Sign in page 
 
-* **Sign up/Sign in:** Here the end-user can choose to either sign in, or sign up. If they choose to sign in as buyers, then it takes back to the home page where they can choose WebMall Gallery or WebMall Stores. If they choose to sign in as Sellers, they navigate directly to their Seller Store Page where they can view, add/remove products, update product information, etc. If the end-user is not registered, and chooses to navigate to Sign Up instead, they are presented with Sign Up as Seller or Sign Up as Buyer. If they sign up as buyer, they move back to the Home Page. When signed in, the user can update their personal information on their page, and if they wish to, they can delete their account. If they sign up as sellers however, they will be redirected to a Seller Page.  
+WebMall Gallery 
 
-* **Seller Page:** In this page, the user can create and customize their store/stores, they can also update their current store information, as well as remove stores. Initially, they need to enter name, address, phone number, email, store name etc. 
+WebMall Stores 
 
-* **WebMall Gallery Page:** This page presents a grid view of best-selling products, best offers, hot and trendy products, etc. The buyer can navigate to the product page of any of the gallery products. They can also add products from this page to their shopping cart. 
+This page presents a grid view of best-selling products, best offers, hot and trendy products, etc. The buyer can navigate to the product page of any of the gallery products. 
 
-* **WebMall Stores Page:** This page presents a grid view of all the stores registered on the WebMall platform.  From there you can navigate to the Store Page of these stores to view their products.
+Sign up/Login: 
 
-* **Store Page:** After choosing a certain store, this Store Page displays the products that this store has, as well as options of categories, and so on, to seamlessly find a specific item. Each product is displayed as a clickable card that leads to a Product Page containing product details. On this page the user has the option of adding the product to the cart. 
+There are two variations of the signup page; one for sellers and one for buyers. However, the login page is one for both buyers, sellers and admin. The Login logic assigns different flags depending on the type of user. This changes the privileges that the user sees on the header.  
+ 
 
-* **Add-Product Page:** A page where Sellers (store owners) fill in the product details. The seller clicks “publish” to save the product to the database and display it to the buyers on the store page. 
+WebMall Stores Page: 
+This page presents a grid view of all the stores registered on the WebMall platform.  From there you can navigate to the Store Page of these stores to view their products. 
+ 
 
-* **Product Search Page:** Buyers on this page browse through a gallery of Mall or specific store products. Filters are implemented to allow for a more convenient user experience.
+Store Page:  
+After choosing a certain store, this Store Page displays the products that this store has, as well as options of categories, and so on, to seamlessly find a specific item. Each product is displayed as a clickable card that leads to a Product Page containing product details. On this page the user has the option of adding the product to the cart.  
+ 
 
-* **Cart Page:** On this page, the user is able to see all the products they added to the cart and their information. They can delete items and/or adjust the quantity of items they want to purchase. Users can also see the total sum of all items in the cart. If the user is logged in, and decides to log out the products will still be there the next time they log in.  
+Add-Product Page: 
+A page where Sellers (store owners) fill in the product details. The seller clicks “Add” to save the product to the database and display it to the buyers on the store page.  
+ 
 
-When the buyer is ready to buy the items, they can create an order. If there are products in the cart from different stores there will be a separate order dedicated to each store.  
+Product Search Page (products display): 
+Buyers on this page browse through a gallery of Mall or specific store products. Filters are implemented to allow for a more convenient user experience. 
 
-* **Order:** A page where the buyer can see the orders they made and follow their status updates. The seller is responsible for updating the status.
+ 
+
+Single Product Page: 
+
+Buyers can see all the information about the product and have a button to add the product to their cart. 
+ 
+
+Cart Page:  
+On this page, the user is able to see all the products they added to the cart and their information. They can delete items and/or adjust the quantity of items they want to purchase. Users can also see the total sum of all items in the cart. The number of products in the cart is also displayed on the cart icon if the user is logged in and has products in the cart. If the user is logged in, and decides to log out the products will still be there the next time they log in.  
+
+When the buyer is ready to buy the items, they can create an order.  
+
+ 
+
+Order History: 
+
+A nested page inside the profile, where the buyer can see the orders they made and follow their status updates. The seller is responsible for updating the status. 
+ 
+
+Profile page:  
+Buyers have profiles. There, the buyer can see his/her own personal information and update anything they want.  
+ 
+
+Inventory Manager:  
+A page where the WebMall main Admin as well as registered sellers can see their own products and edit/delete or view these products.  
+ 
+
+Update product page:  
+The Inventory Manager leads to this page where the user that has the necessary privileges can edit the product information.  
+ 
+
+Orders and Order Details pages:  
+The Admin/Seller have access to a page where they can see all Orders they received. When clicking on the an individual order card, it leads to Order Details page where more information is displayed and the viewer has the option of deleting the order if necessary. 
 
 ### Entity-Relationship (ER) Diagram
 
