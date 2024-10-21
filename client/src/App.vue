@@ -6,25 +6,45 @@
       <img id="logo" src="../public/logo2.png">
       <div class="header-links">
         <router-link class="nav-links" to="/">Home</router-link>
-        <router-link class="nav-links" to="/products">Products</router-link>
-        <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
-        <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
-        <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
-        <router-link class="nav-links" to="/stores">Stores</router-link>
+        <router-link class="nav-links" to="/payment">Payment</router-link>
+
+        <div class="dropdown" v-if="this.isAdmin || this.isSeller">
+          <button class="dropbtn">Products</button>
+          <div class="dropdown-content">
+            <router-link class="nav-links" to="/products">Products display</router-link>
+            <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin  || this.isSeller">Add product</router-link>
+            <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link>
+          </div>
+        </div>
+
+        <router-link class="nav-links" to="/products" v-if="!this.isAdmin">Products</router-link>
+        <!-- <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
+        <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link> -->
+
+        <div class="dropdown" v-if="this.isAdmin">
+          <button class="dropbtn">Stores</button>
+          <div class="dropdown-content">
+            <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link>
+            <router-link class="nav-links" to="/stores">Stores display</router-link>
+          </div>
+        </div>
+
+        <!-- <router-link class="nav-links" to="/add-new-store" v-if="this.isAdmin">Add Store</router-link> -->
+        <router-link class="nav-links" to="/stores" v-if="!this.isAdmin">Stores</router-link>
         <router-link class="nav-links" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
         <router-link class="nav-links" to="/orders" v-if="this.isAdmin">Order</router-link>
-        <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn">Profile</router-link>
+        <router-link class="nav-links" to="/buyers/profile"  v-if="this.isLoggedIn && !this.isSeller">Profile</router-link>
         <router-link class="nav-links" to="/login" v-if="!this.isLoggedIn">Login</router-link>
         <router-link class="nav-links" to="/" @click="logout()"  v-if="this.isLoggedIn">Logout</router-link>
         <router-link class="nav-links" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
 
       </div>
-      
+
         <router-link class="nav-links-cart" to="/carts">
           <img id="cart-icon" src="../public/shopping-cart.png"> 
-          <i class="cart-icon-number"  :value="numberOfProducts" >&nbsp;</i>
+          <i v-if="numberOfProducts >0" class="cart-icon-number"  :value="numberOfProducts" ></i>
         </router-link>
-      
+
 
     </div>
     <div id="nav-mobile-view" class="toggled" >
@@ -36,7 +56,7 @@
       <router-link class="nav-links-mobile-view" to="/stores">Stores</router-link>
       <router-link class="nav-links-mobile-view" to="/buyers" v-if="this.isAdmin">Buyers</router-link>
       <router-link class="nav-links-mobile-view" to="/orders" v-if="this.isAdmin">Order</router-link>
-      <router-link class="nav-links-mobile-view" to="/buyers/profile" v-if="this.isLoggedIn">profile</router-link>
+      <router-link class="nav-links-mobile-view" to="/buyers/profile" v-if="this.isLoggedIn && !this.isSeller">profile</router-link>
       <router-link class="nav-links-mobile-view" to="/login" v-if="!this.isLoggedIn">Login</router-link>
       <router-link class="nav-links-mobile-view" to="/" @click="logout()" v-if="this.isLoggedIn">Logout</router-link>
       <router-link class="nav-links-mobile-view" to="/signup" v-if="!this.isLoggedIn">Sign up</router-link>
@@ -82,16 +102,16 @@
           <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
             <h6 class="text-uppercase mb-4 font-weight-bold">Products</h6>
             <p>
-              <a class="text-white">Clothing</a>
+              <a class="text-white" >Clothes</a>
             </p>
             <p>
-              <a class="text-white">MDWordPress</a>
+              <a class="text-white">Electronics</a>
             </p>
             <p>
-              <a class="text-white">BrandFlow</a>
+              <a class="text-white">Art</a>
             </p>
             <p>
-              <a class="text-white">Bootstrap Angular</a>
+              <a class="text-white">Sales</a>
             </p>
           </div>
           <!-- Grid column -->
@@ -107,10 +127,10 @@
               <a class="text-white">Your Account</a>
             </p>
             <p>
-              <a class="text-white">Become an Affiliate</a>
+              <a class="text-white">Profile</a>
             </p>
             <p>
-              <a class="text-white">Shipping Rates</a>
+              <a class="text-white">Edit you personal data</a>
             </p>
             <p>
               <a class="text-white">Help</a>
@@ -123,8 +143,8 @@
           <!-- Grid column -->
           <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
             <h6 class="text-uppercase mb-4 font-weight-bold">Contact</h6>
-            <p><i class="fas fa-home mr-3"></i> New York, NY 10012, US</p>
-            <p><i class="fas fa-envelope mr-3"></i> info@gmail.com</p>
+            <p><i class="fas fa-home mr-3"></i> Gothenburg, Sweden</p>
+            <p><i class="fas fa-envelope mr-3"></i> webmall@gmail.com</p>
             <p><i class="fas fa-phone mr-3"></i> + 01 234 567 88</p>
             <p><i class="fas fa-print mr-3"></i> + 01 234 567 89</p>
           </div>
@@ -143,7 +163,7 @@
           <div class="col-md-7 col-lg-8 text-center text-md-start">
             <!-- Copyright -->
             <div class="p-3">
-              © 2020 Copyright:
+              © 2024 Copyright:
               <a class="text-white" href="https://mdbootstrap.com/"
                  >MDBootstrap.com</a
                 >
@@ -201,25 +221,38 @@
 <script>
 import { Api } from '@/Api'
 import Stores from '@/views/Stores.vue'
+import CartsVue from './views/Carts.vue';
+import SingleProduct from './views/SingleProduct.vue';
 
 export default {
-  components: { Stores },
-  data() {
-    return {
+  components: { Stores, CartsVue, SingleProduct },
+  data: () => ({
       isLoggedIn: false,
       isAdmin: false,
+      isSeller: false,
       cartProducts: [],
       numberOfProducts: 0,
-      oldNumberOfProducts: 0
-    }
-  },
+      newNumberOfProducts: 0,
+      isCheckingCart: false
+  }),
+
   mounted() {
     this.checkLogin();
-    this.checkCart();
-    this.myFunction();
+
+    this.emitter.on("requestCurrentNumber", () => {
+        if(!this.isCheckingCart){
+          this.checkCart();
+        }
+    })
+
+    this.emitter.on("updateNumber",(data) =>{
+      this.numberOfProducts = data.msg;
+    })
+
   },
-  
+
   methods: {
+    
     toggleMenu() {
         var menu = document.getElementById('nav-mobile-view');
       if (menu.style.display === 'flex') {
@@ -237,17 +270,50 @@ export default {
         Api.get('/login-check').then(response => {
           this.isLoggedIn = response.data.loggedIn;
           this.isAdmin = response.data.isAdmin;
+          this.isSeller = response.data.isSeller;
           console.log('Is authenticated: ', this.isLoggedIn)
           console.log('Is admin: ', this.isAdmin)
-          this.myFunction();
+          console.log('Is seller: ', this.isSeller)
+          if(this.isLoggedIn && !this.isSeller){
+          this.checkCart (); 
+          }
         })
-        
       } catch (error) {
-        console.log(error.message)
-      }
+        // console.log(error.message)
+        console.log('User type has not cart')
 
+      }
     },
-  
+    sendEvent(updatedNumber){
+      this.emitter.emit("updateNumber",{msg: updatedNumber})
+    },
+    cartSendEvent(updatedCartNumber){
+      this.emitter.emit("updateCartNumber",{msg: updatedCartNumber})
+    },
+
+    checkCart (){
+      try{
+        this.isCheckingCart = true;
+        this.numberOfProducts = 0;
+        this.cartProducts = [];
+        Api.get("/carts/get/cart",{withCredentials:true}).then(response =>{
+          this.cart = response.data.cart;
+          this.cartProducts = this.cart.products;
+
+          for (let i = 0; i <= this.cartProducts.length-1; i++){
+          this.numberOfProducts += this.cartProducts[i].product_quantity;
+          }
+
+          this.sendEvent(this.numberOfProducts);
+          this.cartSendEvent(this.numberOfProducts);
+          this.isCheckingCart = false;
+
+        })
+      }catch (error) {
+        console.log(error.message);
+        this.isCheckingCart = false;
+      }
+    },
     logout() {
       try {
         Api.get('/logout').then(response => {
@@ -256,41 +322,12 @@ export default {
           this.numberOfProducts = 0;
           console.log('Is authenticated: ', this.isLoggedIn)
           clearInterval();
-          this.myFunction();
         })
       } catch (error) {
         console.log(error.message)
       }
     },
-    checkCart (){
-      try{
-        if (this.isLoggedIn){
-       
-            this.cartProducts = [];
-            Api.get("/carts/getCart",{withCredentials:true}).then(response =>{
-              this.cart = response.data.cart;
-              this.cartProducts = this.cart.products;
-
-              for (let i = 0; i <= this.cartProducts.length-1; i++){
-              this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
-              }
-              
-              this.numberOfProducts = this.numberOfProducts - this.oldNumberOfProducts;
-              this.oldNumberOfProducts = this.numberOfProducts;
-            })
-          }
-          
-       
-      }catch (error) {
-        console.log(error.message)
-      }
-    },
-    myFunction() {
-      
-        setInterval(() =>{ 
-          this.checkCart(); 
-        }, 500);
-    },
+    
 
   },
 
@@ -299,3 +336,4 @@ export default {
 
 </script>
 <style src="@/css/style.css"></style>
+

@@ -5,7 +5,7 @@
   <div>
     <b-container fluid>
       <div class="add-store-container">
-        <p id="error_message">{{ message }}</p>
+        
         <form id="add-store-form" enctype='multipart/form-data'>
           <h3>Add new store</h3>
 
@@ -51,6 +51,8 @@
 
           <button id="update-button" class="submit-button addStore-button" v-on:click="createStore()" type="button">Add</button>
         </form>
+		    <div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+        <div id="error_message" class="error_message">{{ error_message }}</div>
       </div>
 
     </b-container>
@@ -78,7 +80,8 @@ export default {
         // banner_img: '',
         logo_img: ''
       },
-
+      confirmation_message: '',
+      error_message:'',
       selectedFile: null,
     }
   },
@@ -91,38 +94,42 @@ export default {
     async createStore() {
       const formData = new FormData()
       formData.append('store_name', this.store.store_name);
-      console.log(this.store.store_name);
+     
       formData.append('location', this.store.location);
-      console.log(this.store.location);
+   
       formData.append('org_number', Number(this.store.org_number));
-      console.log(this.store.org_number);
+     
       formData.append('description', this.store.description);
-      console.log(this.store.description);
+      
       formData.append('products', this.store.products);
-      console.log(this.store.products);
+   
       formData.append('sellers', this.store.sellers);
-      console.log(this.store.sellers);
+  
       formData.append('logo_img', this.selectedFile);
       try {
-        console.log("entering Axios!", formData);
-        console.log(this.store.org_number);
+
         const res = await axios.post('http://localhost:3000/api/stores', formData, {
           Headers: {
             'Content-Type': 'multipart/form-data'
           }
         });
-        console.log(res);
-        console.log("got out of Axios");
+
         if (res.status === 200) {
           document.getElementById("add-store-form").reset();
-          document.getElementById("error_message").innerHTML = "Store was added successfully!";
-          document.getElementById("error_message").style.display = "block";
+          document.getElementById("error_message").style.display = "none";
+          document.getElementById("confirmation_message").innerHTML = "Store was added successfully!";
+          document.getElementById("confirmation_message").style.display = "block";
         } else {
+          document.getElementById("confirmation_message").style.display = "none";
           document.getElementById("error_message").innerHTML = "Store could not be added, please try again!";
           document.getElementById("error_message").style.display = "block";
         }
       } catch (error) {
-        document.getElementById("error_message").innerHTML = error.message;
+        const backendMessage = error.response?.data.message;
+        const requestStatus = error.response?.status;
+
+        document.getElementById("confirmation_message").style.display = "none";
+        document.getElementById("error_message").innerHTML = backendMessage;
         document.getElementById("error_message").style.display = "block";
       }
     }

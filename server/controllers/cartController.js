@@ -33,7 +33,7 @@ exports.deleteAllCarts = async (req, res) => {
     const deletedCarts =await Cart.deleteMany({});
     res.status(200).json({deletedCarts});
     } catch (error){
-        res.status(404).json({"Message" : "No carts found."})
+        res.status(404).json({message : "No carts found."})
     }
 }
 
@@ -42,145 +42,167 @@ exports.getAllCarts = async (req, res) => {
         const carts = await Cart.find();
         if(carts.length >0){
             res.status(200).json({carts});
-            console.log(carts.length);
         }else{
-            res.status(404).json({"Message" : "No carts found"})
+            res.status(404).json({message : "No carts found"})
         }
     }catch (error){
-        res.status(404).json({"Message" : "No carts found"})
+        res.status(404).json({message : "No carts found"})
     }
 }
 exports.getCartById = async (req, res) => {
-    
+    if (req.session.seller_id) {
+        console.log('i got here')
+        res.status(401).json({ message: "Logged is as seller. Please log in as buyer to see your cart. " })
+        return;
+    }
     const buyerId = req.session.buyer_id;
-    console.log("buyer id from controller = "+buyerId)
     try{
         if(!buyerId){
-            return res.status(400).json({"message" : "User not logged in or email not in session."});
+            return res.status(400).json({message : "User not logged in or email not in session."});
         }
         const cart = await Cart.findOne({buyer_id : buyerId })
 
         if(!cart){
-            return res.status(404).json({"message": "Cart not found"});
+            return res.status(404).json({message: "Cart not found"});
         }
         res.status(200).json({cart});
         
     } catch (error){
-        res.status(404).json({"Message" : "Cart not found."})
+        res.status(404).json({message : "Cart not found."})
     }
 }
 
 
 exports.putProductInCart = async (req, res) => {  
     try{
-        const cartId = req.params.cart_id;
-        const cart = await Cart.findById( cartId);
-        const productId = req.params.product_id;
-        console.log(productId)
-            try {
-            const product = await cart.products.find(products => products.product_id.equals(productId));
-            console.log(product)
-            const productPrice = await Product.findById(productId).then(product => product.price);
-            const cartTotalsum = cart.total_sum;
-            const new_sum = cartTotalsum + productPrice;
+        const buyerId = req.session.buyer_id;
+        const sessionCart = await Cart.findOne({buyer_id : buyerId })
+        const cartId = await req.params.cart_id;
 
-            if(product) {
-                const newQuantity =  product.product_quantity +1 ;   
-                const updatedQuantity = await Cart.findOneAndUpdate(
-                    {_id: cartId, "products.product_id" : productId},
-                    {$set:{"products.$.product_quantity": newQuantity}},
-                    {new:true}
-                    )    
-                updatedCart = await Cart.findById(cartId);
-                updatedCart.total_sum = new_sum;
-                await updatedCart.save();
+        if(sessionCart._id != cartId){
+            res.status(404).json({message : "You have been logged out. Please log in again to add product."})
+        }else{
+
+            const cart = await Cart.findById( cartId);
             
-            } else {
-                const myProduct = {
-                    product_id : productId,
-                    product_quantity : 1,
-                    product_price : productPrice
-                    } 
-                updatedCart = await Cart.findByIdAndUpdate(cartId,
-                    {
-                        $push: { products: myProduct,
-                    },
-                        total_sum : new_sum,
-                    },
-                    {new: true}   
-                );
-                await updatedCart.save();
-            }
-            res.status(200).json(updatedCart);
-        } catch (error){
-            res.status(404).json({"Message" : "Product not found."})
+            const productId = req.params.product_id;
+                try {
+                    const product = await cart.products.find(products => products.product_id.equals(productId));
+                    const productPrice = await Product.findById(productId).then(product => product.price);
+                    const cartTotalsum = cart.total_sum;
+                    const new_sum = cartTotalsum + productPrice;
+
+                    if(product) {
+                        const newQuantity =  product.product_quantity +1 ;   
+                        const updatedQuantity = await Cart.findOneAndUpdate(
+                            {_id: cartId, "products.product_id" : productId},
+                            {$set:{"products.$.product_quantity": newQuantity}},
+                            {new:true}
+                            )    
+                        updatedCart = await Cart.findById(cartId);
+                        updatedCart.total_sum = new_sum;
+                        await updatedCart.save();
+                    
+                    } else {
+                        const myProduct = {
+                            product_id : productId,
+                            product_quantity : 1,
+                            product_price : productPrice
+                            } 
+                        updatedCart = await Cart.findByIdAndUpdate(cartId,
+                            {
+                                $push: { products: myProduct,
+                            },
+                                total_sum : new_sum,
+                            },
+                            {new: true}   
+                        );
+                        await updatedCart.save();
+                    }
+                    res.status(200).json(updatedCart);
+        
+                } catch (error){
+                    res.status(404).json({message : "Product not found."})
+                }
         }
     } catch (error){
-        res.status(404).json({"Message" : "Cart is not found."});
+        res.status(404).json({message : "Cart is not found."});
     }
 }
 
 exports.removeProduct = async (req, res) => {
     try {
+        const buyerId = req.session.buyer_id;
+        const sessionCart = await Cart.findOne({buyer_id : buyerId })
         const cartId = await req.params.cart_id;
-        const productId = await req.params.product_id;
-        const cart = await Cart.findById(cartId);
-        const product = await cart.products.find(products => products.product_id.equals(productId));
-        const productPrice = await Product.findById(productId).then(product => product.price);
-        const new_sum = cart.total_sum - productPrice;
-        var updatedCart = "";
-        
-        if (product){
-            if (product.product_quantity >=2){
-                const newQuantity =  product.product_quantity -1 ;   
-                const updatedQuantity = await Cart.findOneAndUpdate(
-                    {_id: cartId, "products.product_id" : productId},
-                    {$set:{"products.$.product_quantity": newQuantity}},
-                    {new:true}
-                    )    
-                updatedCart = await Cart.findById(cartId);
-                updatedCart.total_sum = new_sum;
-                await updatedCart.save();
-                res.status(200).json(updatedCart);
 
-            } else if (product.product_quantity <=1){
-                updatedCart = await Cart.findOneAndUpdate(
-                    {_id: cartId, "products.product_id" : productId},  //could this be removed?
-                    {$pull: {products : {product_id : productId}}},
-                    {new:true}
-                    )    
-                res.status(200).json(updatedCart);
-            } 
-        }else {
-            res.status(404).json({"Message": "Product not found!"})
+        if(sessionCart._id != cartId){
+            res.status(404).json({message : "You have been logged out. Please log in again to remove a product."})
+        }else{
+            const productId = await req.params.product_id;
+            const cart = await Cart.findById(cartId);
+            const product = await cart.products.find(products => products.product_id.equals(productId));
+            const productPrice = await Product.findById(productId).then(product => product.price);
+            const new_sum = cart.total_sum - productPrice;
+            var updatedCart = "";
+            
+            if (product){
+                if (product.product_quantity >=2){
+                    const newQuantity =  product.product_quantity -1 ;   
+                    const updatedQuantity = await Cart.findOneAndUpdate(
+                        {_id: cartId, "products.product_id" : productId},
+                        {$set:{"products.$.product_quantity": newQuantity}},
+                        {new:true}
+                        )    
+                    updatedCart = await Cart.findById(cartId);
+                    updatedCart.total_sum = new_sum;
+                    await updatedCart.save();
+                    res.status(200).json(updatedCart);
+
+                } else if (product.product_quantity <=1){
+                    updatedCart = await Cart.findOneAndUpdate(
+                        {_id: cartId, "products.product_id" : productId},  //could this be removed?
+                        {$pull: {products : {product_id : productId}}},
+                        {new:true}
+                        )    
+                    res.status(200).json(updatedCart);
+                } 
+            }else {
+                res.status(404).json({message: "Product not found!"})
+            }
         }
     } catch (error) {
-        res.status(404).json({"Message": "Cart not found!"})
+        res.status(404).json({message: "Cart not found!"})
     }
 }
 
 exports.emptyCart = async (req, res) => {
-    console.log("I got here emptyCart");
+    
     try {
+        const buyerId = req.session.buyer_id;
+        const sessionCart = await Cart.findOne({buyer_id : buyerId })
         const cartId = await req.params.cart_id;
-        const cart = await Cart.findById(cartId);
-        console.log ("inside empty cart. cart = " , cart);
-        if(!cart) {
-            res.status(404).json({"message": "Cart not found"});
-        }
-        if (cart.products.length > 0){
-            console.log("inside if");
-            const updatedCart = await Cart.findOneAndUpdate(
-                {_id: cartId},
-                {$set: {products : [], total_sum : 0 }},
-                {new:true}
-                )  
-            res.status(200).json(updatedCart);  
-            
+
+        if(sessionCart._id != cartId){
+            res.status(404).json({message : "You have been logged out. Please log in again to empty cart."})
         }else{
-            res.status(200).json({"Message": "Cart is empty"});
+            const cart = await Cart.findById(cartId);
+            if(!cart) {
+                res.status(404).json({message: "Cart not found"});
+            }
+            if (cart.products.length > 0){
+                const updatedCart = await Cart.findOneAndUpdate(
+                    {_id: cartId},
+                    {$set: {products : [], total_sum : 0 }},
+                    {new:true}
+                    )  
+                res.status(200).json(updatedCart);  
+                
+            }else{
+                res.status(200).json({message: "Cart is empty"});
+            }
         }
     } catch (error) {
-        res.status(404).json({"Message" : "Cart not found"})
+        res.status(404).json({message : "Cart not found"})
     }
 }

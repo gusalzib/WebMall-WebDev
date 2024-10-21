@@ -55,7 +55,7 @@ export default {
                     document.getElementById("error_message").style.display = "none";
                     document.getElementById("confirmation_message").style.display = "block";
 
-                    this.confirmation_message = response.data;
+                    this.confirmation_message = response.data.message;
                     
                     setTimeout(()=>{
                       this.triggerConfetti();
@@ -66,17 +66,19 @@ export default {
             } 
               
           } catch (error) {
-            if (error.response?.status === 401) {
+            const backendMessage = error.response?.data.message;
+            const requestStatus = error.response?.status;
+            if (requestStatus === 401) {
               
               this.error_message = "Wrong password. Please try again!";
               document.getElementById("error_message").style.display = "block";
 
-            } else if (error.response?.status === 404) {
+            } else if (requestStatus === 404) {
               
                 this.error_message = "Wrong email. Please try again!";
                 document.getElementById("error_message").style.display = "block";
               }
-              this.message = error.message;
+              this.message = backendMessage;
         }
     }, 
     toggle() {

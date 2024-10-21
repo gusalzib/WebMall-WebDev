@@ -4,8 +4,6 @@ const Fuse = require("fuse.js");
 const path = require('path')
 
 const createStore = async (req, res) => {
-    console.log(req.body);
-    console.log("Did we get here?");
     try {
         const newStore = new Store();
 
@@ -24,11 +22,9 @@ const createStore = async (req, res) => {
             storeLogoImg, storeProducts, storeSellers);
 
         if (!storeValidation.success) {
-            console.log("Did we get here? 1.15");
-            res.status(400).json({"Message": storeValidation.message});
+            res.status(400).json({message: storeValidation.message});
             return;
         }
-        console.log("Did we get here? 1.25");
 
 
         newStore.store_name = storeName;
@@ -40,51 +36,39 @@ const createStore = async (req, res) => {
         newStore.products = storeProducts;
         newStore.sellers = storeSellers;
 
-        console.log("Did we get here? 1.5");
         await newStore.save();
 
-        console.log("Did we get here? 2");
 
         res.status(200).json(newStore);
     } catch (error) {
-        console.log(error.message);
-        res.status(500).json({"Message": "Failed to create a new Store"});
+        res.status(400).json({message: "Failed to create a new Store"});
         return;
     }
 };
 
 function validateStore(store_name, location, org_number, description, logo_img, products, sellers) {
-    console.log(org_number);
-    // console.log(org_number.length);
-    // if (typeof org_number !== 'number' || isNaN(org_number)) {
-    //     return {
-    //         success: false,
-    //         message: "Organisation number should be a number!"
-    //     };
-    // }
-    console.log("At least we got before casting?");
-    // const castOrgNumber = String(org_number);
-    // if (castOrgNumber.length < 10) {
-    //     if (typeof org_number !== 'number' || !Number.isInteger(org_number) || String(org_number).length !== 10)
-        if(org_number < 10) {
-        return {
-            success: false,
-            message: "Organisation number should be 10 digits"
-        };
-        console.log("issue one");
-    } else if (typeof store_name !=='string' || store_name.length > 100) {
-        return {
-            success: false, message: "Store name is too long." };
-        console.log("issue two");
-    } else if (typeof description !=='string' || description.length > 1000) {
-        return {
-            success: false, message: "Product description is too long." };
-        console.log("issue three");
-    } else {
-        return {
-            success: true, message: "Store created!"};
-        console.log("issue four");
-    }
+
+  if (org_number > 9999999999 || org_number < 1000000000) {
+    return {
+      success: false,
+      message: "Organisation number should be 10 digits",
+    };
+  } else if (typeof store_name !== "string" || store_name.length > 100) {
+    return {
+      success: false,
+      message: "Store name is too long.",
+    };
+  } else if (typeof description !== "string" || description.length > 1000) {
+    return {
+      success: false,
+      message: "Product description is too long.",
+    };
+  } else {
+    return {
+      success: true,
+      message: "Store created!",
+    };
+  }
 }
 
 const getAllStores = async (req, res) => {
@@ -94,7 +78,7 @@ const getAllStores = async (req, res) => {
         res.status(200).json(stores);
     } catch (error) {
         console.error("error creating stores", error);
-        res.status(500).json({message: "An error occurred: we could not fetch stores"});
+        res.status(400).json({message: "An error occurred: we could not fetch stores"});
     }
 };
 
@@ -104,7 +88,7 @@ const getOneStore = async (req, res) => {
         const store = await Store.findById(store_Id);
         res.status(200).json(store);
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({ message: "An error occurred" });
     }
 }
 
@@ -130,7 +114,7 @@ const updateStore = async (req, res) => {
             res.status(200).json(modifiedStore);
         }
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({ message: "An error occurred" });
     }
 };
 
@@ -144,14 +128,90 @@ const deleteStore = async (req, res) => {
         }
         res.status(200).json({message: "Store successfully deleted!"})
     } catch (error) {
-        res.status(500).json({message: "An error occurred"});
+        res.status(400).json({ message: "An error occurred" });
     }
 }
+
+const updateAFieldInStore = async (req, res) => {
+  try {
+    const store_Id = req.params.store_id;
+
+    const unUpdatedStore = await Store.findById(store_Id);
+
+    var storeName = req.body.store_name ? req.body.store_name : unUpdatedStore.store_name;
+    var storeOrgNum = req.body.org_number ? req.body.org_number : unUpdatedStore.org_number;
+    var storeDescription = req.body.description ? req.body.description : unUpdatedStore.description;
+    var storeProducts = req.body.products ? req.body.products : unUpdatedStore.products;
+    var storeLocation = req.body.location ? req.body.location : unUpdatedStore.location;
+    var storeProducts = req.body.products ? req.body.products : unUpdatedStore.products;
+    var storeSellers = req.body.sellers ? req.body.sellers : unUpdatedStore.sellers;
+    var storeLogo = req.body.logo_img ? req.body.logo_img : unUpdatedStore.logo_img;
+
+    console.log(unUpdatedStore);
+    const validateUpdate = validatePatchedStore(storeName, storeOrgNum, storeDescription,
+      storeLocation, storeProducts, storeSellers);
+    if (!validateUpdate.success) {
+      console.log("Did we get here? 1.15");
+      res.status(400).json({message: validateUpdate.message});
+      return;
+    }
+
+    console.log("Did we get here? 1.25");
+    if (!store_Id) {
+      return res.status(404).json({message: "Store not found"});
+    } else {
+      var patchedStore = await Store.findByIdAndUpdate(store_Id, {
+          store_name: req.body.store_name,
+          location: req.body.location,
+          org_number: req.body.org_number,
+          description: req.body.description,
+          products: req.body.products,
+          sellers: req.body.sellers,
+        }
+      );
+      res.status(200).json(patchedStore);
+    }
+  } catch (error) {
+    console.log(error.message);
+    res.status(400).json({message: "An error occurred"});
+  }
+};
+
+function validatePatchedStore(storeName, storeOrgNum, storeDescription,
+                              storeLocation, storeProducts, storeSellers) {
+  if(storeOrgNum < 1000000000 || storeOrgNum > 9999999999) {
+    return {
+      success: false,
+      message: "Organisation number should be 10 digits"
+    };
+  } else if (typeof storeName !=='string' || storeName.length > 100) {
+    return {
+      success: false, message: "Store name is too long."
+    };
+  } else if (typeof storeLocation !=='string' || storeLocation.length > 40) {
+      return {
+        success: false, message: "Store Location is too long." };
+  } else if (typeof storeSellers !=='string' || storeSellers.length > 40) {
+      return {
+    success: false, message: "Store seller description is too long." };
+  } else if (typeof storeProducts !=='string' || storeProducts.length > 40) {
+    return {
+      success: false, message: "Store product names are too long." };
+  } else if (typeof storeDescription !=='string' || storeDescription.length > 1000) {
+    return {
+      success: false, message: "Product description is too long." };
+  } else {
+    return {
+      success: true, message: "Store created!"};
+  }
+}
+
 
 module.exports = {
     createStore,
     getAllStores,
     getOneStore,
     updateStore,
-    deleteStore
+    deleteStore,
+    updateAFieldInStore
 };

@@ -13,7 +13,7 @@ const cookieSession = require("cookie-session");
 const connect_mongo = require("connect-mongo");
 const upload = require("./uploads.js");
 const fuse = require("fuse.js");
-
+const MemoryStore = require("memorystore")(session);
 /*0
 npm install cookie-parser
 npm install express-cookie
@@ -25,8 +25,14 @@ npm install connect-mongo //save the session in the db
 npm install multer //image uploads
 npm install --save axios
 npm install fuse.js //used for the search functionality
+npm install stripe --save
+npm install dotenv
+npm install cross-env --save-dev
+npm install memorystore
 */
 
+// require("dotenv").config();
+// const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 // Variables
 var mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/webmall";
 var port = process.env.PORT || 3000;
@@ -50,11 +56,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
+
+// PRODUCTION MODE SETTINGS ARE TEMPORARILY COMMENTED OUT.
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX PRODUCTION MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 // Enable cross-origin resource sharing for frontend must be registered before api
 app.options(
   "*",
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
@@ -62,11 +71,29 @@ app.options(
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
 );
+
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+// app.options(
+//   "*",
+//   cors({
+//     origin: "http://localhost:5173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     credentials: true,
+//   })
+// );
+
+// app.use(
+//   cors({
+//     origin: "http://localhost:5173",
+//     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//     credentials: true,
+//   })
+// );
 
 // Import routes
 app.get("/api", function (req, res) {
@@ -80,6 +107,15 @@ app.use(history());
 var root = path.normalize(__dirname + "/..");
 var client = path.join(root, "client", "dist");
 app.use(express.static(client));
+
+app.use(
+  "/public/product_images",
+  express.static(path.join(__dirname, "public/product_images"))
+);
+app.use(
+  "/public/store_images",
+  express.static(path.join(__dirname, "public/store_images"))
+);
 
 // Error handler (i.e., when exception is thrown) must be registered last
 var env = app.get("env");
@@ -98,18 +134,36 @@ app.use(function (err, req, res, next) {
   res.json(err_res);
 });
 
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX DEVELOPMENT MODE BELOW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+// app.use(
+//   session({
+//     secret: process.env.SESSION_SECRET || "webmall",
+//     store: new MemoryStore({
+//       checkPeriod: 86400000,
+//     }),
+//     resave: false,
+//     saveUninitialized: false,
+//     cookie: {
+//       maxAge: 86400000,
+//       secure: process.env.NODE_ENV === "production",
+//       httpOnly: true,
+//       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+//       path: "/",
+//     },
+//   })
+// );
+
+// PRODUCTION MODE SETTINGS ARE TEMPORARILY COMMENTED OUT.
+/* XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX PRODUCTION MODE XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
 app.use(
   session({
-    secret: "webmall",
+    cookie: { maxAge: 86400000 },
+    store: new MemoryStore({
+      checkPeriod: 86400000, // prune expired entries every 24h
+    }),
     resave: false,
+    secret: "dazzling pandas",
     saveUninitialized: false,
-    cookie: {
-      maxAge: 24 * 60 * 60 * 1000,
-      secure: process.env.NODE_ENV === "production",
-      httpOnly: true,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      path: "/",
-    },
   })
 );
 
@@ -122,6 +176,7 @@ const isAuthenticated = (req, res, next) => {
 };
 app.get("/api/login-check", (req, res) => {
   try {
+    console.log("isAuthenticated " + req.session.isAuthenticated);
     if (req.session.isAuthenticated) {
       if (req.session.isAdmin) {
         res.status(200).json({
@@ -130,11 +185,20 @@ app.get("/api/login-check", (req, res) => {
           session: req.session.isAuthenticated,
         });
       } else {
-        res.status(200).json({
-          loggedIn: true,
-          isAdmin: false,
-          session: req.session.isAuthenticated,
-        });
+        if (req.session.isSeller) {
+          res.status(200).json({
+            loggedIn: true,
+            isAdmin: false,
+            isSeller: true,
+            session: req.session.isAuthenticated,
+          });
+        } else {
+          res.status(200).json({
+            loggedIn: true,
+            isAdmin: false,
+            session: req.session.isAuthenticated,
+          });
+        }
       }
     } else {
       res.status(401).json({ loggedIn: false });
@@ -165,14 +229,35 @@ app.post("/api/login", validateUser);
 app.use(cookieParser());
 app.use(cookie());
 
-app.get("/sendCookie", function (req, res) {
-  console.log("setting cookie");
-  res.cookie("yummie_cookie", "choco");
-  res.send();
-});
-app.get("/receiveCookie", function (req, res) {
-  res.send("Cookie reseived: " + req.cookies.yummie_cookie);
-});
+// app.get("/sendCookie", function (req, res) {
+//   console.log("setting cookie");
+//   res.cookie("yummie_cookie", "choco");
+//   res.send();
+// });
+// app.get("/receiveCookie", function (req, res) {
+//   res.send("Cookie reseived: " + req.cookies.yummie_cookie);
+// });
+/*================================PAYMENT ENDPOINT===========================================*/
+// app.post("/api/checkout", async (req, res) => {
+//   const session = await stripe.checkout.sessions.create({
+//     line_items: [
+//       {
+//         price_data: {
+//           currency: "sek",
+//           product_data: {
+//             name: "product name",
+//           },
+//           unit_amount: 50 * 100,
+//         },
+//         quantity: 1,
+//       },
+//     ],
+//     mode: "payment" /* this means one-time payment. One could also use subscription */,
+//     success_url: "http://localhost:3000/paymentSuccess",
+//     cancel_url: "http://localhost:3000/paymentFailure",
+//   });
+//   console.log(session);
+// });
 
 /* ===============================PRODUCT ENDPOINT========================================== */
 /* The endpoints' logic is defined in controllers/productController.js. Here we import the variables in which endpoints are stored. Then
@@ -190,21 +275,27 @@ const {
   getDiscountedProducts,
 } = require("./controllers/productController.js");
 app.put(
-  "/api/products/editProduct/:productID",
+  "/api/products/edit/product/:productID",
   upload.single("image"),
   updateSpecificProduct
 );
+app.patch(
+  "/api/products/patch/single/product/:productID",
+  upload.single("image"),
+  patchSpecificProduct
+);
+
+app.get("/api/products", getAllProducts);
 app.get("/api/products/filter/:category/:price/:name", filteredProducts);
-app.post("/api/addProduct", upload.single("image"), createProduct);
-app.get("/api/singleProduct/:productID", getSpecificProduct);
-app.get("/api/products/searchProducts/:searchString", searchProducts);
+app.post("/api/add/product", upload.single("image"), createProduct);
+app.get("/api/single/product/:productID", getSpecificProduct);
+app.get("/api/products/search/products/:searchString", searchProducts);
 app.get("/api/products/sales", getDiscountedProducts);
 
+app.delete("/api/products/delete/products", deleteAllProducts);
 app.delete("/api/products/:productID", deleteSpecificProduct);
-app.delete("/api/products", deleteAllProducts);
-app.get("/api/products", getAllProducts);
 app.get("/api/products/:productID", getSpecificProduct);
-app.patch("/api/products/:productID", patchSpecificProduct);
+// app.patch("/api/products/:productID", patchSpecificProduct);
 
 /* ===============================Orders ENDPOINTS========================================== */
 const {
@@ -218,20 +309,26 @@ const {
   getOrdersOfSpecificBuyer,
   getOrdersStores,
   searchOrders,
+  createPaymentLog,
+  getOrdersOfSpecificBuyerAdmin,
 } = require("./controllers/orderController.js");
-app.get("/api/orders/searchOrders/:searchString", searchOrders);
+
+app.get("/api/orders/search/orders/:searchString", searchOrders);
 app.post("/api/orders", createOrder);
-app.post("/api/orders/:buyer_id", createOrder);
+app.post("/api/orders/:buyer_id/payment/:paymentID", createOrder);
 app.get("/api/orders", getAllOrders); //this endpoint was not working. I disabled the Accept header and now it works.
-app.get("/api/orders/orderDetails/:order_id", getSpecificOrder);
+app.get("/api/orders/order/details/:order_id", getSpecificOrder);
 app.get("/api/buyers/orders", getOrdersOfSpecificBuyer);
 app.delete("/api/orders/:order_id", deleteSpecificOrder);
 app.delete("/api/orders", deleteAllOrders);
 app.put("/api/orders/:order_id", updateSpecificOrder);
 app.patch("/api/orders/:order_id", patchSpecificOrder);
-
-app.get("/api/orders/:order_id/stores", getOrdersStores);
-
+app.get(
+  "/api/buyers/:buyer_id/orders/admin/orderhistory",
+  getOrdersOfSpecificBuyerAdmin
+);
+// app.get("/api/orders/:order_id/stores", getOrdersStores);
+app.post("/api/orders/gateway/create/payment/confirmation", createPaymentLog);
 /* ===============================BUYER ENDPOINTS========================================== */
 const {
   createbuyer,
@@ -242,19 +339,21 @@ const {
   updateSpecificBuyer,
   patchSpecificBuyer,
   getBuyerProfile,
+  updateSpecificBuyerByAdmin,
 } = require("./controllers/buyerController.js");
-app.post("/api/signup", createbuyer);
-app.post("/api/buyers", createbuyer);
-app.post("/api/carts/:cart_id/buyers", createbuyer);
 
+app.post("/api/signup", createbuyer);
+// app.post("/api/buyers", createbuyer);
+// app.post("/api/carts/:cart_id/buyers", createbuyer);
+app.delete("/api/buyers", deleteAllBuyers);
 app.get("/api/buyers", getAllBuyers);
 app.get("/api/buyers/:buyer_id", getSpecificBuyer);
 app.get("/api/profile", getBuyerProfile);
 
-app.put("/api/buyers/editProfile", updateSpecificBuyer);
-app.patch("/api/buyers/:buyer_id", patchSpecificBuyer);
+app.put("/api/buyers/edit/profile", updateSpecificBuyer);
+app.patch("/api/buyers/patch/profile", patchSpecificBuyer);
 app.delete("/api/buyers/:buyer_id", deleteSpecificBuyer);
-app.delete("/api/buyers", deleteAllBuyers);
+app.put("/api/buyers/admin/update/buyer/:buyer_id", updateSpecificBuyerByAdmin);
 /* ===============================CART ENDPOINT========================================== */
 const {
   createCart,
@@ -267,14 +366,14 @@ const {
   emptyCart,
 } = require("./controllers/cartController.js");
 
-app.get("/api/carts/getCart", getCartById);
-app.put("/api/carts/emptyCart/:cart_id", emptyCart);
+app.get("/api/carts/get/cart", getCartById);
+app.put("/api/carts/empty/cart/:cart_id", emptyCart);
 app.put("/api/carts/:cart_id/:product_id", putProductInCart);
 
-app.put("/api/carts/removeProduct/:cart_id/:product_id", removeProduct);
+app.put("/api/carts/remove/product/:cart_id/:product_id", removeProduct);
 
 app.post("/api/carts", createCart);
-app.delete("/api/carts/:cart", deleteCartById);
+// app.delete("/api/carts/:cart", deleteCartById);
 app.delete("/api/carts", deleteAllCarts);
 app.get("/api/carts", getAllCarts);
 
@@ -286,10 +385,13 @@ const {
   getArchiveSpecificOrder,
 } = require("./controllers/archiveController.js");
 
-app.get("/archive/specificOrder/:buyer_id/:order_id", getArchiveSpecificOrder);
-app.get("/archive/buyersArchive/:buyer_id", getBuyersArchive);
-app.get("/archive", getAllArchives);
-app.post("/archive", createArchive);
+app.get(
+  "/api/archive/specific/order/:buyer_id/:order_id",
+  getArchiveSpecificOrder
+);
+app.get("/api/archive/buyers/archive/:buyer_id", getBuyersArchive);
+app.get("/api/archive", getAllArchives);
+app.post("/api/archive", createArchive);
 
 app.listen(port, function (err) {
   if (err) throw err;

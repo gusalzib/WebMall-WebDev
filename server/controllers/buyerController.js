@@ -57,7 +57,7 @@ exports.createbuyer = async (req, res) => {
         console.log(newBuyer._id)
         var buyerId = newBuyer._id;
         if (!buyerId) {
-            res.status(400).json({ "Message": "failed" });
+            res.status(400).json({ message: "failed" });
             return; 
         }
         
@@ -68,7 +68,7 @@ exports.createbuyer = async (req, res) => {
         const total_sum = 0;
 
         if (!buyer_id || (total_sum != 0)) {
-            res.status(400).json({ "Message": "Please fill in empty fields!" });
+            res.status(400).json({ message: "Please fill in empty fields!" });
             return;
         }
 
@@ -88,10 +88,10 @@ exports.createbuyer = async (req, res) => {
 
         if (error.name === 'ValidatorError') {
             //catches the invalid email error
-            res.status(400).json({ "message": "invalid email" });
+            res.status(400).json({ message: "invalid email" });
             return;
         } 
-        res.status(400).json({ "Message": "Buyer could not be registered" });
+        res.status(400).json({ message: "Buyer could not be registered" });
     }
 
 };
@@ -114,7 +114,7 @@ buyer post request is made to create a buyer and at the same time create cart wh
 //         const total_sum = 0;
 
 //         if (!buyer_id || (total_sum != 0)) {
-//             res.status(400).json({ "Message": "Please fill in empty fields!" });
+//             res.status(400).json({ message: "Please fill in empty fields!" });
 //         }
 
 //         newCart.buyer_id = buyer_id;
@@ -123,7 +123,7 @@ buyer post request is made to create a buyer and at the same time create cart wh
 
 //         await newCart.save();       
 //     } catch (error) {
-//         res.status(400).json({ "Message": "Failed to create cart. Try again!" });
+//         res.status(400).json({ message: "Failed to create cart. Try again!" });
 //     }
 
 // }
@@ -150,26 +150,26 @@ exports.deleteSpecificBuyer = async (req, res) => {
 
         const buyerId = req.params.buyer_id;
         if (!buyerId) {
-            res.status(400).json({ "Message": "Buyer does not exist" });
+            res.status(400).json({ message: "Buyer does not exist" });
             return;
         }
 
         const buyer = await Buyer.findByIdAndDelete(buyerId);
         if (!buyer) {
-            res.status(400).json({ "Message": "Could not find buyer by ID. Please make sure buyer exists." });
+            res.status(400).json({ message: "Could not find buyer by ID. Please make sure buyer exists." });
             return;
         }
 
         const deleteCartResult = await deleteCartWithBuyer(buyerId);
 
         if (!deleteCartResult.success) {
-            res.status(400).json({ "Message": deleteCartResult.message });
+            res.status(400).json({ message: deleteCartResult.message });
             return;
         }
 
         res.status(200).json(buyer);
     } catch (error) {
-        res.status(400).json({ "Message": "Buyer not found!" });
+        res.status(400).json({ message: "Buyer not found!" });
         return;
     } 
 };
@@ -181,7 +181,7 @@ exports.deleteAllBuyers = async (req, res) => {
         res.status(200).json(result);
     } catch (error) {
         console.error("Error deleting all buyers: ", error);  
-        res.status(400).json({ "Message": "Could not delete buyers!" });
+        res.status(400).json({ message: "Could not delete buyers!" });
     }
 };
 
@@ -192,7 +192,7 @@ exports.getAllBuyers = async (req, res) => {
         console.log(buyers);// print the objects in the console to debug
         res.status(200).json(buyers);
     } catch (error) {
-        res.status(400).json({ "Error message": "Could not fetch buyers", error });
+        res.status(400).json({ message: "Could not fetch buyers", error });
     }
 };
 
@@ -201,7 +201,7 @@ exports.getSpecificBuyer = async (req, res) => {
     try {
         const buyerId = req.params.buyer_id;
         if (!buyerId) {
-            res.status(404).json({ "Message": "buyer id does not exist!" })
+            res.status(404).json({ message: "No buyer was found!" })
         }
 
         const buyer = await Buyer.findById(buyerId);
@@ -209,7 +209,7 @@ exports.getSpecificBuyer = async (req, res) => {
         res.status(200).json(buyer);
 
     } catch (error) {
-        res.status(400).json({ "Error message": "Could not fetch buyers" });
+        res.status(400).json({ message: "Something went wrong. Could not fetch buyers" });
     }
 };
 
@@ -220,7 +220,7 @@ exports.getBuyerProfile = async (req, res) => {
         const buyerId = req.session.buyer_id;
         console.log(buyerId)
         if (!buyerId) {
-            return res.status(404).json({ "Message": "buyer id does not exist!" });
+            return res.status(404).json({ message: "Not Logged in. Please log in to see your profile!" });
         }
 
         const buyer = await Buyer.findById(buyerId);
@@ -228,7 +228,7 @@ exports.getBuyerProfile = async (req, res) => {
         res.status(200).json(buyer);
 
     } catch (error) {
-        res.status(400).json({ "Error message": "Could not fetch buyers" });
+        res.status(400).json({ message: "Something went wrong. Could not fetch profile information." });
     }
 };
 
@@ -258,24 +258,50 @@ exports.updateSpecificBuyer = async (req, res) => {
     }
 };
 
+exports.updateSpecificBuyerByAdmin = async (req, res) => {
+  try {
+    const buyerId = req.params.buyer_id;
+    if (!buyerId) {
+      res.status(400).json({ message: "buyer id is required!" });
+    }
+    const buyer = await Buyer.findByIdAndUpdate(buyerId, {
+      fname: req.body.fname,
+      minit: req.body.minit,
+      lname: req.body.lname,
+      phone_number: req.body.phone_number,
+      email: req.body.email,
+      street: req.body.street,
+      zipcode: req.body.zipcode,
+      city: req.body.city,
+      password: req.body.password,
+    });
+    res.status(200).json(buyer);
+  } catch (error) {
+    res.status(400).json({ message: "Buyer not found!" });
+  }
+};
+
 exports.patchSpecificBuyer = async (req, res) => {
     try {
-        const buyerId = req.params.buyer_id;
-        if (!buyerId) {
-            res.status(404).json({ message: "buyer id does not exist!" });
-        }
-        const buyer = await Buyer.findByIdAndUpdate(buyerId,
-            {
-                email: req.body.email,
-                street: req.body.street,
-                zipcode: req.body.zipcode,
-                city: req.body.city,
-                password: req.body.password
-            }
-        );
-        res.status(200).json(buyer);
+        const buyerId = req.session.buyer_id;
+      if (!buyerId) {
+          res.status(400).json({ message: "buyer id is required!" });
+          return;
+      }
+      const buyer = await Buyer.findByIdAndUpdate(buyerId, {
+        fname: req.body.fname,
+        minit: req.body.minit,
+        lname: req.body.lname,
+        phone_number: req.body.phone_number,
+        email: req.body.email,
+        street: req.body.street,
+        zipcode: req.body.zipcode,
+        city: req.body.city,
+        password: req.body.password,
+      });
+      res.status(200).json(buyer);
     } catch (error) {
-        res.status(400).json({ message: "Buyer not found!" });
+      res.status(400).json({ message: "Buyer not found!" });
     }
 };
 

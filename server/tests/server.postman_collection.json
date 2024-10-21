@@ -2,11 +2,265 @@
 	"info": {
 		"_postman_id": "c2df480b-8da9-4c67-bcce-5855058b1a5d",
 		"name": "server",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "38097807",
-		"_collection_link": "https://dazzling-pandas.postman.co/workspace/Dazzling-Pandas-Workspace~27f03e78-c3c7-460c-8656-bd9d6d846b14/collection/38096643-c2df480b-8da9-4c67-bcce-5855058b1a5d?action=share&source=collection_link&creator=38097807"
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "38096643",
+		"_collection_link": "https://dazzling-pandas.postman.co/workspace/Dazzling-Pandas-Workspace~27f03e78-c3c7-460c-8656-bd9d6d846b14/collection/38096643-c2df480b-8da9-4c67-bcce-5855058b1a5d?action=share&source=collection_link&creator=38096643"
 	},
 	"item": [
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "Signup",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"buyerID\", jsonData.buyerID);\r",
+									"pm.environment.set(\"cartID\", jsonData.cartID);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "    {\r\n        \"fname\": \"admin\",\r\n        \"minit\": \"Postman\",\r\n        \"lname\": \"Postman\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"admin@gmail.com\",\r\n        \"street\": \"Postman Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"Postman\",\r\n        \"password\": \"admin\"\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/signup"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									" var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"message\", jsonData.message);\r",
+									"pm.environment.set(\"session_isAuth\", jsonData.session_isAuth);\r",
+									"pm.environment.set(\"sessionBuyerID\", jsonData.sessionBuyerID);\r",
+									"pm.environment.set(\"session_isAdmin\", jsonData.session_isAdmin);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/login"
+					},
+					"response": []
+				},
+				{
+					"name": "Login CHECK",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									" var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"message\", jsonData.message);\r",
+									"pm.environment.set(\"session_isAuth\", jsonData.session_isAuth);\r",
+									"pm.environment.set(\"sessionBuyerID\", jsonData.sessionBuyerID);\r",
+									"pm.environment.set(\"session_isAdmin\", jsonData.session_isAdmin);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/login-check"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/logout"
+					},
+					"response": []
+				},
+				{
+					"name": "Login again",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									" var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"message\", jsonData.message);\r",
+									"pm.environment.set(\"session_isAuth\", jsonData.session_isAuth);\r",
+									"pm.environment.set(\"sessionBuyerID\", jsonData.sessionBuyerID);\r",
+									"pm.environment.set(\"session_isAdmin\", jsonData.session_isAdmin);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/login"
+					},
+					"response": []
+				}
+			]
+		},
 		{
 			"name": "Product",
 			"item": [
@@ -17,21 +271,21 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
 									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"response should have valid JSON data\", function () {\r",
 									"    var jsonData = pm.response.json();\r",
-									"    pm.expect(jsonData.name).to.eql('Hiking');\r",
-									"    pm.expect(jsonData.price).to.eql(66);\r",
-									"    pm.expect(jsonData.category).to.eql(\"Sports shoes\");\r",
-									"    pm.expect(jsonData.discount).to.eql(18);\r",
-									"    pm.expect(jsonData.color).to.eql(\"blue\");\r",
-									"    pm.expect(jsonData.size).to.eql(\"39\");\r",
-									"    pm.expect(jsonData.description).to.eql(\"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\");\r",
-									"    pm.expect(jsonData.quantity).to.eql(15);\r",
-									"    pm.expect(jsonData.image).to.eql(\"img.png\");\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
+									"    pm.expect(jsonData.price).to.eql(15);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.discount).to.eql(1);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
 									"});\r",
 									"\r",
 									"var jsonData = pm.response.json();\r",
@@ -49,26 +303,364 @@
 					},
 					"request": {
 						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Hiking\",\r\n    \"price\": 66,\r\n    \"discount\": 18,\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"39\",\r\n    \"quantity\": 15,\r\n    \"description\": \"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
 							}
-						},
-						"url": {
-							"raw": "localhost:3000/products",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products"
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
 							]
+						},
+						"url": "{{host}}/api/add/product"
+					},
+					"response": []
+				},
+				{
+					"name": "create product Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
+									"    pm.expect(jsonData.price).to.eql(45);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(1);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"productID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Electronics",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "45",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{host}}/api/add/product"
+					},
+					"response": []
+				},
+				{
+					"name": "create product Copy 4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Search String Product');\r",
+									"    pm.expect(jsonData.price).to.eql(35);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(0);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"productID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Search String Product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Electronics",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "35",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{host}}/api/add/product"
+					},
+					"response": []
+				},
+				{
+					"name": "create product Copy 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
+									"    pm.expect(jsonData.price).to.eql(25);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(0);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"productID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Electronics",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "25",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
+							]
+						},
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				},
@@ -96,16 +688,94 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/products",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products"
-							]
+						"url": "{{host}}/api/products"
+					},
+					"response": []
+				},
+				{
+					"name": "Get products with filter",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/products/filter/Electronics/1/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Get/ search a product by search string",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/products/search/products/string"
+					},
+					"response": []
+				},
+				{
+					"name": "Get  products on sale (discount > 0)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/products/sales"
 					},
 					"response": []
 				},
@@ -133,17 +803,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/products/",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products",
-								""
-							]
-						}
+						"url": "{{host}}/api/single/product/{{productID}}"
 					},
 					"response": []
 				},
@@ -156,6 +816,20 @@
 								"exec": [
 									"pm.test(\"Response is CREATED. Status(200). Get request accepted.\", function(){\r",
 									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
+									"    pm.expect(jsonData.price).to.eql(25);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Electronics\");\r",
+									"    pm.expect(jsonData.discount).to.eql(0);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product (patch)\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -167,25 +841,21 @@
 						"method": "PATCH",
 						"header": [],
 						"body": {
-							"mode": "raw",
-							"raw": "{\r\n\r\n    \"description\": \"Not so nice shoes\", \r\n    \"image\": \"my shoes.png\"\r\n\r\n\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "description",
+									"value": "Postman product (patch)",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ef-66de-4b10-b51b-d7633b5f4d1e"
 								}
-							}
-						},
-						"url": {
-							"raw": "localhost:3000/products/{{productID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products",
-								"{{productID}}"
 							]
-						}
+						},
+						"url": "{{host}}/api/products/patch/single/product/{{productID}}"
 					},
 					"response": []
 				},
@@ -198,6 +868,19 @@
 								"exec": [
 									"pm.test(\"Response is CREATED. Status(200). Put request accepted.\", function(){\r",
 									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"response should have valid JSON data\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product (put)');\r",
+									"    pm.expect(jsonData.price).to.eql(15);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Postman product (put)\");\r",
+									"    pm.expect(jsonData.discount).to.eql(15);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product (put)\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product (put)\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product (put)\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(15);\r",
+									"\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -209,25 +892,56 @@
 						"method": "PUT",
 						"header": [],
 						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"My shoes 234123\",\r\n    \"price\": \"543\",\r\n    \"discount\": \"2\",\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"23\",\r\n    \"quantity\": \"12\",\r\n    \"description\": \"very nice shoes\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Postman product (put)",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Postman product (put)",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product (put)",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product (put)",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product (put)",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e410-6a4d-4960-81fa-f3e6403f5945"
 								}
-							}
-						},
-						"url": {
-							"raw": "localhost:3000/products/{{productID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products",
-								"{{productID}}"
 							]
-						}
+						},
+						"url": "{{host}}/api/products/edit/product/{{productID}}"
 					},
 					"response": []
 				},
@@ -250,17 +964,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/products/",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products",
-								""
-							]
-						}
+						"url": "{{host}}/api/products/{{productID}}"
 					},
 					"response": []
 				},
@@ -283,41 +987,32 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/products",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products"
-							]
-						}
+						"url": "{{host}}/api/products/delete/products"
 					},
 					"response": []
 				},
 				{
-					"name": "create product Copy",
+					"name": "create product (So that the products db has a product in it for later tests)",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"pm.test(\"Response is CREATED. Status(200)\", function () {\r",
 									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"response should have valid JSON data\", function () {\r",
 									"    var jsonData = pm.response.json();\r",
-									"    pm.expect(jsonData.name).to.eql('Hiking');\r",
-									"    pm.expect(jsonData.price).to.eql(66);\r",
-									"    pm.expect(jsonData.category).to.eql(\"Sports shoes\");\r",
-									"    pm.expect(jsonData.discount).to.eql(18);\r",
-									"    pm.expect(jsonData.color).to.eql(\"blue\");\r",
-									"    pm.expect(jsonData.size).to.eql(\"39\");\r",
-									"    pm.expect(jsonData.description).to.eql(\"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\");\r",
-									"    pm.expect(jsonData.quantity).to.eql(15);\r",
-									"    pm.expect(jsonData.image).to.eql(\"img.png\");\r",
+									"    pm.expect(jsonData.name).to.eql('Postman product');\r",
+									"    pm.expect(jsonData.price).to.eql(15);\r",
+									"    pm.expect(jsonData.category).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.discount).to.eql(1);\r",
+									"    pm.expect(jsonData.color).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.size).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.description).to.eql(\"Postman product\");\r",
+									"    pm.expect(jsonData.quantity).to.eql(12);\r",
+									"\r",
 									"});\r",
 									"\r",
 									"var jsonData = pm.response.json();\r",
@@ -335,26 +1030,64 @@
 					},
 					"request": {
 						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Hiking\",\r\n    \"price\": 66,\r\n    \"discount\": 18,\r\n    \"category\": \"Sports shoes\",\r\n    \"color\": \"blue\",\r\n    \"size\": \"39\",\r\n    \"quantity\": 15,\r\n    \"description\": \"very nice shoesLorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vehicula lacus nec nulla ultricies, id gravida est egestas. Nulla facilisi. Duis dignissim ligula vitae elit interdum, at efficitur enim ultricies. Sed ac nisi at metus malesuada tristique. Ut non leo eget orci pretium congue. Morbi et lorem eros. Suspendisse potenti. Pellentesque tincidunt libero at sapien varius, sit amet fermentum ligula aliquam. Vestibulum scelerisque nunc non mauris tempus, sed vehicula elit tristique. Curabitur venenatis metus nec lectus aliquam, nec bibendum nulla congue. Sed eget justo magna. Aliquam in felis vel velit tincidunt tincidunt ac a lacus.\", \r\n    \"image\": \"img.png\"\r\n\r\n\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
 							}
-						},
-						"url": {
-							"raw": "localhost:3000/products",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"products"
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e3ce-a647-49d0-8281-752101aae634"
+								},
+								{
+									"key": "name",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "discount",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "size",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "color",
+									"value": "Postman product",
+									"type": "text"
+								},
+								{
+									"key": "quantity",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman product",
+									"type": "text"
+								}
 							]
-						}
+						},
+						"url": "{{host}}/api/add/product"
 					},
 					"response": []
 				}
@@ -363,55 +1096,6 @@
 		{
 			"name": "Buyer",
 			"item": [
-				{
-					"name": "Post/create new buyer",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"\r",
-									"\r",
-									"var jsonData = pm.response.json();\r",
-									"pm.environment.set(\"buyerID\", jsonData.buyerID);\r",
-									"pm.environment.set(\"cartID\", jsonData.cartID);\r",
-									"\r",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "\r\n    {\r\n        \"fname\": \"test6\",\r\n        \"minit\": \"test\",\r\n        \"lname\": \"test\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"funny@gmail.com\",\r\n        \"street\": \"Struggle Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"Halmstad\",\r\n        \"password\": \"xxxxxxxxxxxK9x\"\r\n    }\r\n\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:3000/buyers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers"
-							]
-						}
-					},
-					"response": []
-				},
 				{
 					"name": "Get all buyers",
 					"event": [
@@ -446,16 +1130,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/buyers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers"
-							]
-						}
+						"url": "{{host}}/api/buyers"
 					},
 					"response": []
 				},
@@ -483,7 +1158,13 @@
 					},
 					"request": {
 						"method": "GET",
-						"header": [],
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"fname\": \"ibrahim\",\r\n    \"minit\": \"IA\",\r\n    \"lname\": \"Alz\",\r\n    \"phone_number\": \"0937463534\",\r\n    \"email\": \"awesome@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Halmstad\",\r\n    \"password\": \"xxxxxxxxxxxx\"\r\n\r\n}",
@@ -493,17 +1174,51 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/buyers/{{buyerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers",
-								"{{buyerID}}"
-							]
+						"url": "{{host}}/api/buyers/{{sessionBuyerID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Get buyer profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fname\": \"ibrahim\",\r\n    \"minit\": \"IA\",\r\n    \"lname\": \"Alz\",\r\n    \"phone_number\": \"0937463534\",\r\n    \"email\": \"awesome@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Halmstad\",\r\n    \"password\": \"xxxxxxxxxxxx\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/profile"
 					},
 					"response": []
 				},
@@ -533,24 +1248,14 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"fname\": \"ibrahim\",\r\n    \"minit\": \"IA\",\r\n    \"lname\": \"Alz\",\r\n    \"phone_number\": \"0737449735\",\r\n    \"email\": \"awesome@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Lund\",\r\n    \"password\": \"xxxxxxxxxxxx\"\r\n\r\n}",
+							"raw": "{\r\n    \"fname\": \"admin\",\r\n    \"minit\": \"IA\",\r\n    \"lname\": \"Alz\",\r\n    \"phone_number\": \"0737449735\",\r\n    \"email\": \"admin@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Lund\",\r\n    \"password\": \"admin\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/buyers/{{buyerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers",
-								"{{buyerID}}"
-							]
-						}
+						"url": "{{host}}/api/buyers/edit/profile"
 					},
 					"response": []
 				},
@@ -577,27 +1282,23 @@
 					},
 					"request": {
 						"method": "PATCH",
-						"header": [],
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\r\n    \"email\": \"funny@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Halmstad\",\r\n    \"password\": \"xxxxxxxxxxxx\"\r\n\r\n}",
+							"raw": "{\r\n\r\n    \"fname\": \"admin\",\r\n    \"minit\": \"IA\",\r\n    \"lname\": \"Alz\",\r\n    \"phone_number\": \"0737449735\",\r\n    \"email\": \"admin@gmail.com\",\r\n    \"street\": \"Struggle Street :(\",\r\n    \"zipcode\": \"345 45\",\r\n    \"city\": \"Lund\",\r\n    \"password\": \"admin\"\r\n\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/buyers/{{buyerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers",
-								"{{buyerID}}"
-							]
-						}
+						"url": "{{host}}/api/buyers/patch/profile"
 					},
 					"response": []
 				},
@@ -629,17 +1330,67 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/buyers/{{buyerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers",
-								"{{buyerID}}"
-							]
+						"url": "{{host}}/api/buyers/{{buyerID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Signup (Need to signup after deleting all buyers)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"buyerID\", jsonData.buyerID);\r",
+									"pm.environment.set(\"cartID\", jsonData.cartID);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "    {\r\n        \"fname\": \"admin\",\r\n        \"minit\": \"Postman\",\r\n        \"lname\": \"Postman\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"admin@gmail.com\",\r\n        \"street\": \"Postman Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"Postman\",\r\n        \"password\": \"admin\"\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/signup"
 					},
 					"response": []
 				},
@@ -671,22 +1422,23 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/buyers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"buyers"
-							]
-						}
+						"url": "{{host}}/api/buyers"
 					},
 					"response": []
 				},
 				{
-					"name": "carts/:cart_id/buyers",
+					"name": "Signup (It creates one buyer and then deletes it and cause the delete all buyer to fail)",
 					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
 						{
 							"listen": "test",
 							"script": {
@@ -699,43 +1451,91 @@
 									"\r",
 									"var jsonData = pm.response.json();\r",
 									"pm.environment.set(\"buyerID\", jsonData.buyerID);\r",
-									"pm.environment.set(\"cartID\", jsonData.cartID);"
+									"pm.environment.set(\"cartID\", jsonData.cartID);\r",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "\r\n    {\r\n        \"fname\": \"John\",\r\n        \"minit\": \"Smith\",\r\n        \"lname\": \"London\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"Myemail@gmail.com\",\r\n        \"street\": \"Struggle Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"UK\",\r\n        \"password\": \"xxxxxxxxxxxK9x\"\r\n    }\r\n\r\n",
+							"raw": "    {\r\n        \"fname\": \"admin\",\r\n        \"minit\": \"Postman\",\r\n        \"lname\": \"Postman\",\r\n        \"phone_number\": \"0937463534\",\r\n        \"email\": \"admin@gmail.com\",\r\n        \"street\": \"Postman Street :(\",\r\n        \"zipcode\": \"345 45\",\r\n        \"city\": \"Postman\",\r\n        \"password\": \"admin\"\r\n    }",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/carts/:cart_id/buyers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts",
-								":cart_id",
-								"buyers"
-							],
-							"variable": [
-								{
-									"key": "cart_id",
-									"value": ""
-								}
-							]
+						"url": "{{host}}/api/signup"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Copy",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									" var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"message\", jsonData.message);\r",
+									"pm.environment.set(\"session_isAuth\", jsonData.session_isAuth);\r",
+									"pm.environment.set(\"sessionBuyerID\", jsonData.sessionBuyerID);\r",
+									"pm.environment.set(\"session_isAdmin\", jsonData.session_isAdmin);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/login"
 					},
 					"response": []
 				}
@@ -751,15 +1551,9 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"response should have valid JSON data\", function () {",
-									"    var jsonData = pm.response.json();",
-									"    var productID = pm.environment.get(\"productID\");",
-									"",
-									"   ",
-									"",
-									"});",
-									"",
-									"var jsonData = pm.response.json();"
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -778,108 +1572,83 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/carts/:_id/:_product_id",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts",
-								":_id",
-								":_product_id"
-							],
-							"variable": [
-								{
-									"key": "_id",
-									"value": "{{cartID}}"
-								},
-								{
-									"key": "_product_id",
-									"value": "{{productID}}"
-								}
-							]
-						}
+						"url": "{{host}}/api/carts/{{cartID}}/{{productID}}"
 					},
 					"response": []
 				},
 				{
-					"name": "delete product form cart",
+					"name": "delete product from cart",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "PUT",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
 							}
-						},
-						"url": {
-							"raw": "localhost:3000/carts/removeProduct/:_id/:_product_id",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts",
-								"removeProduct",
-								":_id",
-								":_product_id"
-							],
-							"variable": [
-								{
-									"key": "_id",
-									"value": "{{cartID}}"
-								},
-								{
-									"key": "_product_id",
-									"value": "{{productID}}"
-								}
-							]
-						}
+						],
+						"url": "{{host}}/api/carts/remove/product/{{cartID}}/{{productID}}"
 					},
 					"response": []
 				},
 				{
-					"name": "remove all Products",
+					"name": "remove all Products from a cart",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
 					"request": {
 						"method": "PUT",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{ \n    \"productID\":\"66ecafaf0f08e1fd986caeaf\",\n    \"products\": [{\n            \"product_id\": \"66ecafaf0f08e1fd986caeaf\"\n            \n    }\n    ]\n    \n    \n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:3000/carts/removeAllProducts/:_id",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts",
-								"removeAllProducts",
-								":_id"
-							],
-							"variable": [
-								{
-									"key": "_id",
-									"value": "{{cartID}}"
-								}
-							]
-						}
+						"url": "{{host}}/api/carts/empty/cart/{{cartID}}"
 					},
 					"response": []
 				},
 				{
 					"name": "get all carts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
 						"disabledSystemHeaders": {
 							"accept": true
@@ -887,22 +1656,33 @@
 					},
 					"request": {
 						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:3000/carts",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts"
-							]
-						}
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"url": "{{host}}/api/carts/"
 					},
 					"response": []
 				},
 				{
 					"name": "get cart by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
 						"disabledSystemHeaders": {
 							"accept": true
@@ -910,24 +1690,14 @@
 					},
 					"request": {
 						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:3000/carts/:_id",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts",
-								":_id"
-							],
-							"variable": [
-								{
-									"key": "_id",
-									"value": "{{cartID}}"
-								}
-							]
-						}
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"url": "{{host}}/api/carts/get/cart"
 					},
 					"response": []
 				},
@@ -965,28 +1735,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/carts/:_id/:_product_id",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"carts",
-								":_id",
-								":_product_id"
-							],
-							"variable": [
-								{
-									"key": "_id",
-									"value": "{{cartID}}"
-								},
-								{
-									"key": "_product_id",
-									"value": "{{productID}}"
-								}
-							]
-						}
+						"url": "{{host}}/api/carts/{{cartID}}/{{productID}}"
 					},
 					"response": []
 				}
@@ -1020,26 +1769,55 @@
 					],
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"buyer_id\": \"{{buyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-02-23\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"pending\"\r\n}",
+							"raw": "{\r\n   \"buyer_id\": \"{{sessionBuyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-02-23\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"pending\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/orders",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders"
-							]
+						"url": "{{host}}/api/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "create order Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"buyer_id\": \"{{sessionBuyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-02-23\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"complete\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/orders"
 					},
 					"response": []
 				},
@@ -1077,16 +1855,35 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/orders",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders"
-							]
+						"url": "{{host}}/api/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "Get/ search an Order by a search string. In this case we are searching for an Order with city: halmstad",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{host}}/api/orders/search/orders/halmstad"
 					},
 					"response": []
 				},
@@ -1114,17 +1911,42 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/orders/{{orderID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders",
-								"{{orderID}}"
-							]
+						"url": "{{host}}/api/orders/order/details/{{orderID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Get orders of a specific buyer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"url": "{{host}}/api/buyers/orders"
 					},
 					"response": []
 				},
@@ -1158,17 +1980,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/orders/{{orderID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders",
-								"{{orderID}}"
-							]
-						}
+						"url": "{{host}}/api/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -1200,17 +2012,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/orders/{{orderID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders",
-								"{{orderID}}"
-							]
-						}
+						"url": "{{host}}/api/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -1238,17 +2040,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/orders/{{orderID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders",
-								"{{orderID}}"
-							]
-						}
+						"url": "{{host}}/api/orders/{{orderID}}"
 					},
 					"response": []
 				},
@@ -1276,16 +2068,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/orders",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"orders"
-							]
-						}
+						"url": "{{host}}/api/orders"
 					},
 					"response": []
 				}
@@ -1336,16 +2119,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/sellers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"sellers"
-							]
-						}
+						"url": "{{host}}/api/sellers"
 					},
 					"response": []
 				},
@@ -1373,16 +2147,7 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/sellers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"sellers"
-							]
-						}
+						"url": "{{host}}/api/sellers"
 					},
 					"response": []
 				},
@@ -1421,17 +2186,7 @@
 								}
 							]
 						},
-						"url": {
-							"raw": "localhost:3000/sellers/{{sellerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"sellers",
-								"{{sellerID}}"
-							]
-						}
+						"url": "{{host}}/api/sellers/{{sellerID}}"
 					},
 					"response": []
 				},
@@ -1468,17 +2223,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/sellers/{{sellerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"sellers",
-								"{{sellerID}}"
-							]
-						}
+						"url": "{{host}}/api/sellers/{{sellerID}}"
 					},
 					"response": []
 				},
@@ -1510,17 +2255,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/sellers/{{sellerID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"sellers",
-								"{{sellerID}}"
-							]
-						}
+						"url": "{{host}}/api/sellers/{{sellerID}}"
 					},
 					"response": []
 				},
@@ -1566,16 +2301,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/sellers",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"sellers"
-							]
-						}
+						"url": "{{host}}/api/sellers"
 					},
 					"response": []
 				}
@@ -1585,7 +2311,66 @@
 			"name": "Archive",
 			"item": [
 				{
+					"name": "create order Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"orderID\", jsonData._id);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "{{sessionBuyerID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"buyer_id\": \"{{sessionBuyerID}}\",\r\n    \"cart_id\": \"{{cartID}}\",\r\n    \"store_id\": \"66eec22ffd317fe7f7050122\",\r\n        \"order_date\": \"2023-02-23\",\r\n        \"order_number\": \"734823048\",\r\n        \"payment_id\": \"kdsifju9ewr04\",\r\n        \"status\": \"pending\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/orders"
+					},
+					"response": []
+				},
+				{
 					"name": "create archive",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1598,21 +2383,26 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/archive",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"archive"
-							]
-						}
+						"url": "{{host}}/api/archive"
 					},
 					"response": []
 				},
 				{
 					"name": "get all archives",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
 						"disabledSystemHeaders": {
 							"accept": true
@@ -1621,23 +2411,27 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/archive",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"archive"
-							]
-						}
+						"url": "{{host}}/api/archive"
 					},
 					"response": []
 				},
 				{
 					"name": "get buyers archive",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
-						"disableBodyPruning": true,
 						"disabledSystemHeaders": {
 							"accept": true
 						}
@@ -1645,31 +2439,26 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n\n\"buyer_id\" : \"{{buyerID}}\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "localhost:3000/archive/buyersArchive",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"archive",
-								"buyersArchive"
-							]
-						}
+						"url": "{{host}}/api/archive/buyers/archive/{{sessionBuyerID}}"
 					},
 					"response": []
 				},
 				{
 					"name": "Get archive for specific order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true,
 						"disabledSystemHeaders": {
@@ -1688,17 +2477,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/archive/specificOrder",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"archive",
-								"specificOrder"
-							]
-						}
+						"url": "{{host}}/api/archive/specific/order/{{sessionBuyerID}}/{{orderID}}"
 					},
 					"response": []
 				}
@@ -1718,6 +2497,16 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"",
+									"pm.test(\"response should have valid JSON data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.store_name).to.eql('Postman new store');",
+									"    pm.expect(jsonData.location).to.eql('Postman new store location');",
+									"    pm.expect(jsonData.org_number).to.eql(1234567897);",
+									"    pm.expect(jsonData.description).to.eql('Postman new store description');",
+									"    pm.expect(jsonData.products).to.eql(\"Postman new store products\");",
+									"    pm.expect(jsonData.sellers).to.eql(\"Postman new store sellers\");",
+									"});",
+									"",
 									"var jsonData = pm.response.json();",
 									"pm.environment.set(\"storeID\", jsonData._id);",
 									"",
@@ -1735,31 +2524,70 @@
 						"method": "POST",
 						"header": [],
 						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"store_name\": \"marijuana store for Ibrahim in chatty mode\",\n    \"location\": \"heaven\",\n    \"org_number\": \"2333232233\",\n    \"description\": \"feel the groove\",\n    \"banner_img\": \"glass prism dispersing white light into colours\",\n    \"logo_img\": \"pigs\",\n    \"products\": \"imaginary marijuana products\",\n    \"sellers\": \"these babies sell themselves\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "store_name",
+									"value": "Postman new store",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "Postman new store location",
+									"type": "text"
+								},
+								{
+									"key": "org_number",
+									"value": "1234567897",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman new store description",
+									"type": "text"
+								},
+								{
+									"key": "products",
+									"value": "Postman new store products",
+									"type": "text"
+								},
+								{
+									"key": "sellers",
+									"value": "Postman new store sellers",
+									"type": "text"
+								},
+								{
+									"key": "logo_img",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e410-6a4d-4960-81fa-f3e6403f5945"
 								}
-							}
-						},
-						"url": {
-							"raw": "localhost:3000/stores",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"stores"
 							]
-						}
+						},
+						"url": "{{host}}/api/stores"
 					},
 					"response": []
 				},
 				{
 					"name": "Get all stores",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200). Get request accepted.\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
-						"disableBodyPruning": true
+						"disableBodyPruning": true,
+						"disabledSystemHeaders": {
+							"accept": true
+						}
 					},
 					"request": {
 						"method": "GET",
@@ -1773,16 +2601,7 @@
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/stores",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"stores"
-							]
-						}
+						"url": "{{host}}/api/stores"
 					},
 					"response": []
 				},
@@ -1803,6 +2622,7 @@
 						}
 					],
 					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
 						"disabledSystemHeaders": {
 							"accept": true
 						}
@@ -1810,17 +2630,16 @@
 					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "localhost:3000/stores/{{storeID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"stores",
-								"{{storeID}}"
-							]
-						}
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{host}}/api/stores/{{storeID}}"
 					},
 					"response": []
 				},
@@ -1833,7 +2652,9 @@
 								"exec": [
 									"pm.test(\"Response is CREATED. Status(200)\", function(){",
 									"    pm.response.to.have.status(200);",
-									"});"
+									"});",
+									"",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -1850,29 +2671,105 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
 					"request": {
 						"method": "PUT",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"store_name\": \"Xtacy store for Ibrahim in chatty mode\",\n    \"location\": \"heaven\",\n    \"org_number\": \"2333232233\",\n    \"description\": \"sddd the groove\",\n    \"banner_img\": \"glass prism dispersing white light into colours\",\n    \"logo_img\": \"pigs\",\n    \"products\": \"imaginary marijuana products\",\n    \"sellers\": \"these babies sell themselves\"\n}",
+							"raw": "{\n    \"store_name\": \"Toy Store (put)\",\n    \"location\": \"Toy Store (put)\",\n    \"org_number\": 1111222233,\n    \"description\": \"Toy Store (put)\",\n    \"products\": \"Toy Store (put)\",\n    \"sellers\": \"Toy Store (put)\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": {
-							"raw": "localhost:3000/stores/{{storeID}}",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"stores",
-								"{{storeID}}"
-							]
+						"url": "{{host}}/api/stores/{{storeID}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Create a store Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is CREATED. Status(200)\", function(){",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"response should have valid JSON data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.store_name).to.eql('Postman new store');",
+									"    pm.expect(jsonData.location).to.eql('Postman new store location');",
+									"    pm.expect(jsonData.org_number).to.eql(1234567897);",
+									"    pm.expect(jsonData.description).to.eql('Postman new store description');",
+									"    pm.expect(jsonData.products).to.eql(\"Postman new store products\");",
+									"    pm.expect(jsonData.sellers).to.eql(\"Postman new store sellers\");",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"storeID\", jsonData._id);",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
+					],
+					"protocolProfileBehavior": {
+						"strictSSL": false
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "store_name",
+									"value": "Postman new store",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "Postman new store location",
+									"type": "text"
+								},
+								{
+									"key": "org_number",
+									"value": "1234567897",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Postman new store description",
+									"type": "text"
+								},
+								{
+									"key": "products",
+									"value": "Postman new store products",
+									"type": "text"
+								},
+								{
+									"key": "sellers",
+									"value": "Postman new store sellers",
+									"type": "text"
+								},
+								{
+									"key": "logo_img",
+									"type": "file",
+									"src": "postman-cloud:///1ef8e410-6a4d-4960-81fa-f3e6403f5945"
+								}
+							]
+						},
+						"url": "{{host}}/api/stores"
 					},
 					"response": []
 				}

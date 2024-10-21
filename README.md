@@ -135,7 +135,7 @@ The Admin/Seller have access to a page where they can see all Orders they receiv
 
 ## Teaser (MS3)
 
-![Teaser](./images/teaser.png)
+![Teaser](./images/new-webmall-er.drawio.png)
 
 ## Advanced Feature Proposal (MS3)
 

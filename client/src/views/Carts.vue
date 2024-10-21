@@ -1,15 +1,16 @@
+Carts.vue
+
 <template>
 
 <div class="Cart"></div>
     <!-- <p class="cart-text">This is my text.</p> -->
     <!-- <b-button class="btn_message" variant="primary" v-on:click="getProducts()">Get products</b-button> -->
-      <p id="error_message">  {{ message }}</p>
 
 
 <div class="cart-card-container" v-if="cartProducts.length >  0">
-    <div v-for="product in products" :key="product._id" class="cart-card"> 
+    <div v-for="product in products" :key="product._id" class="cart-card" > 
         <div class="cart-picture-card">
-            <img :src="`../public/product_images/${product.image}`" alt="Product Image" />
+            <img :src="`http://localhost:3000/public/product_images/${product.image}`" alt="Product Image" />
         </div>
         <div class="cart-text-card">
             <b id="product-name"> {{ product.name }} </b>
@@ -35,9 +36,9 @@
             <div class="number-of-items">Number of items:<br>
             </div>
             <div class="cart-counter-buttons">
-                <button class="minus-button" @click="removeOneProductFromCart(product._id)" >-</button>
+                <button class="minus-button" v-on:click="removeOneProductFromCart(product._id)" >-</button>
                 <div class="counter-square">{{ getProductQuantity(product._id ) }}</div>
-                <button class="plus-button" @click="putProductInCart(product._id)">+</button>
+                <button class="plus-button" v-on:click="putProductInCart(product._id)">+</button>
             </div>
             <div class="cart-lower-part">
                 <p class="total_sum">Items total:<br> </p>
@@ -53,7 +54,7 @@
              <p id="top-text"> Summary of your cart:</p>
             <div class="cart-product-line-top">
                 <p id="cart-product-line-text"> Number of products in cart: </p>
-                <p id="cart-product-line-number"> {{ numberOfProducts }} items</p>
+                <p id="cart-product-line-number"> {{ cartNumberOfProducts }} items</p>
             </div>
             <div class="cart-product-line-bottom">
                 <p id="cart-sum-line-text">Total sum of products in cart:</p>
@@ -64,16 +65,17 @@
         <div class="right-side">
             <p id="top-text-right-side"> Do you want to place an order <br>
                 of the content in your cart?</p>
-            <button class="order-button" @click="placeAnOrder()"> place an order</button>
+            <button class="order-button" @click="redirectToPayment()">Proceed to Checkout</button>
         </div>
     
         
     
-    <img :src="`/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
+    <img :src="`http://localhost:3000/public/product_images/bin_1696942.png`" alt="Garbage bin" v-on:click="removeAllProductsFromCart()" class="garbage-bin"/>
     </div>
 </div>
-<div class="error_message" style="margin-top: 100px;" v-else> Your cart is currently empty!</div>
-
+<div class="empty_cart_message" v-else> Your cart is currently empty!</div>
+		<div id="confirmation_message" class="confirmation_message">{{ confirmation_message }}</div>
+        <div id="error_message" class="error_message">{{ error_message }}</div>
 
 
 
@@ -84,8 +86,7 @@
     import axios from 'axios';
     export default {
         name: "Carts",
-        data() {
-        return {
+        data: () => ({
             cart: null,
             message: 'none',
             cartProducts: [],
@@ -94,26 +95,41 @@
             productAndQuantity: [],
             cart_id: null,
             cart_total_sum : 0,
+            cartNumberOfProducts: 0,
             numberOfProducts: 0,
-            
-            
-        }
-    },
+            error_message: '',
+            confirmation_message: '',
+            isLoggedIn: false,
+            isAdmin: false,
+        
+    }),
     
     mounted() {
         this.getCartById();
+        this.checkLogin();
 
-        
-        },
+        this.emitter.on("updateCartNumber",(data) =>{
+        this.cartNumberOfProducts = data.msg;
+        })
+    },
     methods: {
-        
+        checkLogin() {
+            Api.get('/login-check').then(response => {
+                this.isLoggedIn = response.data.loggedIn
+                console.log(this.isLoggedIn)
+            }).catch(error => {
+                console.log('failed to authenticate')
+                this.error_message = 'Not logged in. Please login to be able to add products to you cart.'
+            })
+        },
         getCartById() {
-            this.cartProducts = [];
-            this.productID = [];
-            this.products = [];
-            this.productAndQuantity = [];
+            try{
+                this.cartProducts = [];
+                this.productID = [];
+                this.products = [];
+                this.productAndQuantity = [];
 
-                Api.get("/carts/getCart",{withCredentials:true})
+                Api.get("/carts/get/cart",{withCredentials:true})
                     .then(response => {
                         
                         this.cart = response.data.cart;
@@ -123,7 +139,6 @@
                         
                         for (let i = 0; i <= this.cartProducts.length-1; i++){
                             this.productID[i] = this.cartProducts[i].product_id;
-                            this.numberOfProducts = this.numberOfProducts + this.cartProducts[i].product_quantity;
                             
                             const newProduct = {
                                 cartProduct_id : this.cartProducts[i].product_id,
@@ -132,26 +147,42 @@
                             this.productAndQuantity.push(newProduct);
                         }
                         this.getProductsInfo();
+                        this.emitter.emit("requestCurrentNumber");
+                    }).catch(error => {
+                        const backendMessage = error.response?.data.message;
+                        const requestStatus = error.response?.status;
+
+
+                        if (requestStatus === 401) {
+                            console.log(backendMessage)
+                            document.getElementById("confirmation_message").style.display = "none";
+                            document.getElementById("error_message").innerHTML = backendMessage;
+                            document.getElementById("error_message").style.display = "block";
+                        }
                     })
-                    .catch(error => {
-                        this.message = error.message;
-            })
+            } catch (error) {
+
+                this.error_message = error.message;
+            }
         },
-        getProductsInfo() {
+
+
+
+        async getProductsInfo() {
             for (let i = 0; i<= this.cartProducts.length-1; i++){
-                Api.get(`/products/${this.productID[i]}`).then(response => {
+                await Api.get(`/products/${this.productID[i]}`).then(response => {
                     if (response.status === 200) {
                         this.products[i] = response.data;
                     } else {
-                        this.message = error.message;
+                        this.error_message = error.message;
                     }
                 })
             }
         },
         getProductQuantity(product_id ){
+        
             const product = this.productAndQuantity.find(products => products.cartProduct_id === product_id)
-
-            return product.product_quantity;
+            return product ? product.product_quantity: 0;
         },
     
         putProductInCart(product_id){
@@ -164,44 +195,59 @@
 
                         const productInProducts = this.products.find(product => product._id === product_id); 
                         this.cart_total_sum += productInProducts.price;
-                        this.numberOfProducts += 1;
+                        this.emitter.emit("requestCurrentNumber");
                     }
                 
                 })
                 .catch(error => {
-                    this.message = error.message;
+                    // this.error_message = error.message
+                    const backendMessage = error.response?.data.message;
+                    const requestStatus = error.response?.status;
+
+                    document.getElementById("confirmation_message").style.display = "none";
+                    document.getElementById("error_message").innerHTML = backendMessage;
+                    document.getElementById("error_message").style.display = "block";
                 })
         },
         removeOneProductFromCart(product_id){
-            Api.put(`/carts/removeProduct/${this.cart_id}/${product_id}`)
+            Api.put(`/carts/remove/product/${this.cart_id}/${product_id}`)
                 .then(response => {
-
+                    
                     const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update product_quantity
                     if(product && product.product_quantity > 0){
                         product.product_quantity -= 1;
+                        console.log("product.productQuantity = ",product.product_quantity);
 
-                        const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
-                        if (productInProducts){
-                            this.cart_total_sum -= productInProducts.price;
-                        }
-                        
-                        if(product.product_quantity === 0){
+                    }else{
+                            
                             this.productAndQuantity = this.productAndQuantity.filter(product => product.cartProduct_id !== product_id); //remove product if 0
+                            console.log("productAndQuantity = ",this.productAndQuantity);
+                            console.log("last item");
                         }
+                    
+                    
+                    const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
+                    if (productInProducts){
+                        this.cart_total_sum -= productInProducts.price;
+                        console.log("cart total sum = ",this.cart_total_sum);
+                    }
+                    if (product.product_quantity === 0){
+                        location.reload();
                     }
             
-                    this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
-                        return total + product.product_quantity;}, 0);                  //recalulate all quantitys
+                    // this.numberOfProducts = this.productAndQuantity.reduce((total, product) =>{
+                    //     return total + product.product_quantity;}, 0);                  //recalulate all quantitys
     
-                
+                    this.emitter.emit("requestCurrentNumber");
+                        
                 })
                 .catch(error => {
                     this.message = error.message
                 })
         },
         removeAllProductsFromCart(){
-            console.log("in cart.vue cart =", this.cart_id);
-            Api.put(`/carts/emptyCart/${this.cart_id}`)
+            
+            Api.put(`/carts/empty/cart/${this.cart_id}`)
                 .then(response => {
                     this.cartProducts = [];
                     this.productID = [];
@@ -209,20 +255,26 @@
                     this.productAndQuantity = [];
 
                     this.message = "All products removed from the cart";
+                    this.emitter.emit("requestCurrentNumber");
                 })
             
         },
-        placeAnOrder() {
-            var buyerId = this.cart.buyer_id;
-            //console.log(buyerId)
-            Api.post(`/orders/${buyerId}`).then(response => {
-                if (response.status === 200) {
-                    window.location.replace('/')
-                } else {
-                    document.getElementById('error_message').style.display = "block"
-                    document.getElementById('error_message').innerHTML = error.message
-                }
-            })
+        // placeAnOrder() {
+        //     var buyerId = this.cart.buyer_id;
+        //     Api.post(`/orders/${buyerId}`).then(response => {
+        //         if (response.status === 200) {
+        //             this.removeAllProductsFromCart()
+        //             window.location.replace('/')
+        //         } else {
+        //             document.getElementById('error_message').style.display = "block"
+        //             document.getElementById('error_message').innerHTML = error.message
+        //         }
+        //     })
+            
+
+        // },
+        redirectToPayment(){
+            window.location.replace('/payment')
         }
 
       }
