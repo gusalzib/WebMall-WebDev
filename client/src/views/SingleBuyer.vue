@@ -166,7 +166,7 @@ export default {
                 this.activeSection = section;
             } catch (error) {
                 this.error_message = error.message;
-                console.log(this.message);
+                //console.log(this.message);
             }
             
     },

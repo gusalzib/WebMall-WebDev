@@ -213,7 +213,7 @@ export default {
                                 product_quantity: tempProduct.product_quantity
                             }
                             this.products.push(productObject);
-                            console.log(this.products)
+                            //console.log(this.products)
                         }
                     } catch (error) {
                         console.log(error.message)

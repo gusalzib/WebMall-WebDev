@@ -10,7 +10,6 @@ const Fuse = require("fuse.js");
 
 var storeId = "670834dc9e86638810b79f10";
 var order_counter = 1;
-// var order_number = Store.store_name + order_counter;
 var tempOrderNumber = 'myStore353';
 
 exports.createPaymentLog = async (req, res) => {
@@ -20,7 +19,7 @@ exports.createPaymentLog = async (req, res) => {
 
   var buyer = await Buyer.findById(buyerId);
     var cart = await Cart.findOne({ buyer_id: buyerId });
-    console.log(cart)
+    //console.log(cart)
     try {
       const newPayment = new Payment();
       const paymentBuyerID = buyerId;
@@ -45,7 +44,7 @@ try {
     await newPayment.save();
     
 } catch (saveError) {
-    console.error("Error saving payment:", saveError);
+    //console.error("Error saving payment:", saveError);
     res.status(400).json({ message: "Error saving payment", error: saveError });
     return;
     }
@@ -72,11 +71,7 @@ exports.createOrder = async (req, res) => {
     
     var cartId = cart._id;
    
-        // console.log("This is cart id " + cartId);
 
-    //var storeId = req.body.store_id;
-        // console.log(cart);
-        // console.log(buyer);
     try {
         const newOrder = new Order();
 
@@ -117,9 +112,7 @@ exports.createOrder = async (req, res) => {
         newOrder.payment_id = orderPaymentId;
 
         await newOrder.save();
-        // console.log(newOrder._id);
-        // console.log(productsArray);
-        //     console.log(cart.products)
+
          if (!(cart.products.length === 0)) {
             var productsArray = cart.products;
             var order = await Order.findByIdAndUpdate(newOrder._id,
@@ -176,7 +169,7 @@ exports.searchOrders = async (req, res) => {
 
       res.status(200).json(orders);
     } catch (error) {
-      console.log(error.message);
+      //console.log(error.message);
       res.status(400).json({ message: "No results!" });
     }
 }
@@ -184,7 +177,7 @@ exports.searchOrders = async (req, res) => {
 exports.getAllOrders = async (req, res) => {
     try {
         const orders = await Order.find();
-        console.log(orders);// print the objects in the console to debug
+        //console.log(orders);// print the objects in the console to debug
         if (!orders) {
             res.status(404).json({ message: "Could not fetch orders" });
             return;
@@ -207,7 +200,7 @@ exports.getOrdersOfSpecificBuyer = async (req, res) => {
         }
         res.status(200).json(orders);
     } catch (error) {
-        console.error(error);
+        //console.error(error);
         res.status(400).json({ message: "Could not fetch orders", error });
     }
 };
@@ -229,7 +222,7 @@ exports.getOrdersOfSpecificBuyerAdmin = async (req, res) => {
     }
     res.status(200).json(orders);
   } catch (error) {
-    console.error(error);
+    //console.error(error);
     res.status(400).json({ message: "Could not fetch orders", error });
   }
 };
@@ -247,7 +240,7 @@ exports.getSpecificOrder = async (req, res) => {
             return;
         }
 
-        console.log(order);// print the objects in the console to debug
+        //console.log(order);// print the objects in the console to debug
         res.status(200).json(order);
 
     } catch (error) {

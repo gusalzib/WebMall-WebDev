@@ -41,7 +41,7 @@ exports.createProduct = async (req, res) => {
     );
 
     if (!productValidation.success) {
-      console.log("validation:" + productValidation.message);
+      //console.log("validation:" + productValidation.message);
         res.status(400).json({ message: productValidation.message });
         
       return;
@@ -62,7 +62,7 @@ exports.createProduct = async (req, res) => {
 
     res.status(200).json(newProduct);
   } catch (error) {
-    console.log(error);
+    //console.log(error);
     res
       .status(400)
       .json({
@@ -110,7 +110,7 @@ exports.deleteAllProducts = async (req, res) => {
     }
     res.status(200).json(deletedProduct); 
   } catch (error) {
-    console.error("Error deleting all buyers: ", error);
+    //console.error("Error deleting all buyers: ", error);
     res
       .status(400)
       .json({
@@ -148,10 +148,10 @@ exports.filteredProducts = async (req, res) => {
       price: price,
       name: name,
     });
-      console.log(products);
+      //console.log(products);
       res.status(200).json(products)
   } catch (error) {
-    console.log(error.message);
+    //console.log(error.message);
     res.status(400).json({ message: "Could not filter product. Please try again!" });
   }
 };
@@ -181,7 +181,7 @@ exports.searchProducts = async (req, res) => {
         
         res.status(200).json(products)
     } catch (error) {
-        console.log(error.message)
+        //console.log(error.message)
         res.status(400).json({message: "No results!"})
     }
 }
@@ -325,7 +325,7 @@ exports.updateSpecificProduct = async (req, res) => {
       image
     );
     if (!productValidation.success) {
-      console.log("validation:" + productValidation.message);
+      //console.log("validation:" + productValidation.message);
       res.status(400).json({ message: productValidation.message });
 
       return;
@@ -363,7 +363,7 @@ exports.patchSpecificProduct = async (req, res) => {
     }
     // console.log(req.body);
     const existingProductInfo = await Product.findById(productId);
-    console.log(existingProductInfo);
+    //console.log(existingProductInfo);
     var name = req.body.name ? req.body.name : existingProductInfo.name;
 
     var price = Number(req.body.price) ? Number(req.body.price) : existingProductInfo.price;
@@ -390,7 +390,7 @@ exports.patchSpecificProduct = async (req, res) => {
     description,
   );
     if (!productValidation.success) {
-      console.log("validation:" + productValidation.message);
+      //console.log("validation:" + productValidation.message);
       res.status(400).json({ existingProductInfo});
 
       return;

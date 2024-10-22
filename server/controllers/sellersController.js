@@ -39,7 +39,7 @@ const createSeller = async (req, res) => {
 const getAllSellers = async (req, res) => {
     try {
         const sellers = await Seller.find();
-        console.log(sellers); //for debugging
+        //console.log(sellers); //for debugging
         res.status(200).json(sellers);
     } catch (error) {
         res.status(400).json({message: "An error occurred: we could not fetch sellers"});

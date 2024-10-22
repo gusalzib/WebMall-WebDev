@@ -135,9 +135,9 @@ export default {
 
             Api.get('/login-check').then(response => {
                 this.isLoggedIn = response.data.loggedIn
-                console.log(this.isLoggedIn)
+                //console.log(this.isLoggedIn)
             }).catch(error => {
-                console.log('failed to authenticate')
+                //console.log('failed to authenticate')
                 this.error_message = 'Not logged in. Please login to be able to add products to you cart.'
             })
     }

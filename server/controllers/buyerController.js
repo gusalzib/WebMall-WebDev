@@ -54,7 +54,7 @@ exports.createbuyer = async (req, res) => {
         newBuyer.password = buyerPassword;
 
         await newBuyer.save();
-        console.log(newBuyer._id)
+        //console.log(newBuyer._id)
         var buyerId = newBuyer._id;
         if (!buyerId) {
             res.status(400).json({ message: "failed" });
@@ -180,7 +180,7 @@ exports.deleteAllBuyers = async (req, res) => {
         const result = await Buyer.deleteMany({});
         res.status(200).json(result);
     } catch (error) {
-        console.error("Error deleting all buyers: ", error);  
+        //console.error("Error deleting all buyers: ", error);  
         res.status(400).json({ message: "Could not delete buyers!" });
     }
 };
@@ -189,7 +189,7 @@ exports.deleteAllBuyers = async (req, res) => {
 exports.getAllBuyers = async (req, res) => {
     try {
         const buyers = await Buyer.find();
-        console.log(buyers);// print the objects in the console to debug
+        //console.log(buyers);// print the objects in the console to debug
         res.status(200).json(buyers);
     } catch (error) {
         res.status(400).json({ message: "Could not fetch buyers", error });
@@ -205,7 +205,7 @@ exports.getSpecificBuyer = async (req, res) => {
         }
 
         const buyer = await Buyer.findById(buyerId);
-        console.log(buyer);// print the objects in the console to debug
+        //console.log(buyer);// print the objects in the console to debug
         res.status(200).json(buyer);
 
     } catch (error) {
@@ -218,13 +218,13 @@ exports.getBuyerProfile = async (req, res) => {
     try {
         // const buyerId = req.params.buyer_id;
         const buyerId = req.session.buyer_id;
-        console.log(buyerId)
+        //console.log(buyerId)
         if (!buyerId) {
             return res.status(404).json({ message: "Not Logged in. Please log in to see your profile!" });
         }
 
         const buyer = await Buyer.findById(buyerId);
-        console.log(buyer);// print the objects in the console to debug
+        //console.log(buyer);// print the objects in the console to debug
         res.status(200).json(buyer);
 
     } catch (error) {

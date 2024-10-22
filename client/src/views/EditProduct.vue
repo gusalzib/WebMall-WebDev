@@ -155,7 +155,7 @@ export default {
                 }
             } catch (error) {
                 if (error.response?.status === 400) {
-                    console.log(error.response?.data.message)
+                    //console.log(error.response?.data.message)
                     document.getElementById("error_message").innerHTML = error.response?.data.message;
                     document.getElementById("error_message").style.display = "block";
                 }

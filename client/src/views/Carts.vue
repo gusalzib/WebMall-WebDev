@@ -116,9 +116,9 @@ Carts.vue
         checkLogin() {
             Api.get('/login-check').then(response => {
                 this.isLoggedIn = response.data.loggedIn
-                console.log(this.isLoggedIn)
+                //console.log(this.isLoggedIn)
             }).catch(error => {
-                console.log('failed to authenticate')
+                //console.log('failed to authenticate')
                 this.error_message = 'Not logged in. Please login to be able to add products to you cart.'
             })
         },
@@ -216,20 +216,20 @@ Carts.vue
                     const product =this.productAndQuantity.find(product => product.cartProduct_id === product_id); //Update product_quantity
                     if(product && product.product_quantity > 0){
                         product.product_quantity -= 1;
-                        console.log("product.productQuantity = ",product.product_quantity);
+                        //console.log("product.productQuantity = ",product.product_quantity);
 
                     }else{
                             
                             this.productAndQuantity = this.productAndQuantity.filter(product => product.cartProduct_id !== product_id); //remove product if 0
-                            console.log("productAndQuantity = ",this.productAndQuantity);
-                            console.log("last item");
+                            //console.log("productAndQuantity = ",this.productAndQuantity);
+                            //console.log("last item");
                         }
                     
                     
                     const productInProducts = this.products.find(product => product._id === product_id); //Update total_sum
                     if (productInProducts){
                         this.cart_total_sum -= productInProducts.price;
-                        console.log("cart total sum = ",this.cart_total_sum);
+                        //console.log("cart total sum = ",this.cart_total_sum);
                     }
                     if (product.product_quantity === 0){
                         location.reload();

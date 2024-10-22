@@ -114,7 +114,7 @@ export default {
             //     document.getElementById("error_message").style.display = "block";
             //   }
               this.message = error.message;
-              console.log(this.message)
+              //console.log(this.message)
         }
       }, 
       triggerConfetti() {

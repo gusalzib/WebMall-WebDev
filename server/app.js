@@ -215,8 +215,9 @@ app.get("/api/logout", (req, res) => {
   if (req.session.isAuthenticated) {
     req.session.isAuthenticated = false;
     req.session.isAdmin = false;
+    req.session.isSeller = false;
     req.session.destroy();
-    console.log("Destorying session :}", req.session);
+    // console.log("Destorying session :}", req.session);
     res.status(200).json({ loggedIn: false });
   } else {
     res.status(400).json({ message: "logout failed, please try again" });

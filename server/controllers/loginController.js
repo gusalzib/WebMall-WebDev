@@ -28,9 +28,9 @@ exports.validateUser = async (req, res) => {
                     req.session.isSeller = true;
                     req.session.isAuthenticated = true;
                     req.session.seller_id = seller._id;
-                    console.log("Seller Session variables");
-                    console.log(req.session.isAuthenticated);
-                    console.log(req.session.seller_id);
+                    // console.log("Seller Session variables");
+                    // console.log(req.session.isAuthenticated);
+                    // console.log(req.session.seller_id);
 
                     const tempPostmanIsAuth = req.session.isAuthenticated;
                     const tempPostmanSellerId = req.session.seller_id;
@@ -57,14 +57,14 @@ exports.validateUser = async (req, res) => {
         req.session.isAuthenticated = true;
         req.session.buyer_id = buyer._id;
 
-        console.log('Session variables')
-        console.log(req.session.isAuthenticated);
-        console.log(req.session.isAdmin);
-        console.log(req.session.buyer_id);
+        // console.log('Session variables')
+        // console.log(req.session.isAuthenticated);
+        // console.log(req.session.isAdmin);
+        // console.log(req.session.buyer_id);
 
         req.session.save(err => {
             if(err) {
-                console.error ("Error saving session:", err);
+                // console.error ("Error saving session:", err);
                 return res.status(400).json("Failed to save session.");
             }
         })

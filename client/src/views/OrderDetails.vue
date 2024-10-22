@@ -123,10 +123,10 @@ export default {
         .then((response) => {
           this.isLoggedIn = response.data.loggedIn
           this.isAdmin = response.data.isAdmin;
-          console.log(this.isLoggedIn)
+          //console.log(this.isLoggedIn)
         })
         .catch((error) => {
-          console.log('failed to authenticate')
+          //console.log('failed to authenticate')
           this.error_message =
             'Not logged in. Please login to be able to add products to you cart.'
         })
@@ -136,7 +136,7 @@ export default {
       // this.products = []
       for (let i = 0; i < this.order.products.length; i++) {
         this.tempProduct = this.order.products[i]
-        console.log(this.tempProduct)
+        //console.log(this.tempProduct)
 
         try {
           const response = await Api.get(
@@ -159,7 +159,7 @@ export default {
               product_quantity: this.tempProduct.product_quantity
             }
             this.products.push(productObject)
-            console.log(this.products)
+            //console.log(this.products)
           }
         } catch (error) {
           console.log(error.message)

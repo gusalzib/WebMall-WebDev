@@ -17,7 +17,7 @@
           </div>
         </div>
 
-        <router-link class="nav-links" to="/products" v-if="!this.isAdmin">Products</router-link>
+        <router-link class="nav-links" to="/products" v-if="!this.isAdmin && !this.isSeller">Products</router-link>
         <!-- <router-link class="nav-links" to="/addProduct" v-if="this.isAdmin">Add product</router-link>
         <router-link class="nav-links" to="/inventoryManager" v-if="this.isAdmin">Inventory Manager</router-link> -->
 

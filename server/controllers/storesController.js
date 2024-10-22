@@ -74,10 +74,10 @@ function validateStore(store_name, location, org_number, description, logo_img, 
 const getAllStores = async (req, res) => {
     try {
         const stores = await Store.find();
-        console.log(stores); //for debugging
+        //console.log(stores); //for debugging
         res.status(200).json(stores);
     } catch (error) {
-        console.error("error creating stores", error);
+        //console.error("error creating stores", error);
         res.status(400).json({message: "An error occurred: we could not fetch stores"});
     }
 };
@@ -147,16 +147,14 @@ const updateAFieldInStore = async (req, res) => {
     var storeSellers = req.body.sellers ? req.body.sellers : unUpdatedStore.sellers;
     var storeLogo = req.body.logo_img ? req.body.logo_img : unUpdatedStore.logo_img;
 
-    console.log(unUpdatedStore);
+    //console.log(unUpdatedStore);
     const validateUpdate = validatePatchedStore(storeName, storeOrgNum, storeDescription,
       storeLocation, storeProducts, storeSellers);
     if (!validateUpdate.success) {
-      console.log("Did we get here? 1.15");
       res.status(400).json({message: validateUpdate.message});
       return;
     }
 
-    console.log("Did we get here? 1.25");
     if (!store_Id) {
       return res.status(404).json({message: "Store not found"});
     } else {
@@ -172,7 +170,7 @@ const updateAFieldInStore = async (req, res) => {
       res.status(200).json(patchedStore);
     }
   } catch (error) {
-    console.log(error.message);
+    //console.log(error.message);
     res.status(400).json({message: "An error occurred"});
   }
 };

@@ -52,7 +52,7 @@
           <!-- {{ product }} -->
           <h3 id="product-name">{{ product.name }}</h3>
           <p id="product-price">{{ calcDiscountedPrice(product) }} SEK</p>
-          <p id="product-discount">{{ product.price }} SEK</p>
+          <p id="product-discount"><s>{{ product.price }} SEK</s></p>
           <!-- <p> {{ product.color }} </p>
                 <p> {{ product.size }} </p> -->
         </div>
@@ -93,7 +93,7 @@ export default {
       Api.get('/products/sales')
         .then((response) => {
           this.products = response.data
-          console.log(this.products)
+          //console.log(this.products)
         })
         .catch((error) => {
           document.getElementById('error_message').innerHTML = error.message
